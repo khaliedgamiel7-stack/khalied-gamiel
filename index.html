@@ -291,6 +291,18 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 @media (hover:hover){.grid.list .work:hover h3,.grid.list .work:hover .no,.grid.list .work:hover .pt,.grid.list .work:hover .yr,.grid.list .work:hover .tg b{color:#000!important}.grid.list .work:hover .tg b{border-color:#000!important}.grid.list .work:hover .sv i{background:#000!important;color:#fcc405!important}}
 .btn.p,.hero .btn.p{background:var(--acc);border-color:var(--acc);color:var(--on)}
 /* ===== home reel (thiswasmajor.com home: pinned full-viewport stage, one slide per featured project) ===== */
+/* story strip */
+.story{position:relative;padding:0;background:#000;color:#e5f4ff;border-bottom:1px solid var(--line)}
+.ss{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.stk{display:flex;gap:clamp(16px,2.4vw,40px);padding-inline:var(--px);will-change:transform;width:max-content}
+.sf{flex:none;width:min(62vw,880px);margin:0}
+.sf img{display:block;width:100%;height:auto;aspect-ratio:1400/781;object-fit:cover;image-rendering:pixelated;border:1px solid rgba(255,255,255,.14)}
+.sf figcaption{display:grid;gap:8px;padding-top:16px;text-align:right;direction:rtl}
+.sf b{font:400 clamp(26px,2.4vw,38px)/1.1 "Lalezar","Cairo",sans-serif;color:var(--acc)}
+.sf p{margin:0;font:500 clamp(16px,1.3vw,21px)/1.7 "Cairo",sans-serif;color:#e5f4ff}
+.sf i{font:400 12px/1 var(--mono);color:#8a8a8a;font-style:normal;text-align:left;direction:ltr}
+@media (max-width:700px){.sf{width:82vw}}
+@media (prefers-reduced-motion:reduce){.story{height:auto!important}.ss{position:static;height:auto;overflow-x:auto;padding:60px 0;scroll-snap-type:x mandatory}.sf{scroll-snap-align:center}.stk{transform:none!important}}
 .reel{position:relative;height:calc((var(--n,3) + 1)*100vh);height:calc((var(--n,3) + 1)*100svh);background:#000}
 .rs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;color:#e5f4ff}
 .rvid,.sl .md{position:absolute;inset:0;z-index:-1;background:#000}
@@ -451,6 +463,8 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 </div>
 <div class="ind" dir="ltr" role="region" aria-label="Industries"><div class="ind-t"><ul><li><i aria-hidden="true"></i><span data-e="Government" data-a="الحكومة">Government</span></li><li><i aria-hidden="true"></i><span data-e="Banking" data-a="البنوك">Banking</span></li><li><i aria-hidden="true"></i><span data-e="Automotive" data-a="السيارات">Automotive</span></li><li><i aria-hidden="true"></i><span data-e="Food &amp; Beverage" data-a="الأكل والمشروبات">Food &amp; Beverage</span></li><li><i aria-hidden="true"></i><span data-e="Healthcare" data-a="الرعاية الصحية">Healthcare</span></li><li><i aria-hidden="true"></i><span data-e="Entertainment" data-a="الترفيه">Entertainment</span></li></ul><ul aria-hidden="true"><li><i aria-hidden="true"></i><span data-e="Government" data-a="الحكومة">Government</span></li><li><i aria-hidden="true"></i><span data-e="Banking" data-a="البنوك">Banking</span></li><li><i aria-hidden="true"></i><span data-e="Automotive" data-a="السيارات">Automotive</span></li><li><i aria-hidden="true"></i><span data-e="Food &amp; Beverage" data-a="الأكل والمشروبات">Food &amp; Beverage</span></li><li><i aria-hidden="true"></i><span data-e="Healthcare" data-a="الرعاية الصحية">Healthcare</span></li><li><i aria-hidden="true"></i><span data-e="Entertainment" data-a="الترفيه">Entertainment</span></li></ul></div></div>
 </section>
+
+<section id="story" class="story" aria-label="Career story"><div class="ss"><div class="stk" id="stk" dir="ltr"></div></div></section>
 
 <section id="voices"><div class="wrap">
 <h2 data-t="qt">Client words</h2><p class="sub" data-t="qs">Replace with real feedback from your clients.</p>
@@ -771,7 +785,23 @@ var q=window.requestIdleCallback||function(f){setTimeout(f,2500)};if(!small&&mat
 @keyframes indm{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ind-t{animation:none}.ind{overflow-x:auto}}
 </style>
-<script>(function(){function u(){var a=document.documentElement.lang==="ar";document.querySelectorAll(".ind li span").forEach(function(e){e.textContent=a?e.dataset.a:e.dataset.e})}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()</script>
+<script>(function(){function u(){var a=document.documentElement.lang==="ar";document.querySelectorAll(".ind li span").forEach(function(e){e.textContent=a?e.dataset.a:e.dataset.e})}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()
+/* story strip. DRAFT copy is Khalied's own wording, edit here only */
+var STRIP=[["البداية","كنت المفروض بذاكر. كنت قاعد قدام شاشة قديمة بتعلم من يوتيوب، وده اللي شدني أكتر من أي كتاب.","A boy at an old CRT monitor watching a video"],
+["الكلية","دخلت الكلية وأنا بعرف أعمل حاجة بإيدي، فبقيت أعملها لنفسي مش للمذاكرة.","A student at a campus gate"],
+["طنطا","أول شغل حقيقي: عيادة ومحل صغيرين. لافتة، بروشور، وأي حاجة تتحل بلون.","A street where a shop sign is being hung"],
+["المحلة","بعدها شركة إعلانات. أول مرة أشوف شغلي مطبوع ومتركب على حيطة.","A man outside a glass-fronted office"],
+["زايد","وبعدها إيجنسي في الشيخ زايد. هنا اتعلمت إزاي الشغل يعدي على تلات ناس قبل ما يطلع.","An open-plan agency office with palms outside"],
+["الليل","وبعدها بقيت أشتغل من البيت بالليل، مع مزيج وVETO. هدوء، شاشتين، وقهوة بتبرد.","A designer at two monitors at night"],
+["الطريق","ودلوقتي أنا لوحدي على الطريق، وده أحسن مكان وقفت فيه.","A lone figure walking down an open road at sunset"]];
+(function(){var st=document.getElementById("story"),tk=document.getElementById("stk");if(!st||!tk)return;
+tk.innerHTML=STRIP.map(function(r,i){return '<figure class="sf"><img src="img/strip/0'+(i+1)+'.webp" alt="'+r[2]+'" loading="lazy" decoding="async" width="1400" height="781"><figcaption><i>0'+(i+1)+' / 07</i><b lang="ar">'+r[0]+'</b><p lang="ar">'+r[1]+'</p></figcaption></figure>'}).join("");
+var rmq=matchMedia("(prefers-reduced-motion:reduce)"),max=0,tk0=0;
+function meas(){if(rmq.matches){st.style.height="";tk.style.transform="";return}max=Math.max(0,tk.scrollWidth-innerWidth);st.style.height=(innerHeight+max)+"px";upd()}
+function upd(){if(rmq.matches)return;var p=(scrollY-st.offsetTop)/Math.max(1,st.offsetHeight-innerHeight);p=Math.min(1,Math.max(0,p));tk.style.transform="translate3d("+(-p*max)+"px,0,0)"}
+var tick=false;addEventListener("scroll",function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;upd()})},{passive:true});
+addEventListener("resize",meas);addEventListener("load",meas);tk.querySelectorAll("img").forEach(function(m){m.addEventListener("load",meas)});meas();setTimeout(meas,600)})();
+</script>
 <style>.sc .im.c2{grid-template-columns:repeat(2,minmax(0,1fr))}</style>
 </body>
 </html>
