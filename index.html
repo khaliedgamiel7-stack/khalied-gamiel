@@ -409,7 +409,7 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 <div class="wrap pjv" id="pj" hidden></div>
 <main id="top">
 <div class="h2" id="hero"><h1 class="sr" data-t="name">Khalied Gamiel</h1>
-<div class="hrow" id="hrow" aria-hidden="true"><span class="hw" id="hw1"></span><picture class="hp" id="hp"><img id="hpi" src="img/hf/44.webp" alt="" width="800" height="782" decoding="async" fetchpriority="high"></picture><span class="hw" id="hw2"></span></div>
+<div class="hrow" id="hrow" aria-hidden="true"><span class="hw" id="hw1"></span><picture class="hp" id="hp"><img id="hpi" src="img/hf-c.webp" alt="" width="800" height="782" decoding="async" fetchpriority="high"></picture><span class="hw" id="hw2"></span></div>
 <div class="hb2"><div class="hl2"><span class="badge"><i></i><span data-t="avail">Available for new projects</span></span><p data-t="intro">Graphic designer building brand identities, key visuals and Arabic typography that make companies easy to remember.</p></div>
 <a class="pill" href="#contact" data-t="cta2">Start a project</a></div></div>
 <section class="reel" id="reel" aria-label="Featured work"><h2 class="sr" data-t="n1">Work</h2>
@@ -728,14 +728,15 @@ addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var
 document.addEventListener("mouseleave",function(){tx=ty=0;go();cur(false)})})();
 window.KGO();addEventListener("load",window.KGO);
 </script>
-<style>.eyl{position:absolute;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse at 50% 50%,#000 45%,transparent 100%);background-repeat:no-repeat}.eyl.on{opacity:1}@media (prefers-reduced-motion:reduce){.eyl{display:none}}</style><script>(function(){var b=document.getElementById("hpi");if(!b||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var N=85,C=44,fr=[],ok=[],st=0,s=0,raf=0,cur=C,started=0;
-function url(i){return"img/hf/"+(i<10?"0":"")+i+".webp"}
-function load(i){if(fr[i])return;var im=new Image();im.decoding="async";im.onload=function(){ok[i]=1};im.src=url(i);fr[i]=im}
-function preload(){if(started)return;started=1;load(C);for(var d=1;d<N;d++){if(C-d>=0)load(C-d);if(C+d<N)load(C+d)}}
-function near(i){for(var d=0;d<N;d++){if(ok[i-d])return i-d;if(ok[i+d])return i+d}return cur}
-function draw(){var i=Math.round(s<0?C-s*(N-1-C):C-s*C);i=near(Math.max(0,Math.min(N-1,i)));if(i!==cur){cur=i;b.src=fr[i].src}}
-function step(){s+=(st-s)*.2;draw();if(Math.abs(st-s)>.003)raf=requestAnimationFrame(step);else{s=st;draw();raf=0}}
-addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var h=document.getElementById("hp").getBoundingClientRect();if(h.bottom<0||h.top>innerHeight)return;preload();st=Math.max(-1,Math.min(1,(e.clientX/innerWidth-.5)*6));if(!raf)raf=requestAnimationFrame(step)},{passive:true});
-var q=window.requestIdleCallback||function(f){setTimeout(f,2500)};if(matchMedia("(hover:hover) and (min-width:821px)").matches)addEventListener("load",function(){q(preload,{timeout:4000})})})();</script></body>
+<style>.eyl{position:absolute;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse at 50% 50%,#000 45%,transparent 100%);background-repeat:no-repeat}.eyl.on{opacity:1}@media (prefers-reduced-motion:reduce){.eyl{display:none}}</style><style>#hpc{position:absolute;left:0;bottom:0;pointer-events:none;display:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,#000 0,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,#000 0,#000 60%,rgba(0,0,0,.55) 82%,transparent 100%);mask-composite:intersect}</style><script>(function(){var b=document.getElementById("hpi"),hp=document.getElementById("hp");if(!b||!hp||matchMedia("(prefers-reduced-motion:reduce)").matches||!matchMedia("(min-width:821px)").matches)return;
+var N=57,C=29,COLS=8,TW=600,TH=586,cv=document.createElement("canvas"),cx=cv.getContext("2d"),bm=null,loading=0,st=0,s=0,raf=0,cur=-1,on=0;cv.id="hpc";cv.width=TW;cv.height=TH;hp.appendChild(cv);
+function fit(){var r=b.getBoundingClientRect();cv.style.width=r.width+"px";cv.style.height=r.height+"px"}
+function paint(i){var x=(i%COLS)*TW,y=Math.floor(i/COLS)*TH;cx.clearRect(0,0,TW,TH);cx.drawImage(bm,x,y,TW,TH,0,0,TW,TH);cur=i}
+function load(){if(loading)return;loading=1;fetch("img/hf-sprite.webp").then(function(r){return r.blob()}).then(function(bl){return createImageBitmap(bl)}).then(function(m){bm=m;fit();paint(C);cv.style.display="block";b.style.visibility="hidden";on=1;if(raf===0)raf=requestAnimationFrame(step)}).catch(function(){loading=0})}
+function idx(){return Math.max(0,Math.min(N-1,Math.round(s<0?C-s*(N-1-C):C-s*C)))}
+function step(){s+=(st-s)*.25;if(on){var i=idx();if(i!==cur)paint(i)}if(Math.abs(st-s)>.003)raf=requestAnimationFrame(step);else{s=st;if(on){var k=idx();if(k!==cur)paint(k)}raf=0}}
+addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var h=hp.getBoundingClientRect();if(h.bottom<0||h.top>innerHeight)return;load();st=Math.max(-1,Math.min(1,(e.clientX/innerWidth-.5)*6));if(!raf)raf=requestAnimationFrame(step)},{passive:true});
+addEventListener("resize",function(){if(on)fit()});
+var q=window.requestIdleCallback||function(f){setTimeout(f,2500)};if(matchMedia("(hover:hover)").matches)addEventListener("load",function(){q(load,{timeout:4000})})})();</script></body>
 </html>
 
