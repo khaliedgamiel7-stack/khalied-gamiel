@@ -293,20 +293,19 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 /* ===== home reel (thiswasmajor.com home: pinned full-viewport stage, one slide per featured project) ===== */
 /* story strip */
 .story{position:relative;padding:0;background:#000;color:#e5f4ff;border-bottom:1px solid var(--line)}
-.sts{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;padding:76px var(--px) 28px;gap:18px}
-.stv{position:relative;width:min(100%,calc((100svh - 360px)*16/9),1280px);aspect-ratio:16/9;background:#000;border:1px solid rgba(255,255,255,.14);align-self:end}
-.stv img,.stv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
-.stv video{opacity:0;transition:opacity .4s}.stv.rdy video{opacity:1}
-.stc{position:relative;width:min(100%,1280px);min-height:112px;align-self:start;direction:rtl;text-align:right}
-.stc div{position:absolute;inset:0 0 auto 0;border:0;border-radius:0;background:none;box-shadow:none;padding:0;margin:0;display:grid;gap:6px;opacity:0;translate:0 10px;transition:opacity .5s var(--kg-ease),translate .6s var(--kg-ease);pointer-events:none}
-.stc div.on{opacity:1;translate:0 0}
-.stc b{font:400 clamp(26px,2.4vw,38px)/1.1 "Lalezar","Cairo",sans-serif;color:var(--acc)}
-.stc p{margin:0;font:500 clamp(16px,1.3vw,21px)/1.7 "Cairo",sans-serif;color:#e5f4ff;max-width:46em}
-.stc i{font:400 12px/1 var(--mono);color:#8a8a8a;font-style:normal;direction:ltr;text-align:left}
-.stp{position:absolute;inset:auto var(--px) 12px;display:flex;gap:6px;direction:ltr}
-.stp i{flex:1;height:2px;background:rgba(255,255,255,.2);overflow:hidden}.stp i::after{content:"";display:block;height:100%;background:var(--acc);transform:scaleX(var(--f,0));transform-origin:left}
-@media (max-width:700px){.sts{padding-top:84px;align-content:center;grid-template-rows:auto auto}.stv{width:100%;align-self:start}.stc{min-height:150px}}
-@media (prefers-reduced-motion:reduce){.story{height:auto!important}.sts{position:static;height:auto;display:block;padding:70px var(--px)}.stv,.stp{display:none}.stc{min-height:0}.stc div{position:static;opacity:1;translate:none;margin:0 0 56px}.stc div img{width:100%;display:block;margin-bottom:14px;image-rendering:pixelated}}
+.sts{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.stb,.stcv{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:var(--fx,50%) 50%}
+.stcv{opacity:0;transition:opacity .4s}.stcv.rdy{opacity:1}
+.sts::after{content:"";position:absolute;inset:0 0 auto 0;height:130px;background:linear-gradient(rgba(0,0,0,.6),transparent);pointer-events:none}
+.stg{position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.55) 55%,rgba(0,0,0,.75));pointer-events:none}
+.stc{position:absolute;inset:auto 0 0 0;padding:0 var(--px) clamp(40px,7vh,84px);display:flex;justify-content:center;pointer-events:none}
+.stc div{position:absolute;bottom:clamp(40px,7vh,84px);max-width:min(880px,calc(100% - 2*var(--px)));direction:rtl;text-align:center;display:grid;gap:10px;justify-items:center;opacity:0;will-change:opacity}
+.stc b{font:400 clamp(30px,3vw,48px)/1.1 "Lalezar","Cairo",sans-serif;color:var(--acc)}
+.stc p{margin:0;padding:.35em .8em .45em;background:rgba(0,0,0,.66);font:600 clamp(18px,1.6vw,26px)/1.65 "Cairo",sans-serif;color:#fff;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.stc i{display:none}
+.stp{position:absolute;inset:auto var(--px) 16px;display:flex;gap:6px;direction:ltr}
+.stp i{flex:1;height:2px;background:rgba(255,255,255,.25);overflow:hidden}.stp i::after{content:"";display:block;height:100%;background:var(--acc);transform:scaleX(var(--f,0));transform-origin:left}
+@media (prefers-reduced-motion:reduce){.story{height:auto!important}.sts{position:static;height:auto;padding:70px var(--px)}.stb,.stcv,.stg,.stp{display:none}.stc{position:static;display:block;padding:0}.stc div{position:static;opacity:1!important;margin:0 0 56px;max-width:none}.stc div img{width:100%;display:block;margin-bottom:14px;image-rendering:pixelated}.stc i{display:block;font:400 12px/1 var(--mono);color:#8a8a8a;direction:ltr;text-align:left}}
 .reel{position:relative;height:calc((var(--n,3) + 1)*100vh);height:calc((var(--n,3) + 1)*100svh);background:#000}
 .rs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;color:#e5f4ff}
 .rvid,.sl .md{position:absolute;inset:0;z-index:-1;background:#000}
@@ -433,7 +432,7 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 <div class="hrow" id="hrow" aria-hidden="true"><span class="hw" id="hw1"></span><picture class="hp" id="hp"><img id="hpi" src="img/hf-c.webp" alt="" width="800" height="782" decoding="async" fetchpriority="high"></picture><span class="hw" id="hw2"></span></div>
 <div class="hb2"><div class="hl2"><span class="badge"><i></i><span data-t="avail">Available for new projects</span></span><p data-t="intro">Graphic designer building brand identities, key visuals and AI videos that make companies easy to remember.</p></div>
 <a class="pill" href="#contact" data-t="cta2">Start a project</a></div></div>
-<section id="story" class="story" aria-label="Career story"><div class="sts"><div class="stv"><img id="sst" alt="" decoding="async"><video id="svd" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></div><div class="stc" id="stc"></div><div class="stp" id="stp" aria-hidden="true"></div></div></section>
+<section id="story" class="story" aria-label="Career story"><div class="sts"><img class="stb" id="sst" alt="" decoding="async"><canvas class="stcv" id="scv" aria-hidden="true"></canvas><div class="stg"></div><div class="stc" id="stc"></div><div class="stp" id="stp" aria-hidden="true"></div></div></section>
 <section class="reel" id="reel" aria-label="Featured work"><h2 class="sr" data-t="n1">Work</h2>
 <div class="rs"><div class="rvid" id="rvid" aria-hidden="true"></div><div id="rt"></div>
 <div class="rbs" id="rbs"></div>
@@ -790,34 +789,46 @@ var q=window.requestIdleCallback||function(f){setTimeout(f,2500)};if(!small&&mat
 @media (prefers-reduced-motion:reduce){.ind-t{animation:none}.ind{overflow-x:auto}}
 </style>
 <script>(function(){function u(){var a=document.documentElement.lang==="ar";document.querySelectorAll(".ind li span").forEach(function(e){e.textContent=a?e.dataset.a:e.dataset.e})}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()
-/* story strip: scroll-scrubbed video. DRAFT, copy is Khalied's own wording, edit here only. t0/t1 = seconds in the video file */
-var STRIP=[["البداية","كنت المفروض بذاكر. كنت قاعد قدام شاشة قديمة بتعلم من يوتيوب، وده اللي شدني أكتر من أي كتاب.",0,1.5],
-["الكلية","دخلت الكلية وأنا بعرف أعمل حاجة بإيدي، فبقيت أعملها لنفسي مش للمذاكرة.",1.5,3.8],
-["طنطا","أول شغل حقيقي: عيادة ومحل صغيرين. لافتة، بروشور، وأي حاجة تتحل بلون.",3.8,6.2],
-["المحلة","بعدها شركة إعلانات. أول مرة أشوف شغلي مطبوع ومتركب على حيطة.",6.2,10],
-["زايد","وبعدها إيجنسي في الشيخ زايد. هنا اتعلمت إزاي الشغل يعدي على تلات ناس قبل ما يطلع.",10,14],
-["الليل","وبعدها بقيت أشتغل من البيت بالليل، مع مزيج وVETO. هدوء، شاشتين، وقهوة بتبرد.",14,18],
-["الطريق","ودلوقتي أنا لوحدي على الطريق، وده أحسن مكان وقفت فيه.",18,20.2]];
-(function(){var st=document.getElementById("story"),v=document.getElementById("svd"),im=document.getElementById("sst"),sc=document.getElementById("stc"),sp=document.getElementById("stp");if(!st||!v)return;
-var N=STRIP.length;
-sc.innerHTML=STRIP.map(function(r,i){return '<div lang="ar"><img class="fb" src="img/strip/0'+(i+1)+'.webp" alt="" loading="lazy" width="1400" height="781" hidden><i>0'+(i+1)+' / 0'+N+'</i><b>'+r[0]+'</b><p>'+r[1]+'</p></div>'}).join("");
+/* story strip: full-bleed scroll-scrubbed frame sequence on canvas. DRAFT, copy is Khalied's own wording, edit here only.
+   t0/t1 = seconds in the joined 20.27 s sequence; fx = horizontal focus (0-100) when a phone crops the 16:9 frame */
+var STRIP=[["البداية","كنت المفروض بذاكر. كنت قاعد قدام شاشة قديمة بتعلم من يوتيوب، وده اللي شدني أكتر من أي كتاب.",0,1.5,60],
+["الكلية","دخلت الكلية وأنا بعرف أعمل حاجة بإيدي، فبقيت أعملها لنفسي مش للمذاكرة.",1.5,3.8,60],
+["طنطا","أول شغل حقيقي: عيادة ومحل صغيرين. لافتة، بروشور، وأي حاجة تتحل بلون.",3.8,6.2,55],
+["المحلة","بعدها شركة إعلانات. أول مرة أشوف شغلي مطبوع ومتركب على حيطة.",6.2,10,60],
+["زايد","وبعدها إيجنسي في الشيخ زايد. هنا اتعلمت إزاي الشغل يعدي على تلات ناس قبل ما يطلع.",10,14,35],
+["الليل","وبعدها بقيت أشتغل من البيت بالليل، مع مزيج وVETO. هدوء، شاشتين، وقهوة بتبرد.",14,18,55],
+["الطريق","ودلوقتي أنا لوحدي على الطريق، وده أحسن مكان وقفت فيه.",18,20.2,55]];
+(function(){var st=document.getElementById("story"),cv=document.getElementById("scv"),im=document.getElementById("sst"),sc=document.getElementById("stc"),sp=document.getElementById("stp");if(!st||!cv)return;
+var N=STRIP.length,TOT=20.2667;
+sc.innerHTML=STRIP.map(function(r,i){return '<div lang="ar"><img src="img/strip/0'+(i+1)+'.webp" alt="" loading="lazy" width="1400" height="781" hidden><i>0'+(i+1)+' / 0'+N+'</i><b>'+r[0]+'</b><p>'+r[1]+'</p></div>'}).join("");
 sp.innerHTML=STRIP.map(function(){return "<i></i>"}).join("");
-var rmq=matchMedia("(prefers-reduced-motion:reduce)"),cap=sc.children,bars=sp.children,sv=v.parentNode;
-if(rmq.matches){sc.querySelectorAll(".fb").forEach(function(m){m.hidden=false});return}
-var small=innerWidth<=700||(navigator.connection&&navigator.connection.saveData);
-v.src="img/strip/"+(innerWidth<=900?"s-m":"s-d")+".mp4";im.src="img/strip/01.webp";
-v.addEventListener("loadeddata",function(){sv.classList.add("rdy");v.pause();upd(true)});
-v.addEventListener("error",function(){sv.classList.remove("rdy");stills=true;upd(true)});
-var stills=false,target=0,cur=0,run=false,sceneI=-1;
+var cap=sc.children,bars=sp.children;
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){sc.querySelectorAll("img").forEach(function(m){m.hidden=false});return}
+var OFF={"fd":[0,35770,71146,105722,140710,174758,208312,242214,275890,311088,344076,375194,406342,438122,473508,509164,543656,577206,609316,652032,693312,733970,775320,816658,860228,902870,944922,987702,1030382,1074938,1119150,1162974,1207102,1250906,1296714,1340480,1381758,1422156,1459024,1491398,1524350,1564004,1605864,1647610,1692396,1736366,1779884,1825216,1870476,1916756,1963056,2009330,2055828,2101514,2149546,2196326,2242386,2288890,2334398,2381318,2426120,2469234,2512468,2555992,2599586,2639962,2677232,2713798,2749650,2786354,2822422,2858334,2894906,2931002,2968330,3005122,3041448,3078022,3115056,3153040,3190174,3226588,3263824,3300374,3337922,3374348,3409876,3445480,3480026,3514316,3547814,3581706,3614682,3645906,3681224,3711788,3742114,3773186,3804310,3836270,3867590,3907374,3947840,3986482,4026216,4064846,4102930,4141072,4178512,4216084,4252934,4288664,4324292,4359414,4395980,4430742,4464718,4499352,4533578,4568148,4602374,4635770,4669172,4702050,4736474,4769362,4801590,4834468,4866412,4899266,4931876,4963346,4995272,5026658,5059652,5091214,5121798,5152966,5182780,5213598,5243366,5271506,5299066,5325294,5352496,5378988,5405092,5431682,5457742,5483858,5509498,5534664,5559892,5584918,5610772,5635442,5659576,5683872,5707864,5732060,5756002,5779324,5802638,5825628,5849958,5873450,5896378,5919886,5942878,5966880,5990390,6013330,6036646,6059548,6083778,6107216,6130294,6154138,6177606,6202120,6226090,6249642,6273766,6297140,6319814,6343478,6367848,6393116,6417192,6440388,6464120,6486738,6510212,6533114,6555028,6577550,6600228,6623734,6646274,6668334,6691184,6714054,6737824,6760416],"fm":[0,18460,36620,54750,72598,90494,108972,127146,144808,161294,178476,195924,214850,233144,251452,269828,292434,314864,338146,361290,384738,408022,432344,456330,480766,504732,529408,553936,577682,600358,621778,640594,658852,680306,704120,727320,750932,774662,799222,823720,848266,872922,897822,922608,947334,971868,996654,1021096,1045036,1068486,1093762,1116900,1139008,1159600,1180078,1199988,1219944,1239766,1259994,1280352,1300646,1321206,1342088,1362806,1383412,1403832,1424664,1445054,1465572,1485192,1505344,1524426,1543238,1562252,1580308,1597976,1614604,1630662,1647766,1664626,1681428,1704854,1728150,1751286,1774056,1796454,1819278,1841172,1862688,1883702,1904984,1925800,1946044,1965990,1987244,2007296,2027516,2047204,2067190,2087018,2106236,2125212,2145438,2164696,2183972,2202620,2221950,2241024,2259564,2277602,2296614,2314422,2331994,2347600,2362854,2378140,2393458,2408500,2423950,2439004,2453946,2468454,2483170,2497852,2512182,2526146,2540698,2554484,2568308,2581752,2595666,2609378,2622820,2635996,2650002,2663546,2677122,2690448,2704366,2717910,2731420,2744782,2758998,2772838,2786858,2798704,2810230,2822290,2834364,2846566,2858514,2870994,2883040,2894586,2905844,2917504,2928940,2940294,2951328,2962862,2974406,2986112,2997380]};
+var mob=innerWidth<=900,dir=mob?"fm":"fd",FPS=mob?8:10,imgs=[],got=0,ctx=cv.getContext("2d"),W=0,H=0,off=OFF[dir],F=off.length-1;
+function load(){fetch("img/strip/"+dir+".bin").then(function(r){if(!r.ok||!r.body)throw 0;var rd=r.body.getReader(),buf=[],have=0,next=0;
+function eat(){while(next<F&&have>=off[next+1]){var s0=off[next],s1=off[next+1],by=new Uint8Array(s1-s0),acc=0;
+for(var k=0;k<buf.length;k++){var ch=buf[k],cs=acc,ce=acc+ch.length;acc=ce;if(ce<=s0||cs>=s1)continue;var lo=Math.max(s0,cs),hi=Math.min(s1,ce);by.set(ch.subarray(lo-cs,hi-cs),lo-s0)}
+(function(i,b){var m=new Image();m.decoding="async";m.onload=function(){imgs[i]=m;got++;if(got===1)cv.classList.add("rdy");draw()};m.src=URL.createObjectURL(new Blob([b],{type:"image/webp"}))})(next,by);next++}
+}
+function pump(){return rd.read().then(function(x){if(x.done){eat();return}buf.push(x.value);have+=x.value.length;eat();return pump()})}
+return pump()}).catch(function(){})}
+var sceneI=-1,fi=0,tgt=0,cur=0,run=false;
+function size(){var d=Math.min(devicePixelRatio||1,2);W=Math.round(innerWidth*d);H=Math.round(innerHeight*d);cv.width=W;cv.height=H}
+function nearest(i){for(var k=i;k>=0;k--)if(imgs[k])return imgs[k];for(k=i;k<F;k++)if(imgs[k])return imgs[k];return null}
+function cover(m,al,fx){var r=Math.max(W/m.naturalWidth,H/m.naturalHeight),w=m.naturalWidth*r,h=m.naturalHeight*r,x=-(w-W)*fx,y=-(h-H)/2;ctx.globalAlpha=al;ctx.drawImage(m,x,y,w,h)}
+function draw(){if(!got)return;var p=cur*FPS,i=Math.floor(p),f=p-i,a=nearest(i),b=nearest(Math.min(F-1,i+1)),fx=(STRIP[Math.max(0,sceneI)][4]||50)/100;ctx.globalAlpha=1;if(a)cover(a,1,fx);if(b&&b!==a&&f>.02)cover(b,f,fx);ctx.globalAlpha=1}
 function prog(){var h=st.offsetHeight-innerHeight;return Math.min(1,Math.max(0,(scrollY-st.offsetTop)/Math.max(1,h)))}
-function map(p){var x=p*N,i=Math.min(N-1,Math.floor(x)),f=x-i,r=STRIP[i];return [i,f,r[2]+f*(r[3]-r[2])-(f>=1?0.04:0)]}
-function upd(force){var m=map(prog());target=m[2];if(m[0]!==sceneI){sceneI=m[0];for(var k=0;k<cap.length;k++)cap[k].classList.toggle("on",k===sceneI);if(stills||!sv.classList.contains("rdy"))im.src="img/strip/0"+(sceneI+1)+".webp"}
-for(var k=0;k<bars.length;k++)bars[k].style.setProperty("--f",k<m[0]?1:k===m[0]?m[1]:0);
+function upd(){var p=prog(),x=p*N,i=Math.min(N-1,Math.floor(x)),f=x-i,r=STRIP[i];tgt=r[2]+f*(r[3]-r[2]);
+if(i!==sceneI){sceneI=i;im.src="img/strip/0"+(i+1)+".webp";st.style.setProperty("--fx",(r[4]||50)+"%")}
+for(var k=0;k<cap.length;k++){var o=0;if(k===i){o=Math.min(1,f/.14,(1-f)/.14);o=Math.max(0,o)}cap[k].style.opacity=o;cap[k].style.transform="translateY("+((1-o)*8)+"px)"}
+for(k=0;k<bars.length;k++)bars[k].style.setProperty("--f",k<i?1:k===i?f:0);
 if(!run){run=true;requestAnimationFrame(loop)}}
-function loop(){if(!sv.classList.contains("rdy")){run=false;return}var d=target-cur;if(Math.abs(d)<.012){cur=target;run=false}else cur+=d*.22;try{v.currentTime=Math.max(0,Math.min(v.duration||20.2,cur))}catch(e){}if(run)requestAnimationFrame(loop)}
+function loop(){var d=tgt-cur;if(Math.abs(d)<.004){cur=tgt;run=false}else cur+=d*.2;draw();if(run)requestAnimationFrame(loop)}
 var tk=false;addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;upd()})},{passive:true});
-function meas(){st.style.height=(innerHeight*(1+N*.75))+"px";upd(true)}
-addEventListener("resize",meas);meas();v.load()})();
+function meas(){size();st.style.height=(innerHeight*(1+N*.75))+"px";upd();draw()}
+addEventListener("resize",meas);meas();
+if("IntersectionObserver" in window){var go=false;new IntersectionObserver(function(e){if(!go&&e[0].isIntersecting){go=true;load()}},{rootMargin:"1500px 0px"}).observe(st)}else load()})();
 </script>
 <style>.sc .im.c2{grid-template-columns:repeat(2,minmax(0,1fr))}</style>
 </body>
