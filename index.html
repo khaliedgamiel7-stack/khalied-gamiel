@@ -317,6 +317,9 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 .nc,.no,.stats b{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .nc{display:inline-block;direction:ltr}
 @media (max-width:820px){
+.rx::before{content:"";position:absolute;left:0;right:0;top:50%;height:44%;transform:translateY(-52%);background:rgba(0,0,0,.52);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.rx::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(0,0,0,.72) 55%);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+.reel .rn{text-shadow:0 2px 24px rgba(0,0,0,.55);position:relative;z-index:1}.rl,.ry{position:relative;z-index:1;text-shadow:0 1px 12px rgba(0,0,0,.8)}
 .rx{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;padding-inline:20px;align-items:end}
 .reel .rn{grid-column:1/-1;grid-row:1;align-self:center;max-width:90vw;font-size:clamp(50px,17vw,110px)}
 [dir=rtl] .reel .rn{font-size:clamp(54px,19vw,120px)}
