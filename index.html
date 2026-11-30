@@ -385,6 +385,8 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 .or{position:absolute;display:block;border:1px dashed color-mix(in srgb,currentColor 45%,transparent);border-radius:50%;opacity:0;transform:scale(.55);transition:opacity .8s ease,transform 1s cubic-bezier(.16,.84,.24,1)}
 .of{position:absolute;left:0;top:0;border-radius:50%;object-fit:cover;opacity:0;transition:opacity .6s ease;box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 4px 12px rgba(0,0,0,.35);background:#fff}
 .orh.on .or{opacity:1;transform:none}.orh.on .of{opacity:1}
+.of.oa{border-radius:22%;background:none;box-shadow:0 4px 12px rgba(0,0,0,.4);object-fit:contain}
+@media (max-width:600px){.stats{gap:68px 24px}}
 .orh{text-align:center}
 @media (prefers-reduced-motion:reduce){.or,.of{transition:none}}
 /* photo anchored to the top of the hero: the flat crown cut runs off-screen, nothing is drawn or faded at the top */
@@ -694,23 +696,27 @@ window.KGC={scan:function(){var els=document.querySelectorAll("[data-cu]:not([da
 if(!io)io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);var el=x.target;setTimeout(function(){run(el)},260)}})},{threshold:.9,rootMargin:"0px 0px -8% 0px"});els.forEach(function(e){e.dataset.cud=1;var q=parts(e);if(q&&q.n>=1){e.dataset.cv=e.textContent;e.textContent=q.pre+fmt(0,q.ar)+q.suf}io.observe(e);var tg=e.closest(".stats>div")||e;tg.addEventListener("pointerenter",function(ev){if(ev.pointerType==="touch"||e.dataset.cr)return;io.unobserve(e);setTimeout(function(){run(e)},120)})})}};
 document.addEventListener("DOMContentLoaded",KGC.scan);addEventListener("load",KGC.scan)})();
 
-/* happy-clients orbit: one tilted ring, five flags evenly spaced, travelling round it; static under reduced motion */
-window.KGO=function(){var host=document.getElementById("stt");if(!host||host.children.length<3)return;var cell=host.children[2],b=cell.querySelector("b");if(!b||cell.querySelector(".orb"))return;
-var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,F=["ae","sa","eg","tr","us"],o=document.createElement("i");o.className="orb";o.setAttribute("aria-hidden","true");
+/* stat orbits: one tilted ring per stat, items evenly spaced and travelling round it (years: Illustrator, Photoshop, After Effects; happy clients: five flags). Static under reduced motion. */
+window.KGO=function(){var host=document.getElementById("stt");if(!host||host.children.length<3)return;
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function orbit(cell,src,cls,phase){var b=cell.querySelector("b");if(!b||cell.querySelector(".orb"))return;
+var o=document.createElement("i");o.className="orb";o.setAttribute("aria-hidden","true");
 var ring=document.createElement("s");ring.className="or";o.appendChild(ring);
-F.forEach(function(c,i){var f=document.createElement("img");f.className="of";f.src="img/flags/"+c+".svg";f.alt="";f.width=f.height=28;f.decoding="async";f.style.transitionDelay=(.35+i*.12)+"s";o.appendChild(f)});
+src.forEach(function(u,i){var f=document.createElement("img");f.className="of "+cls;f.src=u;f.alt="";f.width=f.height=28;f.decoding="async";f.style.transitionDelay=(.35+i*.12)+"s";o.appendChild(f)});
 cell.appendChild(o);cell.classList.add("orh");
-var fl=o.querySelectorAll(".of"),cx=0,cy=0,d=28,rx=100,ry=40,raf=0,vis=true,on=false,T0=0,T0s=0,W=.4;
-function lay(){var u=Math.max(40,b.offsetHeight),r=document.createRange();r.selectNodeContents(b);var q=r.getBoundingClientRect(),c=cell.getBoundingClientRect();cx=c.width/2;cy=c.height/2;d=Math.round(Math.max(20,Math.min(34,u*.4)));
-rx=Math.max(u*1.5,Math.min(u*2.6,c.width/2-d/2-4));ry=Math.max(rx*.4,c.height/2+16);
+var fl=o.querySelectorAll(".of"),N=fl.length,cx=0,cy=0,d=28,rx=100,ry=40,raf=0,vis=true,on=false,T0=0,T0s=0,W=.4;
+function lay(){var u=Math.max(40,b.offsetHeight),c=cell.getBoundingClientRect();cx=c.width/2;cy=c.height/2;d=Math.round(Math.max(22,Math.min(30,u*.4)));
+rx=Math.max(u*1.5,Math.min(u*3.4,c.width/2-d/2-4));ry=innerWidth<=600?c.height/2+16:Math.max(rx*.4,c.height/2+30);
 var e=ring.style;e.left=(cx-rx)+"px";e.top=(cy-ry)+"px";e.width=(2*rx)+"px";e.height=(2*ry)+"px";fl.forEach(function(f){f.style.width=f.style.height=d+"px"});draw(T0)}
-function draw(t){fl.forEach(function(f,i){var th=i*2*Math.PI/5+.5+t*W,sn=Math.sin(th),x=cx+rx*Math.cos(th),y=cy+ry*sn,sc=.84+.16*(sn+1)/2;f.style.transform="translate("+(x-d/2)+"px,"+(y-d/2)+"px) scale("+sc+")";f.style.zIndex=sn>0?2:0})}
+function draw(t){fl.forEach(function(f,i){var th=i*2*Math.PI/N+phase+t*W,sn=Math.sin(th),x=cx+rx*Math.cos(th),y=cy+ry*sn,sc=.84+.16*(sn+1)/2;f.style.transform="translate("+(x-d/2)+"px,"+(y-d/2)+"px) scale("+sc+")";f.style.zIndex=sn>0?2:0})}
 function loop(ts){if(!T0s)T0s=ts;T0=(ts-T0s)/1000;draw(T0);raf=vis&&!document.hidden?requestAnimationFrame(loop):0}
 function show(){if(on)return;on=true;cell.classList.add("on");if(!rm){raf=requestAnimationFrame(loop)}}
 lay();addEventListener("resize",lay);document.fonts&&document.fonts.ready&&document.fonts.ready.then(lay);
 if(rm){show()}else{b.addEventListener("cudone",function(){setTimeout(show,180)});
 if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&on&&!raf){T0s=0;raf=requestAnimationFrame(loop)}}).observe(cell);
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&on&&!raf&&vis){raf=requestAnimationFrame(loop)}})}};
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&on&&!raf&&vis){raf=requestAnimationFrame(loop)}})}}
+orbit(host.children[1],["img/apps/ai.svg","img/apps/ps.svg","img/apps/ae.svg"],"oa",.9);
+orbit(host.children[2],["ae","sa","eg","tr","us"].map(function(c){return"img/flags/"+c+".svg"}),"of2",.5)};
 /* hero pointer response (mouse only): photo tilts and drifts a few px toward the cursor, name drifts against it, cursor changes state over the hero */
 (function(){var p=document.getElementById("hp"),a=document.getElementById("hw1"),b=document.getElementById("hw2"),h=document.getElementById("hero");if(!p||!h||matchMedia("(prefers-reduced-motion:reduce)").matches||(matchMedia("(pointer:coarse)").matches&&!matchMedia("(any-pointer:fine)").matches))return;
 var x=0,y=0,tx=0,ty=0,raf=0;
