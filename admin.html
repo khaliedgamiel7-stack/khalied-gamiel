@@ -38,8 +38,18 @@ button.p{background:var(--fg);color:var(--bg)}
 <form id="af"><h2 id="ft">إضافة مشروع</h2>
 <div class="g2"><label>العنوان (إنجليزي)<input name="t" required></label><label>العنوان (عربي)<input name="ta"></label></div>
 <div class="g2"><label>التصنيف<select name="c"><option value="b">هوية بصرية</option><option value="k">كي فيجوال</option><option value="t">تايبوجرافي</option><option value="s">سوشيال ميديا</option></select></label><label>السنة<input name="y" value="2026"></label></div>
-<label>الوصف<textarea name="d"></textarea></label>
+<label>سطر تعريفي تحت العنوان (مثال: Saudi Market Launch)<input name="st"></label>
+<div class="g2"><label>العميل<input name="cl"></label><label>الدور / الشركة<input name="ro"></label></div>
+<div class="g2"><label>السوق<input name="mk"></label><label>المدة (مثال: September 2026)<input name="tl"></label></div>
+<label>البريف<textarea name="br"></textarea></label>
+<label>عنوان الـ overview<input name="hl"></label>
+<label>الـ overview<textarea name="ov" style="min-height:140px"></textarea></label>
+<label>خطوات الشغل (كل خطوة في سطر: العنوان | الشرح)<textarea name="wf" style="min-height:130px" placeholder="Briefing | تحليل البريف&#10;Art Direction | توجيه الإضاءة"></textarea></label>
+<label>التحديات والحلول (كل واحد في سطر: التحدي | الحل)<textarea name="chs" style="min-height:130px"></textarea></label>
+<label>وصف قصير (بيظهر لو مفيش overview)<textarea name="d"></textarea></label>
 <label>صورة الغلاف<input name="i" type="file" accept="image/*" required></label>
+<label>صور المشروع (اختار كذا صورة مرة واحدة)<input name="gl" type="file" accept="image/*" multiple></label>
+<div id="gx" class="hint"></div>
 <p class="hint" id="eh" hidden>سيب الصورة فاضية لو مش عايز تغيّرها.</p>
 <div style="display:flex;gap:10px"><button class="p" id="sb">ارفع وانشر</button><button type="button" id="cn" hidden>إلغاء التعديل</button></div></form>
 <h2 style="margin-top:34px">مشاريعك</h2><div id="ls"></div>
@@ -70,11 +80,15 @@ function say(t){$("m").textContent=t||"";clearTimeout(tm);if(t)tm=setTimeout(fun
 if(!C.url||!C.key){say("املا url و key في ملف config.js الأول.")}
 else{var sb=window.supabase.createClient(C.url,C.key),ed=null,KS=["name_en","name_ar","intro_en","intro_ar","about_en","about_ar","s1","s2","s3","email","whatsapp","behance","instagram"];
 function show(on){$("lf").hidden=on;$("pn").hidden=!on;$("out").hidden=!on}
-function resetF(){var f=$("af");ed=null;f.reset();f.y.value="2026";f.i.required=true;$("ft").textContent="إضافة مشروع";$("sb").textContent="ارفع وانشر";$("cn").hidden=true;$("eh").hidden=true}
+var gal=[];
+function pd(d){if(d&&d.charAt(0)==="{"){try{var o=JSON.parse(d);if(o&&o.v===1)return o}catch(x){}}return null}
+function lines(t){return t.split("\n").map(function(l){var i=l.indexOf("|");return i<0?[l.trim(),""]:[l.slice(0,i).trim(),l.slice(i+1).trim()]}).filter(function(r){return r[0]})}
+function drawG(){var b=$("gx");b.textContent="";gal.forEach(function(g,i){var s=document.createElement("span");s.style.cssText="display:inline-block;margin:4px";var m=document.createElement("img");m.src=g.url;m.style.cssText="width:70px;height:52px;object-fit:cover;border-radius:6px;display:block";var x=document.createElement("button");x.type="button";x.textContent="حذف";x.style.cssText="padding:2px 8px;font-size:12px";x.onclick=function(){gal.splice(i,1);drawG()};s.append(m,x);b.append(s)});if(gal.length)b.prepend("صور المشروع الحالية: ")}
+function resetF(){var f=$("af");ed=null;gal=[];drawG();f.reset();f.y.value="2026";f.i.required=true;$("ft").textContent="إضافة مشروع";$("sb").textContent="ارفع وانشر";$("cn").hidden=true;$("eh").hidden=true}
 function load(){sb.from("projects").select("*").order("created_at",{ascending:false}).then(function(r){var box=$("ls");box.textContent="";
 (r.data||[]).forEach(function(x){var d=document.createElement("div");d.className="row";var im=document.createElement("img");im.src=x.image_url;im.alt="";
 var sp=document.createElement("span");sp.textContent=(x.title_ar||x.title)+" ("+(x.year||"")+")";
-var e=document.createElement("button");e.textContent="تعديل";e.onclick=function(){var f=$("af");ed=x;f.t.value=x.title||"";f.ta.value=x.title_ar||"";f.c.value=x.category||"b";f.y.value=x.year||"";f.d.value=x.description||"";f.i.value="";f.i.required=false;
+var e=document.createElement("button");e.textContent="تعديل";e.onclick=function(){var f=$("af");ed=x;f.t.value=x.title||"";f.ta.value=x.title_ar||"";f.c.value=x.category||"b";f.y.value=x.year||"";var D=pd(x.description)||{};f.d.value=D.v?(D.short||""):(x.description||"");f.st.value=D.subtitle||"";f.cl.value=D.client||"";f.ro.value=D.role||"";f.mk.value=D.market||"";f.tl.value=D.timeline||"";f.br.value=D.brief||"";f.hl.value=D.headline||"";f.ov.value=D.overview||"";f.wf.value=(D.workflow||[]).map(function(r){return r.join(" | ")}).join("\n");f.chs.value=(D.challenges||[]).map(function(r){return r.join(" | ")}).join("\n");f.gl.value="";gal=(D.gallery||[]).slice();drawG();f.i.value="";f.i.required=false;
 $("ft").textContent="تعديل مشروع";$("sb").textContent="حفظ التعديل";$("cn").hidden=false;$("eh").hidden=false;f.scrollIntoView({behavior:"smooth"})};
 var b=document.createElement("button");b.textContent="حذف";
 b.onclick=function(){if(!confirm("تحذف المشروع ده؟"))return;(x.image_path?sb.storage.from("works").remove([x.image_path]):Promise.resolve()).then(function(){return sb.from("projects").delete().eq("id",x.id)}).then(function(){if(ed&&ed.id===x.id)resetF();load()})};
@@ -84,10 +98,15 @@ sb.auth.getSession().then(function(r){if(r.data.session){show(true);load();loadS
 $("lf").onsubmit=function(e){e.preventDefault();var f=e.target;sb.auth.signInWithPassword({email:f.e.value,password:f.p.value}).then(function(r){if(r.error)return say("الإيميل أو الباسورد غلط.");show(true);load();loadS()})};
 $("out").onclick=function(){sb.auth.signOut().then(function(){show(false)})};
 $("cn").onclick=resetF;
-$("af").onsubmit=function(e){e.preventDefault();var f=e.target,file=f.i.files[0],v={title:f.t.value,title_ar:f.ta.value,category:f.c.value,year:f.y.value,description:f.d.value};
+$("af").onsubmit=function(e){e.preventDefault();var f=e.target,file=f.i.files[0],files=Array.prototype.slice.call(f.gl.files),v={title:f.t.value,title_ar:f.ta.value,category:f.c.value,year:f.y.value};
 if(!ed&&!file)return say("اختار صورة الغلاف.");say("بيحفظ…");
-var up=Promise.resolve();if(file){var path=Date.now()+"-"+file.name.replace(/[^\w.-]/g,"_");up=sb.storage.from("works").upload(path,file,{contentType:file.type}).then(function(r){if(r.error)throw r.error;v.image_url=sb.storage.from("works").getPublicUrl(path).data.publicUrl;v.image_path=path})}
-up.then(function(){return ed?sb.from("projects").update(v).eq("id",ed.id):sb.from("projects").insert(v)}).then(function(r){if(r.error)throw r.error;if(ed&&file&&ed.image_path)sb.storage.from("works").remove([ed.image_path]);resetF();say("اتحفظ ✓");load()}).catch(function(x){say("حصلت مشكلة: "+(x.message||x))})};
+var oldD=ed?(pd(ed.description)||{}):{},keep=gal.slice(),removed=(oldD.gallery||[]).filter(function(g){return !keep.some(function(k){return k.path===g.path})});
+function upl(fl){var path=Date.now()+"-"+Math.random().toString(36).slice(2,7)+"-"+fl.name.replace(/[^\w.-]/g,"_");return sb.storage.from("works").upload(path,fl,{contentType:fl.type}).then(function(r){if(r.error)throw r.error;return{url:sb.storage.from("works").getPublicUrl(path).data.publicUrl,path:path}})}
+var up=Promise.resolve();if(file){up=upl(file).then(function(g){v.image_url=g.url;v.image_path=g.path})}
+var added=[];files.forEach(function(fl,k){up=up.then(function(){say("بيرفع صورة "+(k+1)+" من "+files.length+"…");return upl(fl)}).then(function(g){added.push(g)})});
+up.then(function(){var slug=oldD.slug||((f.t.value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"project")+"-"+Date.now().toString(36).slice(-4));
+v.description=JSON.stringify({v:1,slug:slug,short:f.d.value,subtitle:f.st.value.trim(),client:f.cl.value.trim(),role:f.ro.value.trim(),market:f.mk.value.trim(),timeline:f.tl.value.trim(),brief:f.br.value.trim(),headline:f.hl.value.trim(),overview:f.ov.value.trim(),workflow:lines(f.wf.value),challenges:lines(f.chs.value),gallery:keep.concat(added),overview_only:false});
+return ed?sb.from("projects").update(v).eq("id",ed.id):sb.from("projects").insert(v)}).then(function(r){if(r.error)throw r.error;if(ed&&file&&ed.image_path)sb.storage.from("works").remove([ed.image_path]);if(removed.length)sb.storage.from("works").remove(removed.map(function(g){return g.path}));resetF();say("اتحفظ ✓");load()}).catch(function(x){say("حصلت مشكلة: "+(x.message||x))})};
 $("sf").onsubmit=function(e){e.preventDefault();var f=e.target,d={avail:f.avail.checked};KS.forEach(function(k){var v=f[k].value.trim();if(v)d[k]=v});
 if(d.whatsapp)d.whatsapp=d.whatsapp.replace(/\D/g,"");
 ["behance","instagram"].forEach(function(k){if(d[k]&&!/^https:\/\//.test(d[k])){delete d[k];say("لينك "+k+" لازم يبدأ بـ https://")}});
