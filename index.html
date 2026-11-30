@@ -150,7 +150,7 @@ dialog .cover{border-radius:0;aspect-ratio:16/9}
 <section id="contact"><div class="wrap">
 <div class="contact">
 <div><h2 data-t="ct">Let’s work together</h2><p class="sub" data-t="cs">Tell me about your project. I reply within two working days.</p>
-<div class="links"><a href="mailto:hello@example.com">hello@example.com</a><a href="https://www.behance.net/khaliedgamiel" target="_blank" rel="noopener">Behance</a><a href="https://wa.me/200000000000" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></div></div>
+<div class="links"><a id="lk-e" href="mailto:hello@example.com">hello@example.com</a><a id="lk-b" href="https://www.behance.net/khaliedgamiel" target="_blank" rel="noopener">Behance</a><a id="lk-w" href="#" target="_blank" rel="noopener" style="display:none">WhatsApp</a><a id="lk-i" href="#" target="_blank" rel="noopener" style="display:none">Instagram</a></div></div>
 <form id="fm">
 <label><span data-t="f1">Name</span><input name="n" required></label>
 <label><span data-t="f2">Email</span><input name="e" type="email" required></label>
@@ -199,11 +199,11 @@ $("gr").innerHTML=P.map(function(p,i){return'<button class="work" data-i="'+i+'"
 var sc="";for(var k2 in t.cats)sc+='<option value="'+k2+'">'+t.cats[k2]+"</option>";$("sc").innerHTML=sc;
 $("sv").innerHTML=t.svc.map(function(s){return"<div><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div>"}).join("");
 $("pr").innerHTML=t.pr.map(function(s){return"<div><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div>"}).join("");
-$("stt").innerHTML=t.st.map(function(s){return"<div><b>"+s[0]+"</b><span>"+s[1]+"</span></div>"}).join("");
+$("stt").innerHTML=t.st.map(function(s){return"<div><b>"+esc(s[0])+"</b><span>"+s[1]+"</span></div>"}).join("");
 $("qs").innerHTML=t.q.map(function(s){return"<blockquote><p>"+s[0]+"</p><cite>"+s[1]+"</cite></blockquote>"}).join("")}
 document.addEventListener("click",function(e){var f=e.target.closest("[data-f]"),w=e.target.closest(".work");
 if(f){cur=f.dataset.f;render()}
-if(w){var p=P[w.dataset.i],t=g();$("dc").innerHTML=cv(p)+'<div class="dbody"><h3>'+nm(p)+"</h3><span>"+t.cats[p[2]]+"</span><p>"+esc(p[8]||t.pj.d)+'</p><div class="meta"><div><small>'+t.pj.y+"</small>"+esc(p[5])+'</div></div><div class="btns"><a class="btn p" target="_blank" rel="noopener" href="https://www.behance.net/khaliedgamiel">'+t.open+"</a>"+"</div></div>";$("dg").showModal()}
+if(w){var p=P[w.dataset.i],t=g();$("dc").innerHTML=cv(p)+'<div class="dbody"><h3>'+nm(p)+"</h3><span>"+t.cats[p[2]]+"</span><p>"+esc(p[8]||t.pj.d)+'</p><div class="meta"><div><small>'+t.pj.y+"</small>"+esc(p[5])+'</div></div><div class="btns"><a class="btn p" target="_blank" rel="noopener" href="'+esc(C.behance||"https://www.behance.net/khaliedgamiel")+'">'+t.open+"</a>"+"</div></div>";$("dg").showModal()}
 });
 $("dx").onclick=function(){$("dg").close()};
 $("dg").addEventListener("click",function(e){if(e.target===this)this.close()});
@@ -212,13 +212,20 @@ $("th").onclick=function(){var d=(R.dataset.theme||(matchMedia("(prefers-color-s
 $("fm").onsubmit=function(e){e.preventDefault();var f=e.target;$("ts").textContent=g().ok;location.href="mailto:"+(C.email||"hello@example.com")+"?subject="+encodeURIComponent("Project inquiry from "+f.n.value)+"&body="+encodeURIComponent(f.m.value+"\n\n"+f.n.value+" ("+f.e.value+")")};
 try{L=localStorage.getItem("kg-l")||"en";var s=localStorage.getItem("kg-t");if(s)R.dataset.theme=s}catch(x){}
 var C=window.SITE||{};
-(function(){var ls=document.querySelectorAll(".links a");
-if(C.email){ls[0].href="mailto:"+C.email;ls[0].textContent=C.email}
-if(C.behance)ls[1].href=C.behance;
-if(C.whatsapp)ls[2].href="https://wa.me/"+C.whatsapp;else ls[2].remove();
-if(C.instagram)ls[3]&&(ls[3].href=C.instagram);else ls[3]&&ls[3].remove()})();
+function ok(u){return /^https:\/\//.test(u||"")}
+function links(){if(C.email){$("lk-e").href="mailto:"+C.email;$("lk-e").textContent=C.email}
+if(ok(C.behance)){document.querySelectorAll('a[href*="behance.net"]').forEach(function(x){x.href=C.behance})}
+var w=String(C.whatsapp||"").replace(/\D/g,"");$("lk-w").style.display=w?"":"none";if(w)$("lk-w").href="https://wa.me/"+w;
+$("lk-i").style.display=ok(C.instagram)?"":"none";if(ok(C.instagram))$("lk-i").href=C.instagram}
+links();
+function applyS(d){["en","ar"].forEach(function(l){var n=d["name_"+l],i=d["intro_"+l],a=d["about_"+l];
+if(n){T[l].name=n;T[l].logo=n}if(i)T[l].intro=i;if(a){T[l].a1=a;T[l].a2=""}
+[d.s1,d.s2,d.s3].forEach(function(v,k){if(v)T[l].st[k][0]=v})});
+["email","whatsapp","instagram","behance"].forEach(function(k){if(d[k])C[k]=d[k]});
+if(d.avail===false)document.querySelector(".badge").style.display="none";
+links();render()}
 if(C.url&&C.key&&window.supabase){window.supabase.createClient(C.url,C.key).from("projects").select("*").order("created_at",{ascending:false}).then(function(r){
-if(r.data&&r.data.length){P=r.data.map(function(x){return[x.title,x.title_ar,x.category,"","",x.year,x.image_url,x.id,x.description]});render()}})}
+if(r.data&&r.data.length){P=r.data.map(function(x){return[x.title,x.title_ar,x.category,"","",x.year,x.image_url,x.id,x.description]});render()}});window.supabase.createClient(C.url,C.key).from("settings").select("data").eq("id",1).maybeSingle().then(function(r){if(r.data&&r.data.data)applyS(r.data.data)})}
 render();
 </script>
 </body>

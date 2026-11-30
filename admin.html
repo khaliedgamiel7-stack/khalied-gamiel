@@ -9,53 +9,87 @@
 :root{--bg:#f4f2ee;--fg:#12141b;--mute:#626878;--line:#d9d6cf;--acc:#2f4bff;--card:#e8e5df}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1017;--fg:#f2f0ea;--mute:#9a9fae;--line:#262b37;--acc:#8396ff;--card:#171b25}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Cairo,system-ui,sans-serif}
-.w{max-width:760px;margin:0 auto;padding:32px 20px}h1{font-size:30px;margin:0 0 20px}h2{font-size:22px;margin:36px 0 12px}
+.w{max-width:760px;margin:0 auto;padding:32px 20px 80px}h1{font-size:30px;margin:0}h2{font-size:22px;margin:0 0 14px}
+section{border-top:1px solid var(--line);padding:30px 0}
 form{display:grid;gap:14px}label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 input,textarea,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;width:100%}
-textarea{min-height:100px}
-button{font:inherit;font-weight:700;border-radius:999px;padding:12px 24px;cursor:pointer;border:1.5px solid var(--fg);background:none;color:var(--fg)}
+textarea{min-height:90px}input[type=checkbox]{width:20px;height:20px}
+.ck{display:flex;align-items:center;gap:10px;color:var(--fg)}
+button{font:inherit;font-weight:700;border-radius:999px;padding:11px 24px;cursor:pointer;border:1.5px solid var(--fg);background:none;color:var(--fg)}
 button.p{background:var(--fg);color:var(--bg)}
-.row{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .row img{width:84px;height:62px;object-fit:cover;border-radius:6px;background:var(--card)}.row span{flex:1}
-.top{display:flex;justify-content:space-between;align-items:center}
-#m{color:var(--acc);min-height:1.6em}[hidden]{display:none!important}
+.row button{padding:8px 16px;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+#m{position:fixed;bottom:16px;inset-inline:16px;max-width:520px;margin:auto;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;text-align:center}
+#m:empty,[hidden]{display:none!important}
+.hint{color:var(--mute);font-size:14px;margin:-6px 0 0}
+@media (max-width:560px){.g2,.g3{grid-template-columns:1fr}}
 </style></head>
 <body><div class="w">
-<div class="top"><h1>لوحة التحكم</h1><button id="out" hidden>خروج</button></div>
+<div class="top"><h1>لوحة التحكم</h1><div><a href="index.html" target="_blank" style="color:var(--acc);margin-inline-end:14px">افتح الموقع</a><button id="out" hidden>خروج</button></div></div>
 <form id="lf"><label>الإيميل<input name="e" type="email" required autocomplete="username"></label>
 <label>الباسورد<input name="p" type="password" required autocomplete="current-password"></label>
 <button class="p">دخول</button></form>
+
 <div id="pn" hidden>
-<form id="af"><h2 style="margin-top:0">إضافة مشروع</h2>
-<label>العنوان (إنجليزي)<input name="t" required></label>
-<label>العنوان (عربي)<input name="ta"></label>
-<label>التصنيف<select name="c"><option value="b">هوية بصرية</option><option value="k">كي فيجوال</option><option value="t">تايبوجرافي</option><option value="s">سوشيال ميديا</option></select></label>
-<label>السنة<input name="y" value="2026"></label>
+<section style="border:0;padding-top:0">
+<form id="af"><h2 id="ft">إضافة مشروع</h2>
+<div class="g2"><label>العنوان (إنجليزي)<input name="t" required></label><label>العنوان (عربي)<input name="ta"></label></div>
+<div class="g2"><label>التصنيف<select name="c"><option value="b">هوية بصرية</option><option value="k">كي فيجوال</option><option value="t">تايبوجرافي</option><option value="s">سوشيال ميديا</option></select></label><label>السنة<input name="y" value="2026"></label></div>
 <label>الوصف<textarea name="d"></textarea></label>
 <label>صورة الغلاف<input name="i" type="file" accept="image/*" required></label>
-<button class="p">ارفع وانشر</button></form>
-<h2>مشاريعك</h2><div id="ls"></div></div>
+<p class="hint" id="eh" hidden>سيب الصورة فاضية لو مش عايز تغيّرها.</p>
+<div style="display:flex;gap:10px"><button class="p" id="sb">ارفع وانشر</button><button type="button" id="cn" hidden>إلغاء التعديل</button></div></form>
+<h2 style="margin-top:34px">مشاريعك</h2><div id="ls"></div>
+</section>
+
+<section>
+<form id="sf"><h2>إعدادات الموقع</h2>
+<p class="hint">أي حقل تسيبه فاضي بيفضل على القيمة الافتراضية.</p>
+<div class="g2"><label>الاسم (إنجليزي)<input name="name_en"></label><label>الاسم (عربي)<input name="name_ar"></label></div>
+<label>الجملة التعريفية (إنجليزي)<textarea name="intro_en"></textarea></label>
+<label>الجملة التعريفية (عربي)<textarea name="intro_ar"></textarea></label>
+<label>النبذة عنك (إنجليزي)<textarea name="about_en"></textarea></label>
+<label>النبذة عنك (عربي)<textarea name="about_ar"></textarea></label>
+<div class="g3"><label>عدد المشاريع<input name="s1" placeholder="50+"></label><label>سنين الخبرة<input name="s2" placeholder="5"></label><label>عدد العملاء<input name="s3" placeholder="30+"></label></div>
+<div class="g2"><label>الإيميل<input name="email" type="email"></label><label>واتساب (أرقام بس، بدون +)<input name="whatsapp" inputmode="numeric"></label></div>
+<div class="g2"><label>لينك بيهانس<input name="behance" placeholder="https://..."></label><label>لينك إنستجرام<input name="instagram" placeholder="https://..."></label></div>
+<label class="ck"><input type="checkbox" name="avail" checked> أظهر "متاح لمشاريع جديدة"</label>
+<button class="p">حفظ الإعدادات</button></form>
+</section>
+</div>
 <div id="m" role="status"></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-var C=window.SITE||{},$=function(i){return document.getElementById(i)};
-function say(t){$("m").textContent=t||""}
+var C=window.SITE||{},$=function(i){return document.getElementById(i)},tm;
+function say(t){$("m").textContent=t||"";clearTimeout(tm);if(t)tm=setTimeout(function(){$("m").textContent=""},5000)}
 if(!C.url||!C.key){say("املا url و key في ملف config.js الأول.")}
-else{var sb=window.supabase.createClient(C.url,C.key);
+else{var sb=window.supabase.createClient(C.url,C.key),ed=null,KS=["name_en","name_ar","intro_en","intro_ar","about_en","about_ar","s1","s2","s3","email","whatsapp","behance","instagram"];
 function show(on){$("lf").hidden=on;$("pn").hidden=!on;$("out").hidden=!on}
+function resetF(){var f=$("af");ed=null;f.reset();f.y.value="2026";f.i.required=true;$("ft").textContent="إضافة مشروع";$("sb").textContent="ارفع وانشر";$("cn").hidden=true;$("eh").hidden=true}
 function load(){sb.from("projects").select("*").order("created_at",{ascending:false}).then(function(r){var box=$("ls");box.textContent="";
 (r.data||[]).forEach(function(x){var d=document.createElement("div");d.className="row";var im=document.createElement("img");im.src=x.image_url;im.alt="";
-var sp=document.createElement("span");sp.textContent=(x.title_ar||x.title)+" ("+(x.year||"")+")";var b=document.createElement("button");b.textContent="حذف";
-b.onclick=function(){if(!confirm("تحذف المشروع ده؟"))return;(x.image_path?sb.storage.from("works").remove([x.image_path]):Promise.resolve()).then(function(){return sb.from("projects").delete().eq("id",x.id)}).then(load)};
-d.append(im,sp,b);box.append(d)});if(!(r.data||[]).length)box.textContent="لسه مفيش مشاريع."})}
-sb.auth.getSession().then(function(r){if(r.data.session){show(true);load()}});
-$("lf").onsubmit=function(e){e.preventDefault();var f=e.target;say("");sb.auth.signInWithPassword({email:f.e.value,password:f.p.value}).then(function(r){if(r.error)return say("الإيميل أو الباسورد غلط.");show(true);load()})};
+var sp=document.createElement("span");sp.textContent=(x.title_ar||x.title)+" ("+(x.year||"")+")";
+var e=document.createElement("button");e.textContent="تعديل";e.onclick=function(){var f=$("af");ed=x;f.t.value=x.title||"";f.ta.value=x.title_ar||"";f.c.value=x.category||"b";f.y.value=x.year||"";f.d.value=x.description||"";f.i.value="";f.i.required=false;
+$("ft").textContent="تعديل مشروع";$("sb").textContent="حفظ التعديل";$("cn").hidden=false;$("eh").hidden=false;f.scrollIntoView({behavior:"smooth"})};
+var b=document.createElement("button");b.textContent="حذف";
+b.onclick=function(){if(!confirm("تحذف المشروع ده؟"))return;(x.image_path?sb.storage.from("works").remove([x.image_path]):Promise.resolve()).then(function(){return sb.from("projects").delete().eq("id",x.id)}).then(function(){if(ed&&ed.id===x.id)resetF();load()})};
+d.append(im,sp,e,b);box.append(d)});if(!(r.data||[]).length)box.textContent="لسه مفيش مشاريع."})}
+function loadS(){sb.from("settings").select("data").eq("id",1).maybeSingle().then(function(r){var d=(r.data&&r.data.data)||{},f=$("sf");KS.forEach(function(k){f[k].value=d[k]||""});f.avail.checked=d.avail!==false})}
+sb.auth.getSession().then(function(r){if(r.data.session){show(true);load();loadS()}});
+$("lf").onsubmit=function(e){e.preventDefault();var f=e.target;sb.auth.signInWithPassword({email:f.e.value,password:f.p.value}).then(function(r){if(r.error)return say("الإيميل أو الباسورد غلط.");show(true);load();loadS()})};
 $("out").onclick=function(){sb.auth.signOut().then(function(){show(false)})};
-$("af").onsubmit=function(e){e.preventDefault();var f=e.target,file=f.i.files[0];if(!file)return;say("بيرفع…");
-var path=Date.now()+"-"+file.name.replace(/[^\w.-]/g,"_");
-sb.storage.from("works").upload(path,file,{contentType:file.type}).then(function(r){if(r.error)throw r.error;
-var url=sb.storage.from("works").getPublicUrl(path).data.publicUrl;
-return sb.from("projects").insert({title:f.t.value,title_ar:f.ta.value,category:f.c.value,year:f.y.value,description:f.d.value,image_url:url,image_path:path})}).then(function(r){if(r.error)throw r.error;f.reset();f.y.value="2026";say("اتنشر ✓");load()}).catch(function(x){say("حصلت مشكلة: "+(x.message||x))})}}
+$("cn").onclick=resetF;
+$("af").onsubmit=function(e){e.preventDefault();var f=e.target,file=f.i.files[0],v={title:f.t.value,title_ar:f.ta.value,category:f.c.value,year:f.y.value,description:f.d.value};
+if(!ed&&!file)return say("اختار صورة الغلاف.");say("بيحفظ…");
+var up=Promise.resolve();if(file){var path=Date.now()+"-"+file.name.replace(/[^\w.-]/g,"_");up=sb.storage.from("works").upload(path,file,{contentType:file.type}).then(function(r){if(r.error)throw r.error;v.image_url=sb.storage.from("works").getPublicUrl(path).data.publicUrl;v.image_path=path})}
+up.then(function(){return ed?sb.from("projects").update(v).eq("id",ed.id):sb.from("projects").insert(v)}).then(function(r){if(r.error)throw r.error;if(ed&&file&&ed.image_path)sb.storage.from("works").remove([ed.image_path]);resetF();say("اتحفظ ✓");load()}).catch(function(x){say("حصلت مشكلة: "+(x.message||x))})};
+$("sf").onsubmit=function(e){e.preventDefault();var f=e.target,d={avail:f.avail.checked};KS.forEach(function(k){var v=f[k].value.trim();if(v)d[k]=v});
+if(d.whatsapp)d.whatsapp=d.whatsapp.replace(/\D/g,"");
+["behance","instagram"].forEach(function(k){if(d[k]&&!/^https:\/\//.test(d[k])){delete d[k];say("لينك "+k+" لازم يبدأ بـ https://")}});
+sb.from("settings").upsert({id:1,data:d}).then(function(r){if(r.error)return say("حصلت مشكلة: "+r.error.message+" (شغّلت update.sql؟)");say("اتحفظت الإعدادات ✓")})}}
 </script></body></html>
