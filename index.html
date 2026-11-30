@@ -294,14 +294,16 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 /* story strip */
 .story{position:relative;padding:0;background:#000;color:#e5f4ff;border-bottom:1px solid var(--line)}
 .story{background:#000}
-.stx{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:#000}
+.stx{position:relative;--hh:calc(70px + env(safe-area-inset-top,0px));height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));min-height:470px;overflow:hidden;background:#000}
 .stx video,.stx>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 50%;display:block}
+.stx>img{transform-origin:var(--fx,50%) 60%;animation:stk 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes stk{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,-.8%,0)}}
 .stx::before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:linear-gradient(rgba(0,0,0,.5),transparent);z-index:1;pointer-events:none}
-.stx .stg{position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,rgba(0,0,0,.55) 55%,rgba(0,0,0,.75));pointer-events:none;z-index:1}
-.stx .stt{position:absolute;z-index:2;inset:auto 0 0 0;padding:0 var(--px) clamp(40px,8vh,90px);direction:rtl;text-align:center;display:grid;gap:10px;justify-items:center}
-.stx .stt i{font:600 12px/1 "Anton",sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.6);direction:ltr}
-.stx .stt b{font:400 clamp(30px,3vw,48px)/1.1 "Lalezar","Cairo",sans-serif;color:var(--acc)}
-.stx .stt p{margin:0;max-width:min(880px,100%);padding:.35em .8em .45em;background:rgba(0,0,0,.66);font:600 clamp(18px,1.6vw,26px)/1.65 "Cairo",sans-serif;color:#fff;border-radius:4px}
+.stx .stg{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(transparent,rgba(0,0,0,.5) 45%,rgba(0,0,0,.82));pointer-events:none;z-index:1}
+.stx .stt{position:absolute;z-index:2;inset:auto 0 0 0;padding:0 var(--px) clamp(28px,6vh,72px);direction:rtl;text-align:center;display:grid;gap:8px;justify-items:center;overflow:visible}
+.stx .stt i{font:600 12px/1 "Anton",sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.7);direction:ltr}
+.stx .stt b{font:400 clamp(30px,3vw,48px)/1.15 "Lalezar","Cairo",sans-serif;color:var(--acc);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.stx .stt p{margin:0;width:auto;max-width:min(720px,100%);padding:0;background:none;overflow:visible;font:600 clamp(17px,1.5vw,24px)/1.7 "Cairo",sans-serif;color:#fff;text-wrap:balance;overflow-wrap:break-word;text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.85)}
 .reel{position:relative;height:calc((var(--n,3) + 1)*100vh);height:calc((var(--n,3) + 1)*100svh);background:#000}
 .rs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;color:#e5f4ff}
 .rvid,.sl .md{position:absolute;inset:0;z-index:-1;background:#000}
@@ -798,16 +800,17 @@ var STRIP=[["البداية","كنت المفروض بذاكر. كنت قاعد 
 var N=STRIP.length,mob=innerWidth<=900,sfx=mob?"m":"d",rmq=matchMedia("(prefers-reduced-motion:reduce)"),cn=navigator.connection||{};
 st.innerHTML=STRIP.map(function(r,i){var n=i+1;return '<article class="stx" lang="ar" style="--fx:'+(r[4]||50)+'%"><img src="img/story/p'+n+'.webp" alt="" width="1280" height="720" loading="'+(i?"lazy":"eager")+'" decoding="async"><div class="stg"></div><div class="stt"><i>0'+n+' / 0'+N+'</i><b>'+r[0]+'</b><p>'+r[1]+'</p></div></article>'}).join("");
 var arts=st.children,vids=[];
-function stills(){return rmq.matches||cn.saveData||!document.createElement("video").canPlayType||!document.createElement("video").canPlayType('video/mp4; codecs="avc1.4d401e"')}
-function mk(i){if(vids[i]||stills())return vids[i];var v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.setAttribute("aria-hidden","true");v.poster="img/story/p"+(i+1)+".webp";v.src="img/story/s"+(i+1)+"-"+sfx+".mp4";arts[i].insertBefore(v,arts[i].children[1]);vids[i]=v;return v}
+function stills(){return cn.saveData||!document.createElement("video").canPlayType||!document.createElement("video").canPlayType('video/mp4; codecs="avc1.4d401e"')}
+function mk(i){if(vids[i]||stills())return vids[i];var v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.loop=!rmq.matches;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.setAttribute("aria-hidden","true");v.poster="img/story/p"+(i+1)+".webp";v.src="img/story/s"+(i+1)+"-"+sfx+".mp4";arts[i].insertBefore(v,arts[i].children[1]);vids[i]=v;return v}
 function stop(){vids.forEach(function(v){v&&v.pause()})}
 if(!("IntersectionObserver" in window))return;
+/* Reduce Motion (also set by Windows "animation effects" off): each clip plays once and rests on its last frame instead of looping */
 /* preload: a scene's file is requested only when it is within one screen of the viewport (the next scene, never the whole set) */
 var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mk([].indexOf.call(arts,e.target))})},{rootMargin:"100% 0px"});
-var vis=new IntersectionObserver(function(es){es.forEach(function(e){var i=[].indexOf.call(arts,e.target),v=vids[i];if(!v)return;if(e.isIntersecting&&!document.hidden&&!rmq.matches){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});
+var vis=new IntersectionObserver(function(es){es.forEach(function(e){var i=[].indexOf.call(arts,e.target),v=vids[i];if(!v)return;if(e.isIntersecting&&!document.hidden){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});
 for(var i=0;i<N;i++){near.observe(arts[i]);vis.observe(arts[i])}
 document.addEventListener("visibilitychange",function(){if(document.hidden)stop()});
-(rmq.addEventListener?rmq.addEventListener("change",function(){if(rmq.matches)stop()}):0)})();
+(rmq.addEventListener?rmq.addEventListener("change",function(){vids.forEach(function(v){if(v)v.loop=!rmq.matches})}):0)})();
 </script>
 <style>.sc .im.c2{grid-template-columns:repeat(2,minmax(0,1fr))}</style>
 </body>
