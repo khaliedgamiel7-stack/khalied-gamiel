@@ -629,7 +629,7 @@ var S=function(x){var ti=pk(x.title_ar,x.title),tx=pk(x.text_ar,x.text),it=pk(x.
 var hd2=(kk?'<span class="k">'+esc(kk)+"</span>":"")+(ti?"<h2>"+esc(ti)+"</h2>":"");
 if(x.type==="list"){h+='<div class="sl"><div>'+hd2+(tx?'<p class="tx">'+esc(tx)+"</p>":"")+"</div><ol>"+it.map(function(y,n){return"<li><b>"+String(n+1).padStart(2,"0")+"</b><div><h3>"+esc(y[0])+"</h3>"+(y[1]?"<p>"+esc(y[1])+"</p>":"")+"</div></li>"}).join("")+"</ol></div>"}
 else if(x.type==="cards"){h+=hd2+'<div class="cg">'+it.map(function(y){return'<div class="it"><h3>'+esc(y[0])+"</h3><p>"+esc(y[1])+"</p></div>"}).join("")+"</div>"}
-else{h+=hd2+(tx?'<p class="tx">'+esc(tx)+"</p>":"")+'<div class="im">'+(x.images||[]).filter(img).map(function(u){return'<img onload="fit(this)" alt="" src="'+esc(u)+'">'}).join("")+"</div>"}
+else{h+=hd2+(tx?'<p class="tx">'+esc(tx)+"</p>":"")+'<div class="im'+(x.cols==2?' c2':'')+'">'+(x.images||[]).filter(img).map(function(u){return'<img onload="fit(this)" alt="" src="'+esc(u)+'">'}).join("")+"</div>"}
 return h+"</div>"};
 if(d.sections&&d.sections.length){o+=d.sections.map(S).join("")}else{if(w||c)o+='<div class="two"><div>'+(w?"<h2>"+t.pj.wf+"</h2>"+w:"")+"</div><div>"+(c?"<h2>"+t.pj.ch+"</h2>"+c:"")+"</div></div>";
 var gl=[p[6]].concat((d.gallery||[]).map(function(x){return x.url})).filter(img);
@@ -761,6 +761,7 @@ var q=window.requestIdleCallback||function(f){setTimeout(f,2500)};if(!small&&mat
 @media (prefers-reduced-motion:reduce){.ind-t{animation:none}.ind{overflow-x:auto}}
 </style>
 <script>(function(){function u(){var a=document.documentElement.lang==="ar";document.querySelectorAll(".ind li span").forEach(function(e){e.textContent=a?e.dataset.a:e.dataset.e})}u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()</script>
+<style>.sc .im.c2{grid-template-columns:repeat(2,minmax(0,1fr))}</style>
 </body>
 </html>
 
