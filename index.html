@@ -813,6 +813,11 @@ if(!("IntersectionObserver" in window))return;
 var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mk([].indexOf.call(arts,e.target))})},{rootMargin:"100% 0px"});
 var vis=new IntersectionObserver(function(es){es.forEach(function(e){var i=[].indexOf.call(arts,e.target),v=vids[i];if(!v)return;if(e.isIntersecting&&!document.hidden){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});
 for(var i=0;i<N;i++){near.observe(arts[i]);vis.observe(arts[i])}
+/* text never overlaps the header and never shows two captions at once: each caption fades out before it reaches the header and fades in only near its resting place; artwork alone cross-fades */
+var tx=[].map.call(arts,function(a){return a.querySelector(".stt")}),tk=false;
+function cp(){tk=false;var vh=innerHeight;tx.forEach(function(el){var r=el.querySelector("p").getBoundingClientRect(),c=(r.top+r.bottom)/2,o=Math.min(1,Math.max(0,(c-.33*vh)/(.08*vh)),Math.max(0,(.9*vh-c)/(.08*vh)));el.style.opacity=o<.02?0:o})}
+function cq(){if(!tk){tk=true;requestAnimationFrame(cp)}}
+addEventListener("scroll",cq,{passive:true});addEventListener("resize",cq);cp();
 document.addEventListener("visibilitychange",function(){if(document.hidden)stop()});
 (rmq.addEventListener?rmq.addEventListener("change",function(){vids.forEach(function(v){if(v)v.loop=!rmq.matches})}):0)})();
 </script>
