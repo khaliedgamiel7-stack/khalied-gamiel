@@ -216,7 +216,7 @@ $("qs").innerHTML=t.q.map(function(s){return"<blockquote><p>"+s[0]+"</p><cite>"+
 document.addEventListener("click",function(e){var f=e.target.closest("[data-f]"),w=e.target.closest(".work");
 if(f){cur=f.dataset.f;render()}
 if(w&&P[w.dataset.i][7]){location.hash="#/project/"+slug(P[w.dataset.i]);return}
-if(w){var p=P[w.dataset.i],t=g();$("dc").innerHTML=cv(p)+'<div class="dbody"><h3>'+nm(p)+"</h3><span>"+t.cats[p[2]]+"</span><p>"+esc((p[9]?p[9].overview:p[8])||t.pj.d)+'</p><div class="meta"><div><small>'+t.pj.y+"</small>"+esc(p[5])+'</div></div><div class="btns"><a class="btn p" target="_blank" rel="noopener" href="'+esc(C.behance||"https://www.behance.net/khaliedgamiel")+'">'+t.open+"</a>"+"</div></div>";$("dg").showModal()}
+if(w){var p=P[w.dataset.i],t=g();$("dc").innerHTML=cv(p)+'<div class="dbody"><h3>'+nm(p)+"</h3><span>"+t.cats[p[2]]+"</span><p>"+esc((p[9]?(L==="ar"&&p[9].overview_ar?p[9].overview_ar:p[9].overview):p[8])||t.pj.d)+'</p><div class="meta"><div><small>'+t.pj.y+"</small>"+esc(p[5])+'</div></div><div class="btns"><a class="btn p" target="_blank" rel="noopener" href="'+esc(C.behance||"https://www.behance.net/khaliedgamiel")+'">'+t.open+"</a>"+"</div></div>";$("dg").showModal()}
 });
 $("dx").onclick=function(){$("dg").close()};
 $("dg").addEventListener("click",function(e){if(e.target===this)this.close()});
@@ -250,12 +250,13 @@ var id=decodeURIComponent(m[1]),L2=L==="ar",t=g(),real=P.filter(function(p){retu
 real.forEach(function(p,i){if(slug(p)===id||p[7]===id)ix=i});
 if(ix<0){if(real.length){location.hash="#work"}return}
 var p=real[ix],d=p[9]||{overview:p[8]||""},n=String(ix+1).padStart(2,"0")+" / "+String(real.length).padStart(2,"0");
-var f=[["client",t.pj.c],["role",t.pj.r],["market",t.pj.m],["timeline",t.pj.tl]],st="";
-f.forEach(function(k){var v=k[0]==="timeline"?(d.timeline||p[5]):d[k[0]];if(v)st+="<div><small>"+k[1]+"</small><b>"+esc(v)+"</b></div>"});
-var o='<a class="back" href="#work">'+(L2?"→ ":"← ")+t.pj.b+'</a><div class="cat"><span>'+esc(t.cats[p[2]])+"</span><span>"+n+"</span></div><h1>"+nm(p)+"</h1>"+(d.subtitle?'<p class="st">'+esc(d.subtitle)+"</p>":"")+(st?'<div class="strip">'+st+"</div>":"");
-if(d.brief)o+='<div class="pcard"><small>'+t.pj.br+"</small><p>"+esc(d.brief)+"</p></div>";
-if(d.overview||d.headline)o+='<div class="pcard"><small>'+t.pj.ov+"</small>"+(d.headline?"<h2>"+esc(d.headline)+"</h2>":"")+"<p>"+esc(d.overview)+"</p></div>";
-var w=(d.workflow||[]).map(function(x,i){return'<div class="it"><em>'+String(i+1).padStart(2,"0")+"</em><h3>"+esc(x[0])+"</h3><p>"+esc(x[1])+"</p></div>"}).join(""),c=(d.challenges||[]).map(function(x){return'<div class="it"><h3>'+esc(x[0])+"</h3><p>"+esc(x[1])+"</p></div>"}).join("");
+var pk=function(a,b){return (L2&&a&&a.length)?a:b};
+var f=[["client",t.pj.c,pk(d.client_ar,d.client)],["role",t.pj.r,pk(d.role_ar,d.role)],["market",t.pj.m,pk(d.market_ar,d.market)],["timeline",t.pj.tl,pk(d.timeline_ar,d.timeline||p[5])]],st="";
+f.forEach(function(k){var v=k[2];if(v)st+="<div><small>"+k[1]+"</small><b>"+esc(v)+"</b></div>"});
+var o='<a class="back" href="#work">'+(L2?"→ ":"← ")+t.pj.b+'</a><div class="cat"><span>'+esc(t.cats[p[2]])+"</span><span>"+n+"</span></div><h1>"+nm(p)+"</h1>"+(pk(d.subtitle_ar,d.subtitle)?'<p class="st">'+esc(pk(d.subtitle_ar,d.subtitle))+"</p>":"")+(st?'<div class="strip">'+st+"</div>":"");
+var brf=pk(d.brief_ar,d.brief);if(brf)o+='<div class="pcard"><small>'+t.pj.br+"</small><p>"+esc(brf)+"</p></div>";
+var hd=pk(d.headline_ar,d.headline),ovw=pk(d.overview_ar,d.overview);if(ovw||hd)o+='<div class="pcard"><small>'+t.pj.ov+"</small>"+(hd?"<h2>"+esc(hd)+"</h2>":"")+"<p>"+esc(ovw)+"</p></div>";
+var w=(pk(d.workflow_ar,d.workflow)||[]).map(function(x,i){return'<div class="it"><em>'+String(i+1).padStart(2,"0")+"</em><h3>"+esc(x[0])+"</h3><p>"+esc(x[1])+"</p></div>"}).join(""),c=(pk(d.challenges_ar,d.challenges)||[]).map(function(x){return'<div class="it"><h3>'+esc(x[0])+"</h3><p>"+esc(x[1])+"</p></div>"}).join("");
 if(w||c)o+='<div class="two"><div>'+(w?"<h2>"+t.pj.wf+"</h2>"+w:"")+"</div><div>"+(c?"<h2>"+t.pj.ch+"</h2>"+c:"")+"</div></div>";
 var gl=[p[6]].concat((d.gallery||[]).map(function(x){return x.url})).filter(img);
 o+='<div class="gal">'+gl.map(function(u){return'<img loading="lazy" alt="" src="'+esc(u)+'">'}).join("")+"</div>";
@@ -266,3 +267,4 @@ window.addEventListener("hashchange",route);
 </script>
 </body>
 </html>
+
