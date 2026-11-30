@@ -104,9 +104,21 @@ dialog .cover{border-radius:0;aspect-ratio:16/9}
 .pcard{background:var(--card);border-radius:8px;padding:30px;margin:0 0 22px}.pcard h2{font-size:clamp(22px,3vw,34px);margin:0 0 12px}.pcard p{margin:0;white-space:pre-line;max-width:80ch}.pcard small{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;display:block;margin-bottom:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:40px 0}.two h2{font-size:clamp(22px,3vw,32px);margin:0 0 16px}
 .it{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:12px}.it h3{margin:0 0 6px;font-size:18px}.it p{margin:0;color:var(--mute);font-size:16px;white-space:pre-line}.it em{display:block;font-style:normal;color:var(--acc);font-size:13px;font-weight:700;margin-bottom:4px}
-.gal{display:grid;gap:18px;margin:40px 0}.gal img{width:100%;height:auto;display:block;border-radius:8px;background:var(--card)}
+.gal,.sc .im{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.gal{margin:40px 0}.gal img,.sc .im img{width:100%;height:auto;display:block;border-radius:8px;background:var(--card)}.gal img.wd,.sc .im img.wd{grid-column:1/-1}
+@media (max-width:560px){.gal,.sc .im{gap:8px}.gal img,.sc .im img{border-radius:5px}}
 .pn{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:26px;margin-top:40px}.pn a{text-decoration:none;font-weight:700;font-size:clamp(18px,2.4vw,26px)}.pn small{display:block;color:var(--mute);font-weight:400;font-size:13px}
 @media (max-width:820px){.two{grid-template-columns:1fr}.strip div{border-inline-end:0;border-bottom:1px solid var(--line)}}
+.sc{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4.5vw,56px);margin:0 0 22px}
+.sc .k{display:block;color:var(--acc);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;margin:0 0 12px}
+.sc h2{font-size:clamp(26px,4vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}[dir=rtl] .sc h2{letter-spacing:0;line-height:1.3}
+.sc .tx{margin:0;color:var(--mute);white-space:pre-line;max-width:70ch}
+.sc .im{margin-top:32px}
+.sl{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,64px);align-items:start}.sl .tx{margin-top:6px}
+.sl ol{list-style:none;margin:0;padding:0;display:grid;gap:22px}.sl li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.sl li b{color:var(--acc);font-size:15px;font-weight:800;border-bottom:2px solid var(--acc);padding-bottom:6px;display:inline-block;width:max-content;margin-top:3px}
+.sl li h3{margin:0 0 4px;font-size:19px}.sl li p{margin:0;color:var(--mute);font-size:16px;white-space:pre-line}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}.cg .it{margin:0;padding:22px 24px;border-radius:12px}
+@media (max-width:820px){.sl,.cg{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -243,6 +255,7 @@ render();
 
 function pd(d){if(d&&d.charAt(0)==="{"){try{var o=JSON.parse(d);if(o&&o.v===1)return o}catch(x){}}return null}
 function slug(p){return p[9]&&p[9].slug?p[9].slug:p[7]}
+function fit(i){if(i.naturalWidth/i.naturalHeight>1.35)i.classList.add("wd")}
 function img(u){return /^https:\/\//.test(u||"")}
 function route(){var h=location.hash,m=h.match(/^#\/project\/(.+)$/),pj=$("pj"),mn=document.getElementById("top");
 if(!m){pj.hidden=true;mn.hidden=false;return}
@@ -257,9 +270,16 @@ var o='<a class="back" href="#work">'+(L2?"→ ":"← ")+t.pj.b+'</a><div class=
 var brf=pk(d.brief_ar,d.brief);if(brf)o+='<div class="pcard"><small>'+t.pj.br+"</small><p>"+esc(brf)+"</p></div>";
 var hd=pk(d.headline_ar,d.headline),ovw=pk(d.overview_ar,d.overview);if(ovw||hd)o+='<div class="pcard"><small>'+t.pj.ov+"</small>"+(hd?"<h2>"+esc(hd)+"</h2>":"")+"<p>"+esc(ovw)+"</p></div>";
 var w=(pk(d.workflow_ar,d.workflow)||[]).map(function(x,i){return'<div class="it"><em>'+String(i+1).padStart(2,"0")+"</em><h3>"+esc(x[0])+"</h3><p>"+esc(x[1])+"</p></div>"}).join(""),c=(pk(d.challenges_ar,d.challenges)||[]).map(function(x){return'<div class="it"><h3>'+esc(x[0])+"</h3><p>"+esc(x[1])+"</p></div>"}).join("");
-if(w||c)o+='<div class="two"><div>'+(w?"<h2>"+t.pj.wf+"</h2>"+w:"")+"</div><div>"+(c?"<h2>"+t.pj.ch+"</h2>"+c:"")+"</div></div>";
+var S=function(x){var ti=pk(x.title_ar,x.title),tx=pk(x.text_ar,x.text),it=pk(x.items_ar,x.items)||[],kk=pk(x.kicker_ar,x.kicker),h='<div class="sc sc-'+esc(x.type)+'">';
+var hd2=(kk?'<span class="k">'+esc(kk)+"</span>":"")+(ti?"<h2>"+esc(ti)+"</h2>":"");
+if(x.type==="list"){h+='<div class="sl"><div>'+hd2+(tx?'<p class="tx">'+esc(tx)+"</p>":"")+"</div><ol>"+it.map(function(y,n){return"<li><b>"+String(n+1).padStart(2,"0")+"</b><div><h3>"+esc(y[0])+"</h3>"+(y[1]?"<p>"+esc(y[1])+"</p>":"")+"</div></li>"}).join("")+"</ol></div>"}
+else if(x.type==="cards"){h+=hd2+'<div class="cg">'+it.map(function(y){return'<div class="it"><h3>'+esc(y[0])+"</h3><p>"+esc(y[1])+"</p></div>"}).join("")+"</div>"}
+else{h+=hd2+(tx?'<p class="tx">'+esc(tx)+"</p>":"")+'<div class="im">'+(x.images||[]).filter(img).map(function(u){return'<img onload="fit(this)" alt="" src="'+esc(u)+'">'}).join("")+"</div>"}
+return h+"</div>"};
+if(d.sections&&d.sections.length){o+=d.sections.map(S).join("")}else{if(w||c)o+='<div class="two"><div>'+(w?"<h2>"+t.pj.wf+"</h2>"+w:"")+"</div><div>"+(c?"<h2>"+t.pj.ch+"</h2>"+c:"")+"</div></div>";
 var gl=[p[6]].concat((d.gallery||[]).map(function(x){return x.url})).filter(img);
-o+='<div class="gal">'+gl.map(function(u){return'<img loading="lazy" alt="" src="'+esc(u)+'">'}).join("")+"</div>";
+o+='<div class="gal">'+gl.map(function(u){return'<img onload="fit(this)" alt="" src="'+esc(u)+'">'}).join("")+"</div>";
+}
 var pv=real[(ix-1+real.length)%real.length],nx=real[(ix+1)%real.length];
 if(real.length>1)o+='<div class="pn"><a href="#/project/'+encodeURIComponent(slug(pv))+'"><small>'+t.pj.pv+"</small>"+nm(pv)+'</a><a href="#/project/'+encodeURIComponent(slug(nx))+'" style="text-align:end"><small>'+t.pj.nx+"</small>"+nm(nx)+"</a></div>";
 pj.innerHTML=o;pj.hidden=false;mn.hidden=true;window.scrollTo(0,0)}
