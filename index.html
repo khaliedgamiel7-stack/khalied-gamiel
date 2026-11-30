@@ -95,6 +95,18 @@ dialog .cover{border-radius:0;aspect-ratio:16/9}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}.add[hidden]{display:none}.pf{padding:26px;display:grid;gap:14px}select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;width:100%}
 .x{position:absolute;top:12px;inset-inline-end:12px;background:var(--bg);border:0;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:18px}
 @media (max-width:820px){nav{display:none}.about,.contact{grid-template-columns:1fr;gap:36px}.svc>div{border-inline-end:0;border-bottom:1px solid var(--line)}}
+.pjv{padding:48px 0 80px}.pjv[hidden]{display:none}.pjv a.back{color:var(--mute);text-decoration:none;font-size:15px}.pjv a.back:hover{color:var(--fg)}
+.pjv .cat{display:flex;gap:16px;color:var(--mute);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-top:28px}
+.pjv h1{font-size:clamp(38px,7vw,96px);line-height:1;letter-spacing:-.035em;margin:14px 0 8px;font-weight:800}[dir=rtl] .pjv h1{letter-spacing:0;line-height:1.2}
+.pjv .st{font-size:clamp(18px,2.2vw,26px);color:var(--mute);margin:0 0 32px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border:1px solid var(--line);border-radius:8px;margin:0 0 32px}
+.strip div{padding:18px 22px;border-inline-end:1px solid var(--line)}.strip div:last-child{border-inline-end:0}.strip small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.strip b{font-weight:700}
+.pcard{background:var(--card);border-radius:8px;padding:30px;margin:0 0 22px}.pcard h2{font-size:clamp(22px,3vw,34px);margin:0 0 12px}.pcard p{margin:0;white-space:pre-line;max-width:80ch}.pcard small{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;display:block;margin-bottom:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:40px 0}.two h2{font-size:clamp(22px,3vw,32px);margin:0 0 16px}
+.it{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:12px}.it h3{margin:0 0 6px;font-size:18px}.it p{margin:0;color:var(--mute);font-size:16px;white-space:pre-line}.it em{display:block;font-style:normal;color:var(--acc);font-size:13px;font-weight:700;margin-bottom:4px}
+.gal{display:grid;gap:18px;margin:40px 0}.gal img{width:100%;height:auto;display:block;border-radius:8px;background:var(--card)}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:26px;margin-top:40px}.pn a{text-decoration:none;font-weight:700;font-size:clamp(18px,2.4vw,26px)}.pn small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+@media (max-width:820px){.two{grid-template-columns:1fr}.strip div{border-inline-end:0;border-bottom:1px solid var(--line)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -105,6 +117,7 @@ dialog .cover{border-radius:0;aspect-ratio:16/9}
 <div class="tools"><button id="th" aria-label="Toggle theme">◐</button><button id="lg">عربي</button></div>
 </div></header>
 
+<div class="wrap pjv" id="pj" hidden></div>
 <main id="top">
 <div class="wrap hero">
 <span class="badge"><i></i><span data-t="avail">Available for new projects</span></span>
@@ -175,7 +188,7 @@ svc:[["Brand identity","Logo, colors, type and guidelines that work from a busin
 pr:[["Brief","We agree on goals, audience and deadline."],["Concept","I present two or three directions with rationale."],["Design","The chosen direction is built out and refined."],["Delivery","You get organized files and usage guidelines."]],
 st:[["50+","Projects delivered"],["5","Years of experience"],["30+","Happy clients"]],
 q:[["Khalied understood the brand in one meeting and delivered a system we still use.","Client name, Company"],["Fast, organized and great with Arabic type.","Client name, Agency"]],
-pj:{d:"Short description of the project, the problem it solved and the result. Edit this text.",c:"Client",y:"Year",r:"Role"}},
+pj:{d:"Short description of the project, the problem it solved and the result. Edit this text.",c:"Client",y:"Year",r:"Role",m:"Market",tl:"Timeline",b:"All projects",br:"Brief",ov:"Project overview",wf:"Creative workflow",ch:"Challenges & solutions",pv:"Previous",nx:"Next"}},
 ar:{n1:"الأعمال",n2:"الخدمات",n3:"نبذة",n4:"تواصل",avail:"متاح لمشاريع جديدة",name:"خالد جميل",intro:"مصمم جرافيك بصنع هويات بصرية وكي فيجوال وتايبوجرافي عربي بيخلّي أي براند سهل يتحفظ.",cta1:"شوف أعمالي",cta2:"ابدأ مشروع",wt:"أعمال مختارة",ws:"اضغط على أي مشروع لتشوف التفاصيل. دراسات الحالة الكاملة على بيهانس.",wb:"كل الأعمال على بيهانس",st:"إيه اللي بعمله",ss:"أربع خدمات بلغة بصرية واحدة متسقة.",pt:"إزاي المشروع بيمشي",ps:"خطوات واضحة، تعرف دايمًا الجاي إيه.",at:"نبذة",tt:"الأدوات",qt:"آراء العملاء",qs:"استبدلها بآراء عملائك الحقيقية.",ct:"خلينا نشتغل سوا",cs:"احكيلي عن مشروعك. برد في خلال يومين عمل.",f1:"الاسم",f2:"الإيميل",f3:"تفاصيل المشروع",f4:"ابعت الرسالة",addp:"أضف مشروع",pn1:"العنوان (إنجليزي)",pn2:"العنوان (عربي)",pn3:"التصنيف",pn4:"السنة",pn5:"الوصف",pn6:"صورة الغلاف",pn7:"ارفع وانشر",del:"احذف المشروع",busy:"بيرفع…",err:"حصلت مشكلة. جرّب صورة أصغر.",up:"لأعلى",all:"الكل",open:"افتح على بيهانس",ok:"بيفتح تطبيق الإيميل…",
 a1:"أنا خالد، مصمم جرافيك بحوّل أي بريف لهوية بصرية واضحة. اشتغلت مع شركات ناشئة ووكالات وبراندات محلية، وبهتم بالخط والتنظيم والتفاصيل اللي بتصمد في الاستخدام الفعلي.",a2:"استبدل النص ده بقصتك والأسواق اللي بتشتغل فيها والعملاء اللي عايزهم.",
 cats:{b:"هوية بصرية",k:"كي فيجوال",t:"تايبوجرافي",s:"سوشيال ميديا"},
@@ -183,7 +196,7 @@ svc:[["الهوية البصرية","لوجو وألوان وخطوط ودليل
 pr:[["البريف","نتفق على الهدف والجمهور والموعد."],["الكونسبت","بعرض عليك ٢–٣ اتجاهات مع التبرير."],["التصميم","الاتجاه المختار بيتنفذ ويتظبط."],["التسليم","بتستلم ملفات منظمة ودليل استخدام."]],
 st:[["+٥٠","مشروع منفّذ"],["٥","سنين خبرة"],["+٣٠","عميل سعيد"]],
 q:[["خالد فهم البراند من أول اجتماع وسلّمنا نظام لسه بنستخدمه.","اسم العميل، الشركة"],["سريع ومنظم وممتاز في الخط العربي.","اسم العميل، الوكالة"]],
-pj:{d:"وصف قصير للمشروع والمشكلة اللي حلّها والنتيجة. عدّل النص ده.",c:"العميل",y:"السنة",r:"الدور"}}};
+pj:{d:"وصف قصير للمشروع والمشكلة اللي حلّها والنتيجة. عدّل النص ده.",c:"العميل",y:"السنة",r:"الدور",m:"السوق",tl:"المدة",b:"كل المشاريع",br:"البريف",ov:"نظرة عامة",wf:"خطوات الشغل",ch:"التحديات والحلول",pv:"السابق",nx:"التالي"}}};
 var B=[["Aurora Brand","أورورا","b","A","#2f4bff,#8a5cff","2025"],["Nile Motors","نايل موتورز","k","ن","#ff5a3d,#ffb23d","2025"],["Hurouf Lettering","حروف","t","ح","#0aa37f,#7be0b8","2024"],["Zahra Café","زهرة كافيه","b","Z","#d6336c,#ffa8c5","2024"],["Summer Campaign","حملة الصيف","k","S","#00a6d6,#6ee7ff","2024"],["Kalima Posters","بوسترات كلمة","t","ك","#7048e8,#b197fc","2023"],["Orbit Social Kit","أوربت","s","O","#1c1f2b,#4b57d6","2023"],["Baraka Foods","بركة","b","ب","#e67700,#ffd43b","2023"]];
 var P=B,U=[],own=false,AS=null,DB=null;function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function cv(p){return p[6]?'<div class="cover"><img alt="" src="'+esc(p[6])+'"></div>':'<div class="cover" style="background:linear-gradient(135deg,'+p[4]+')">'+p[3]+"</div>"}
@@ -196,18 +209,18 @@ var m=["Brand identity","Key visuals","Arabic typography","Social media","Letter
 var h=m.map(function(x){return"<span>"+x+"</span><b>✦</b>"}).join("");$("mq").innerHTML=h+h+h+h;
 var fl="<button data-f=all aria-pressed="+(cur==="all")+">"+t.all+"</button>";for(var k in t.cats)fl+="<button data-f="+k+" aria-pressed="+(cur===k)+">"+t.cats[k]+"</button>";$("fl").innerHTML=fl;
 $("gr").innerHTML=P.map(function(p,i){return'<button class="work" data-i="'+i+'"'+(cur!=="all"&&p[2]!==cur?" hidden":"")+">"+cv(p)+"<h3>"+nm(p)+"</h3><span>"+t.cats[p[2]]+"</span></button>"}).join("");
-var sc="";for(var k2 in t.cats)sc+='<option value="'+k2+'">'+t.cats[k2]+"</option>";$("sc").innerHTML=sc;
 $("sv").innerHTML=t.svc.map(function(s){return"<div><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div>"}).join("");
 $("pr").innerHTML=t.pr.map(function(s){return"<div><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div>"}).join("");
 $("stt").innerHTML=t.st.map(function(s){return"<div><b>"+esc(s[0])+"</b><span>"+s[1]+"</span></div>"}).join("");
 $("qs").innerHTML=t.q.map(function(s){return"<blockquote><p>"+s[0]+"</p><cite>"+s[1]+"</cite></blockquote>"}).join("")}
 document.addEventListener("click",function(e){var f=e.target.closest("[data-f]"),w=e.target.closest(".work");
 if(f){cur=f.dataset.f;render()}
-if(w){var p=P[w.dataset.i],t=g();$("dc").innerHTML=cv(p)+'<div class="dbody"><h3>'+nm(p)+"</h3><span>"+t.cats[p[2]]+"</span><p>"+esc(p[8]||t.pj.d)+'</p><div class="meta"><div><small>'+t.pj.y+"</small>"+esc(p[5])+'</div></div><div class="btns"><a class="btn p" target="_blank" rel="noopener" href="'+esc(C.behance||"https://www.behance.net/khaliedgamiel")+'">'+t.open+"</a>"+"</div></div>";$("dg").showModal()}
+if(w&&P[w.dataset.i][7]){location.hash="#/project/"+slug(P[w.dataset.i]);return}
+if(w){var p=P[w.dataset.i],t=g();$("dc").innerHTML=cv(p)+'<div class="dbody"><h3>'+nm(p)+"</h3><span>"+t.cats[p[2]]+"</span><p>"+esc((p[9]?p[9].overview:p[8])||t.pj.d)+'</p><div class="meta"><div><small>'+t.pj.y+"</small>"+esc(p[5])+'</div></div><div class="btns"><a class="btn p" target="_blank" rel="noopener" href="'+esc(C.behance||"https://www.behance.net/khaliedgamiel")+'">'+t.open+"</a>"+"</div></div>";$("dg").showModal()}
 });
 $("dx").onclick=function(){$("dg").close()};
 $("dg").addEventListener("click",function(e){if(e.target===this)this.close()});
-$("lg").onclick=function(){L=L==="en"?"ar":"en";render();try{localStorage.setItem("kg-l",L)}catch(x){}};
+$("lg").onclick=function(){L=L==="en"?"ar":"en";render();route();try{localStorage.setItem("kg-l",L)}catch(x){}};
 $("th").onclick=function(){var d=(R.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark";R.dataset.theme=d?"light":"dark";try{localStorage.setItem("kg-t",R.dataset.theme)}catch(x){}};
 $("fm").onsubmit=function(e){e.preventDefault();var f=e.target;$("ts").textContent=g().ok;location.href="mailto:"+(C.email||"hello@example.com")+"?subject="+encodeURIComponent("Project inquiry from "+f.n.value)+"&body="+encodeURIComponent(f.m.value+"\n\n"+f.n.value+" ("+f.e.value+")")};
 try{L=localStorage.getItem("kg-l")||"en";var s=localStorage.getItem("kg-t");if(s)R.dataset.theme=s}catch(x){}
@@ -225,8 +238,31 @@ if(n){T[l].name=n;T[l].logo=n}if(i)T[l].intro=i;if(a){T[l].a1=a;T[l].a2=""}
 if(d.avail===false)document.querySelector(".badge").style.display="none";
 links();render()}
 if(C.url&&C.key&&window.supabase){window.supabase.createClient(C.url,C.key).from("projects").select("*").order("created_at",{ascending:false}).then(function(r){
-if(r.data&&r.data.length){P=r.data.map(function(x){return[x.title,x.title_ar,x.category,"","",x.year,x.image_url,x.id,x.description]});render()}});window.supabase.createClient(C.url,C.key).from("settings").select("data").eq("id",1).maybeSingle().then(function(r){if(r.data&&r.data.data)applyS(r.data.data)})}
+if(r.data&&r.data.length){P=r.data.map(function(x){return[x.title,x.title_ar,x.category,"","",x.year,x.image_url,x.id,x.description,pd(x.description)]});render();route()}});window.supabase.createClient(C.url,C.key).from("settings").select("data").eq("id",1).maybeSingle().then(function(r){if(r.data&&r.data.data)applyS(r.data.data)})}
 render();
+
+function pd(d){if(d&&d.charAt(0)==="{"){try{var o=JSON.parse(d);if(o&&o.v===1)return o}catch(x){}}return null}
+function slug(p){return p[9]&&p[9].slug?p[9].slug:p[7]}
+function img(u){return /^https:\/\//.test(u||"")}
+function route(){var h=location.hash,m=h.match(/^#\/project\/(.+)$/),pj=$("pj"),mn=document.getElementById("top");
+if(!m){pj.hidden=true;mn.hidden=false;return}
+var id=decodeURIComponent(m[1]),L2=L==="ar",t=g(),real=P.filter(function(p){return p[7]}),ix=-1;
+real.forEach(function(p,i){if(slug(p)===id||p[7]===id)ix=i});
+if(ix<0){if(real.length){location.hash="#work"}return}
+var p=real[ix],d=p[9]||{overview:p[8]||""},n=String(ix+1).padStart(2,"0")+" / "+String(real.length).padStart(2,"0");
+var f=[["client",t.pj.c],["role",t.pj.r],["market",t.pj.m],["timeline",t.pj.tl]],st="";
+f.forEach(function(k){var v=k[0]==="timeline"?(d.timeline||p[5]):d[k[0]];if(v)st+="<div><small>"+k[1]+"</small><b>"+esc(v)+"</b></div>"});
+var o='<a class="back" href="#work">'+(L2?"→ ":"← ")+t.pj.b+'</a><div class="cat"><span>'+esc(t.cats[p[2]])+"</span><span>"+n+"</span></div><h1>"+nm(p)+"</h1>"+(d.subtitle?'<p class="st">'+esc(d.subtitle)+"</p>":"")+(st?'<div class="strip">'+st+"</div>":"");
+if(d.brief)o+='<div class="pcard"><small>'+t.pj.br+"</small><p>"+esc(d.brief)+"</p></div>";
+if(d.overview||d.headline)o+='<div class="pcard"><small>'+t.pj.ov+"</small>"+(d.headline?"<h2>"+esc(d.headline)+"</h2>":"")+"<p>"+esc(d.overview)+"</p></div>";
+var w=(d.workflow||[]).map(function(x,i){return'<div class="it"><em>'+String(i+1).padStart(2,"0")+"</em><h3>"+esc(x[0])+"</h3><p>"+esc(x[1])+"</p></div>"}).join(""),c=(d.challenges||[]).map(function(x){return'<div class="it"><h3>'+esc(x[0])+"</h3><p>"+esc(x[1])+"</p></div>"}).join("");
+if(w||c)o+='<div class="two"><div>'+(w?"<h2>"+t.pj.wf+"</h2>"+w:"")+"</div><div>"+(c?"<h2>"+t.pj.ch+"</h2>"+c:"")+"</div></div>";
+var gl=[p[6]].concat((d.gallery||[]).map(function(x){return x.url})).filter(img);
+o+='<div class="gal">'+gl.map(function(u){return'<img loading="lazy" alt="" src="'+esc(u)+'">'}).join("")+"</div>";
+var pv=real[(ix-1+real.length)%real.length],nx=real[(ix+1)%real.length];
+if(real.length>1)o+='<div class="pn"><a href="#/project/'+encodeURIComponent(slug(pv))+'"><small>'+t.pj.pv+"</small>"+nm(pv)+'</a><a href="#/project/'+encodeURIComponent(slug(nx))+'" style="text-align:end"><small>'+t.pj.nx+"</small>"+nm(nx)+"</a></div>";
+pj.innerHTML=o;pj.hidden=false;mn.hidden=true;window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
 </script>
 </body>
 </html>
