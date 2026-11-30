@@ -556,7 +556,7 @@ var h=m.map(function(x){return"<span>"+x+"</span><b>✦</b>"}).join("");if($("mq
 toolbar();grid();hero();reel();window.KGC&&KGC.scan();
 $("sv").innerHTML=t.svc.map(function(s){return"<div><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div>"}).join("");
 $("pr").innerHTML=t.pr.map(function(s){return"<div><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div>"}).join("");
-$("stt").innerHTML=t.st.map(function(s){return"<div><b data-cu>"+esc(s[0])+"</b><span>"+s[1]+"</span></div>"}).join("");
+$("stt").innerHTML=t.st.map(function(s){return"<div><b data-cu>"+esc(s[0])+"</b><span>"+s[1]+"</span></div>"}).join("");window.KGC&&KGC.scan();
 $("qs").innerHTML=t.q.map(function(s){return"<blockquote><p>"+s[0]+"</p><cite>"+s[1]+"</cite></blockquote>"}).join("")}
 document.addEventListener("click",function(e){var f=e.target.closest("[data-f]"),w=e.target.closest(".work");
 if(f){cur=f.dataset.f;render()}
@@ -670,11 +670,12 @@ return{rules:rules,show:show,tag:tag,go:go}})();
 <script>
 /* reusable count-up rule: any [data-cu] element ticks 0 -> its own number once when it enters the viewport; keeps surrounding text ([3], #2, 50+); reduced motion shows the final value. */
 (function(){var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,io=null;function ease(t){return 1-Math.pow(1-t,4)}
-function parts(el){var tx=el.dataset.cv||el.textContent,m=tx.match(/\d+/);if(!m)return null;return{pre:tx.slice(0,m.index),n:+m[0],suf:tx.slice(m.index+m[0].length)}}
-function run(el){var q=parts(el);if(!q||rm||q.n<1)return;var n=q.n,pre=q.pre,suf=q.suf,t0=null,last=pre+"0"+suf,dur=700+Math.min(n,60)*10;el.textContent=last;
-function f(ts){if(t0==null)t0=ts;if(el.textContent!==last)return;var p=Math.min(1,(ts-t0)/dur);last=pre+Math.round(n*ease(p))+suf;el.textContent=last;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function parts(el){var tx=el.dataset.cv||el.textContent,m=tx.match(/[\d\u0660-\u0669]+/);if(!m)return null;var ar=/[\u0660-\u0669]/.test(m[0]);return{pre:tx.slice(0,m.index),n:+m[0].replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}),ar:ar,suf:tx.slice(m.index+m[0].length)}}
+function fmt(n,ar){n=String(n);return ar?n.replace(/\d/g,function(c){return String.fromCharCode(1632+ +c)}):n}
+function run(el){var q=parts(el);if(!q||rm||q.n<1)return;var n=q.n,pre=q.pre,suf=q.suf,ar=q.ar,t0=null,last=pre+fmt(0,ar)+suf,dur=700+Math.min(n,60)*10;el.textContent=last;
+function f(ts){if(t0==null)t0=ts;if(el.textContent!==last)return;var p=Math.min(1,(ts-t0)/dur);last=pre+fmt(Math.round(n*ease(p)),ar)+suf;el.textContent=last;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 window.KGC={scan:function(){var els=document.querySelectorAll("[data-cu]:not([data-cud])");if(!els.length)return;if(rm||!("IntersectionObserver" in window)){els.forEach(function(e){e.dataset.cud=1});return}
-if(!io)io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);var el=x.target;setTimeout(function(){run(el)},260)}})},{threshold:.9,rootMargin:"0px 0px -8% 0px"});els.forEach(function(e){e.dataset.cud=1;var q=parts(e);if(q&&q.n>=1){e.dataset.cv=e.textContent;e.textContent=q.pre+"0"+q.suf}io.observe(e)})}};
+if(!io)io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);var el=x.target;setTimeout(function(){run(el)},260)}})},{threshold:.9,rootMargin:"0px 0px -8% 0px"});els.forEach(function(e){e.dataset.cud=1;var q=parts(e);if(q&&q.n>=1){e.dataset.cv=e.textContent;e.textContent=q.pre+fmt(0,q.ar)+q.suf}io.observe(e)})}};
 document.addEventListener("DOMContentLoaded",KGC.scan);addEventListener("load",KGC.scan)})();
 </script>
 </body>
