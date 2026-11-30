@@ -386,7 +386,7 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 .of{position:absolute;left:0;top:0;border-radius:50%;object-fit:cover;opacity:0;transition:opacity .6s ease;box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 4px 12px rgba(0,0,0,.35);background:#fff}
 .orh.on .or{opacity:1;transform:none}.orh.on .of{opacity:1}
 .of.oa{border-radius:22%;background:none;box-shadow:0 4px 12px rgba(0,0,0,.4);object-fit:contain}
-@media (max-width:600px){.stats{gap:68px 24px}}
+@media (max-width:600px){.stats{gap:76px 24px}}
 .orh{text-align:center}
 @media (prefers-reduced-motion:reduce){.or,.of{transition:none}}
 /* photo anchored to the top of the hero: the flat crown cut runs off-screen, nothing is drawn or faded at the top */
@@ -706,7 +706,7 @@ src.forEach(function(u,i){var f=document.createElement("img");f.className="of "+
 cell.appendChild(o);cell.classList.add("orh");
 var fl=o.querySelectorAll(".of"),N=fl.length,cx=0,cy=0,d=28,rx=100,ry=40,raf=0,vis=true,on=false,T0=0,T0s=0,W=.4;
 function lay(){var u=Math.max(40,b.offsetHeight),c=cell.getBoundingClientRect();cx=c.width/2;cy=c.height/2;d=Math.round(Math.max(22,Math.min(30,u*.4)));
-rx=Math.max(u*1.5,Math.min(u*3.4,c.width/2-d/2-4));ry=innerWidth<=600?c.height/2+16:Math.max(rx*.4,c.height/2+30);
+rx=Math.max(u*1.5,Math.min(u*3.4,c.width/2-d/2-4));ry=innerWidth<=600?c.height/2+12:Math.max(rx*.4,c.height/2+30);
 var e=ring.style;e.left=(cx-rx)+"px";e.top=(cy-ry)+"px";e.width=(2*rx)+"px";e.height=(2*ry)+"px";fl.forEach(function(f){f.style.width=f.style.height=d+"px"});draw(T0)}
 function draw(t){fl.forEach(function(f,i){var th=i*2*Math.PI/N+phase+t*W,sn=Math.sin(th),x=cx+rx*Math.cos(th),y=cy+ry*sn,sc=.84+.16*(sn+1)/2;f.style.transform="translate("+(x-d/2)+"px,"+(y-d/2)+"px) scale("+sc+")";f.style.zIndex=sn>0?2:0})}
 function loop(ts){if(!T0s)T0s=ts;T0=(ts-T0s)/1000;draw(T0);raf=vis&&!document.hidden?requestAnimationFrame(loop):0}
@@ -728,6 +728,20 @@ addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var
 document.addEventListener("mouseleave",function(){tx=ty=0;go();cur(false)})})();
 window.KGO();addEventListener("load",window.KGO);
 </script>
-</body>
+<style>.eyl{position:absolute;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse at 50% 50%,#000 52%,transparent 100%);background-repeat:no-repeat}.eyl.on{opacity:1}.eyl.b{transform-origin:50% 0;opacity:0}@media (prefers-reduced-motion:reduce){.eyl{display:none}}</style><script>(function(){var hp=document.getElementById("hp"),im=document.getElementById("hpi");if(!hp||!im||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var EX=946,EY=498,EW=46,EH=50,BY=500,BH=16,A=document.createElement("div"),B=document.createElement("div");A.className="eyl";B.className="eyl b";hp.appendChild(A);hp.appendChild(B);
+var s=1,ox=0,oy=0,g=0,gt=0,bl=0,bs=0,raf=0,armed=0,t0=0;
+function lay(){var w=im.clientWidth,h=im.clientHeight;if(!w||!h)return;s=Math.min(w/1400,h/1368);ox=im.offsetLeft+(w-1400*s)/2;oy=im.offsetTop+h-1368*s;
+var u="url("+(im.currentSrc||im.src)+")",bsz=1400*s+"px "+1368*s+"px";
+[[A,EX,EY,EW,EH],[B,EX,BY,EW,BH]].forEach(function(a){var e=a[0];e.style.left=ox+a[1]*s+"px";e.style.top=oy+a[2]*s+"px";e.style.width=a[3]*s+"px";e.style.height=a[4]*s+"px";e.style.backgroundImage=u;e.style.backgroundSize=bsz;e.dataset.x=a[1];e.dataset.y=a[2]})}
+function draw(){var d=g*8*s;[A,B].forEach(function(e){e.style.backgroundPosition=(-e.dataset.x*s+d)+"px "+(-e.dataset.y*s)+"px"});
+var k=bl;B.style.opacity=Math.min(1,k*1.4);B.style.transform="scaleY("+(1+k*2.2)+")"}
+function step(t){g+=(gt-g)*.12;if(bs){var p=(t-t0)/340;if(p>=1){bs=0;bl=0}else bl=Math.sin(Math.PI*p)}draw();if(Math.abs(gt-g)>.003||bs)raf=requestAnimationFrame(step);else raf=0}
+function go(){if(!raf)raf=requestAnimationFrame(step)}
+function arm(){if(armed)return;armed=1;lay();A.classList.add("on")}
+addEventListener("resize",function(){if(armed)lay()});
+hp.addEventListener("pointerenter",function(e){if(e.pointerType==="touch")return;arm();if(!bs){bs=1;t0=performance.now();go()}});
+addEventListener("pointermove",function(e){if(e.pointerType==="touch"||!armed)return;var r=im.getBoundingClientRect(),cx=r.left+(ox-im.offsetLeft)+(EX+EW/2)*s;gt=Math.max(-1,Math.min(1,(e.clientX-cx)/(innerWidth*.35)));go()},{passive:true});
+hp.addEventListener("pointerenter",function(){},{passive:true})})();</script></body>
 </html>
 
