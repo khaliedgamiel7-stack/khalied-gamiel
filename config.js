@@ -1,9 +1,9 @@
 // عدّل القيم دي ببياناتك. (مفتاح anon آمن إنه يبقى ظاهر، الحماية من إعدادات setup.sql)
 window.SITE = {
-  url: "",            // Supabase Project URL
-  key: "",            // Supabase anon public key
-  email: "hello@example.com",
+  url:  "https://lodvyatiweoowptjmfjg.supabase.co",
+  key: "sb_publishable_MJI8r3ySTns-d65OuPcq_g_qEmYFuWK", 
+  email: "khaliedgamiel7@gmail.com",
   behance: "https://www.behance.net/khaliedgamiel",
-  whatsapp: "",       // رقم بدون + مثال: 201001234567 (سيبه فاضي لو مش عايزه)
-  instagram: ""       // لينك الإنستجرام (سيبه فاضي لو مش عايزه)
+  whatsapp: "01022492483",       // رقم بدون + مثال: 201001234567 (سيبه فاضي لو مش عايزه)
+  instagram: "https://www.instagram.com/gamielkhalied/"       // لينك الإنستجرام (سيبه فاضي لو مش عايزه)
 };
