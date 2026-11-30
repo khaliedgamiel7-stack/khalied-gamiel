@@ -504,7 +504,7 @@ var P=B,U=[],own=false,AS=null,DB=null;function esc(x){return String(x==null?"":
 function cv(p){return p[6]?'<div class="cover"><img alt="" src="'+esc(p[6])+'"></div>':'<div class="cover" style="background:linear-gradient(135deg,'+p[4]+')">'+p[3]+"</div>"}
 function nm(p){return esc(L==="ar"&&p[1]?p[1]:p[0])}
 var L="en",R=document.documentElement,$=function(i){return document.getElementById(i)},cur="all";
-var COUNTRIES=[["sa","Saudi Arabia","السعودية"],["ae","United Arab Emirates","الإمارات"],["eg","Egypt","مصر"],["kw","Kuwait","الكويت"]];function coL(c){for(var i=0;i<COUNTRIES.length;i++)if(COUNTRIES[i][0]===c)return COUNTRIES[i][L==="ar"?2:1];return""}
+var COUNTRIES=[["eg","Egypt","مصر"],["tr","Türkiye","تركيا"],["ae","UAE","الإمارات"],["sa","Saudi Arabia","السعودية"]];function coL(c){for(var i=0;i<COUNTRIES.length;i++)if(COUNTRIES[i][0]===c)return COUNTRIES[i][L==="ar"?2:1];return""}
 var VW="wide",F={sv:[],cat:[],co:[],cl:[],yr:[]},Q="",lastL="";try{VW=localStorage.getItem("kg-v")||"wide"}catch(x){}
 function info(p){var d=p[9]||{},ar=L==="ar",role=(ar&&d.role_ar)||d.role||"";return{cl:(ar&&d.client_ar)||d.client||nm(p),sub:(ar&&d.subtitle_ar)||d.subtitle||"",sv:role?role.split(/\s*(?:&|,|،)\s*/).filter(Boolean).map(function(s){return s.charAt(0).toUpperCase()+s.slice(1)}):[],yr:String(p[5]||""),cat:p[2],co:d.country||""}}
 function wk(p,i){var t=g(),n=info(p),fr=p[6]?'<img alt="" loading="lazy" src="'+esc(p[6])+'">':'<div class="ph">'+esc(p[3])+"</div>";
