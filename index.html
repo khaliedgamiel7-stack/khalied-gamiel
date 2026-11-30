@@ -409,7 +409,7 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 <div class="wrap pjv" id="pj" hidden></div>
 <main id="top">
 <div class="h2" id="hero"><h1 class="sr" data-t="name">Khalied Gamiel</h1>
-<div class="hrow" id="hrow" aria-hidden="true"><span class="hw" id="hw1"></span><picture class="hp" id="hp"><source media="(max-width:820px)" srcset="img/hero-photo-sm.webp"><img id="hpi" src="img/hero-photo.webp" alt="" width="1400" height="1368" decoding="async" fetchpriority="high"></picture><span class="hw" id="hw2"></span></div>
+<div class="hrow" id="hrow" aria-hidden="true"><span class="hw" id="hw1"></span><picture class="hp" id="hp"><source media="(max-width:820px)" srcset="img/hero-photo-sm.webp"><img id="hpi" src="img/hero-photo.webp" alt="" width="1400" height="1368" decoding="async" fetchpriority="high"><picture class="hx" id="hxf"><source media="(max-width:820px)" srcset="img/hero-f-sm.webp"><img src="img/hero-f.webp" alt="" width="1400" height="1368" decoding="async"></picture><picture class="hx" id="hxl"><source media="(max-width:820px)" srcset="img/hero-l-sm.webp"><img src="img/hero-l.webp" alt="" width="1400" height="1368" decoding="async"></picture></picture><span class="hw" id="hw2"></span></div>
 <div class="hb2"><div class="hl2"><span class="badge"><i></i><span data-t="avail">Available for new projects</span></span><p data-t="intro">Graphic designer building brand identities, key visuals and Arabic typography that make companies easy to remember.</p></div>
 <a class="pill" href="#contact" data-t="cta2">Start a project</a></div></div>
 <section class="reel" id="reel" aria-label="Featured work"><h2 class="sr" data-t="n1">Work</h2>
@@ -728,17 +728,11 @@ addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var
 document.addEventListener("mouseleave",function(){tx=ty=0;go();cur(false)})})();
 window.KGO();addEventListener("load",window.KGO);
 </script>
-<style>.eyl{position:absolute;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse at 50% 50%,#000 45%,transparent 100%);background-repeat:no-repeat}.eyl.on{opacity:1}@media (prefers-reduced-motion:reduce){.eyl{display:none}}</style><script>(function(){var hp=document.getElementById("hp"),im=document.getElementById("hpi");if(!hp||!im||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-var EX=860,EY=425,EW=250,EH=200,AMP=16,A=document.createElement("div");A.className="eyl";hp.appendChild(A);
-var s=1,ox=0,oy=0,g=0,gt=0,raf=0,armed=0;
-function lay(){var w=im.clientWidth,h=im.clientHeight;if(!w||!h)return;s=Math.min(w/1400,h/1368);ox=im.offsetLeft+(w-1400*s)/2;oy=im.offsetTop+h-1368*s;
-A.style.left=ox+EX*s+"px";A.style.top=oy+EY*s+"px";A.style.width=EW*s+"px";A.style.height=EH*s+"px";A.style.backgroundImage="url("+(im.currentSrc||im.src)+")";A.style.backgroundSize=1400*s+"px "+1368*s+"px"}
-function draw(){A.style.backgroundPosition=(-EX*s+g*AMP*s)+"px "+(-EY*s)+"px"}
-function step(){g+=(gt-g)*.12;draw();if(Math.abs(gt-g)>.003)raf=requestAnimationFrame(step);else raf=0}
-function go(){if(!raf)raf=requestAnimationFrame(step)}
-function arm(){if(armed)return;armed=1;lay();A.classList.add("on")}
-addEventListener("resize",function(){if(armed)lay()});
-addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=im.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;arm();gt=Math.max(-1,Math.min(1,(e.clientX/innerWidth-.5)/.1667));go()},{passive:true})})();</script></body>
+<style>.eyl{position:absolute;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse at 50% 50%,#000 45%,transparent 100%);background-repeat:no-repeat}.eyl.on{opacity:1}@media (prefers-reduced-motion:reduce){.eyl{display:none}}</style><style>.hp .hx{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0}.hp .hx img{position:absolute;left:0;bottom:0;width:100%;height:100%;max-height:none}#hxf{opacity:1}</style><script>(function(){var f=document.getElementById("hxf"),l=document.getElementById("hxl"),b=document.getElementById("hpi");if(!f||!l||!b)return;var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,s=0,st=0,raf=0;
+function sm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
+function draw(){var m=Math.abs(s);var wl=s<0?sm(.05,.3,m):0,wf=s>0?1-sm(.05,.3,m):1;if(s<0)wf=1-sm(.9,1,wl);l.style.opacity=wl.toFixed(3);f.style.opacity=wf.toFixed(3);b.style.visibility=(s>0&&wf<.995)?"visible":"hidden"}
+function step(){s+=(st-s)*.1;draw();if(Math.abs(st-s)>.002)raf=requestAnimationFrame(step);else{s=st;draw();raf=0}}
+if(!rm)addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var h=document.getElementById("hp").getBoundingClientRect();if(h.bottom<0||h.top>innerHeight)return;st=Math.max(-1,Math.min(1,(e.clientX/innerWidth-.5)*2));if(!raf)raf=requestAnimationFrame(step)},{passive:true});
+document.querySelectorAll("#hxl img,#hxf img").forEach(function(i){i.loading="eager"});draw()})();</script></body>
 </html>
 
-<!-- rt 01:32 -->
