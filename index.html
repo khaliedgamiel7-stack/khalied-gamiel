@@ -293,19 +293,15 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 /* ===== home reel (thiswasmajor.com home: pinned full-viewport stage, one slide per featured project) ===== */
 /* story strip */
 .story{position:relative;padding:0;background:#000;color:#e5f4ff;border-bottom:1px solid var(--line)}
-.sts{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
-.stb,.stcv{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:var(--fx,50%) 50%}
-.stcv{opacity:0;transition:opacity .4s}.stcv.rdy{opacity:1}
-.sts::after{content:"";position:absolute;inset:0 0 auto 0;height:130px;background:linear-gradient(rgba(0,0,0,.6),transparent);pointer-events:none}
-.stg{position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.55) 55%,rgba(0,0,0,.75));pointer-events:none}
-.stc{position:absolute;inset:auto 0 0 0;padding:0 var(--px) clamp(40px,7vh,84px);display:flex;justify-content:center;pointer-events:none}
-.stc div{position:absolute;bottom:clamp(40px,7vh,84px);max-width:min(880px,calc(100% - 2*var(--px)));direction:rtl;text-align:center;display:grid;gap:10px;justify-items:center;opacity:0;will-change:opacity}
-.stc b{font:400 clamp(30px,3vw,48px)/1.1 "Lalezar","Cairo",sans-serif;color:var(--acc)}
-.stc p{margin:0;padding:.35em .8em .45em;background:rgba(0,0,0,.66);font:600 clamp(18px,1.6vw,26px)/1.65 "Cairo",sans-serif;color:#fff;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.stc i{display:none}
-.stp{position:absolute;inset:auto var(--px) 16px;display:flex;gap:6px;direction:ltr}
-.stp i{flex:1;height:2px;background:rgba(255,255,255,.25);overflow:hidden}.stp i::after{content:"";display:block;height:100%;background:var(--acc);transform:scaleX(var(--f,0));transform-origin:left}
-.story.stfb{height:auto!important}.stfb .sts{position:static;height:auto;padding:70px var(--px)}.stfb .stb,.stfb .stcv,.stfb .stg,.stfb .stp,.stfb .sts::after{display:none}.stfb .stc{position:static;display:block;padding:0}.stfb .stc div{position:static;opacity:1!important;transform:none!important;margin:0 0 56px;max-width:none}.stfb .stc div img{width:100%;display:block;margin-bottom:14px;image-rendering:pixelated}.stfb .stc i{display:block;font:400 12px/1 var(--mono);color:#8a8a8a;direction:ltr;text-align:left}
+.story{background:#000}
+.stx{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:#000}
+.stx video,.stx>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 50%;display:block}
+.stx::before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:linear-gradient(rgba(0,0,0,.5),transparent);z-index:1;pointer-events:none}
+.stx .stg{position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,rgba(0,0,0,.55) 55%,rgba(0,0,0,.75));pointer-events:none;z-index:1}
+.stx .stt{position:absolute;z-index:2;inset:auto 0 0 0;padding:0 var(--px) clamp(40px,8vh,90px);direction:rtl;text-align:center;display:grid;gap:10px;justify-items:center}
+.stx .stt i{font:600 12px/1 "Anton",sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.6);direction:ltr}
+.stx .stt b{font:400 clamp(30px,3vw,48px)/1.1 "Lalezar","Cairo",sans-serif;color:var(--acc)}
+.stx .stt p{margin:0;max-width:min(880px,100%);padding:.35em .8em .45em;background:rgba(0,0,0,.66);font:600 clamp(18px,1.6vw,26px)/1.65 "Cairo",sans-serif;color:#fff;border-radius:4px}
 .reel{position:relative;height:calc((var(--n,3) + 1)*100vh);height:calc((var(--n,3) + 1)*100svh);background:#000}
 .rs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;color:#e5f4ff}
 .rvid,.sl .md{position:absolute;inset:0;z-index:-1;background:#000}
@@ -432,7 +428,7 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 <div class="hrow" id="hrow" aria-hidden="true"><span class="hw" id="hw1"></span><picture class="hp" id="hp"><img id="hpi" src="img/hf-c.webp" alt="" width="800" height="782" decoding="async" fetchpriority="high"></picture><span class="hw" id="hw2"></span></div>
 <div class="hb2"><div class="hl2"><span class="badge"><i></i><span data-t="avail">Available for new projects</span></span><p data-t="intro">Graphic designer building brand identities, key visuals and AI videos that make companies easy to remember.</p></div>
 <a class="pill" href="#contact" data-t="cta2">Start a project</a></div></div>
-<section id="story" class="story" aria-label="Career story"><div class="sts"><img class="stb" id="sst" alt="" decoding="async"><canvas class="stcv" id="scv" aria-hidden="true"></canvas><div class="stg"></div><div class="stc" id="stc"></div><div class="stp" id="stp" aria-hidden="true"></div></div></section>
+<section id="story" class="story" aria-label="Career story"></section>
 <section class="reel" id="reel" aria-label="Featured work"><h2 class="sr" data-t="n1">Work</h2>
 <div class="rs"><div class="rvid" id="rvid" aria-hidden="true"></div><div id="rt"></div>
 <div class="rbs" id="rbs"></div>
@@ -798,38 +794,20 @@ var STRIP=[["البداية","كنت المفروض بذاكر. كنت قاعد 
 ["زايد","وبعدها إيجنسي في الشيخ زايد. هنا اتعلمت إزاي الشغل يعدي على تلات ناس قبل ما يطلع.",10,14,35],
 ["الليل","وبعدها بقيت أشتغل من البيت بالليل، مع مزيج وVETO. هدوء، شاشتين، وقهوة بتبرد.",14,18,55],
 ["الطريق","ودلوقتي أنا لوحدي على الطريق، وده أحسن مكان وقفت فيه.",18,20.2,55]];
-(function(){var st=document.getElementById("story"),cv=document.getElementById("scv"),im=document.getElementById("sst"),sc=document.getElementById("stc"),sp=document.getElementById("stp");if(!st||!cv)return;
-var N=STRIP.length;
-sc.innerHTML=STRIP.map(function(r,i){return '<div lang="ar"><img src="img/strip/0'+(i+1)+'.webp" alt="" loading="lazy" width="1400" height="781" hidden><i>0'+(i+1)+' / 0'+N+'</i><b>'+r[0]+'</b><p>'+r[1]+'</p></div>'}).join("");
-sp.innerHTML=STRIP.map(function(){return "<i></i>"}).join("");
-var cap=sc.children,bars=sp.children,ctx=cv.getContext&&cv.getContext("2d");
-/* reduce-motion keeps the scrub (it only follows the user's own scroll) but drops smoothing and fades */
-var rmq=matchMedia("(prefers-reduced-motion:reduce)");
-function fallback(){st.classList.add("stfb");sc.querySelectorAll("img").forEach(function(m){m.hidden=false})}
-if(!ctx||!window.Blob||!window.URL||!window.fetch){fallback();return}
-var PACK={"fd":[{"s":0,"o":[0,34966,69706,103180,137396,170574,203496,236750,269948,304384,336594,367228,397676,428816,463500,498526]},{"s":15,"o":[0,33662,67054,99798,142054,182816,222770,263652,305542,348666,390936,432536,475416,518476,562716,606650,650422,694342,738364,783556,826806,867582,907370,941102]},{"s":38,"o":[0,31872,64332,103414,144500,185506,229772,272934,316118,360914,405700,451262,496948,542640,588380,634054,681578,727298,772730,818358,863364,909768,953980,996710,1039334]},{"s":62,"o":[0,43100,85818,125654,162086,198044,233092,269378,304834,340158,375800,411384,448200,483936,519604,555836,592276,629950,666472,702056,738794,774610,811990,847666,882458,917730,951796,985300,1018212,1051530,1083692,1114622,1149146,1179264,1209220,1240006,1270464,1302376,1333478]},{"s":100,"o":[0,39602,80174,118680,158276,196610,234546,272604,310058,347678,384372,420198,455930,491056,527390,562292,596524,631056,665300,699730,733966,767714,801160,834200,868704,901484,933702,966642,998626,1031338,1063796,1095312,1127252,1158674,1191794,1223088,1253436,1284760,1314764,1345592,1375540]},{"s":140,"o":[0,28096,55588,81870,108844,135450,161600,188242,214368,240586,266212,291388,316642,341468,367106,391958,416022,440498,464420,488652,512684,536156,559504,582510,606864,630352,653266,676652,699674,723472,746936,769872,793148,816052,840290,863738,886870,910730,934076,958542,982398]},{"s":180,"o":[0,22916,46442,69230,91350,114408,138128,162818,186316,208900,232274,254374,277196,299574,320878,342848,364858,387798,409736,431208,453562,475836,498902,521000]}],"fm":[{"s":0,"o":[0,18088,35718,53316,70868,88318,106366,124048,141148,157260,174164,191156,209726]},{"s":12,"o":[0,18086,36242,54386,76756,98994,122072,145026,168304,191332,215322,239094,263130,286808,311256,335324,358926,381320,402490]},{"s":30,"o":[0,18292,36256,57296,80798,103636,126866,149996,174158,198368,222520,246844,271370,295692,320186,344272,368784,392948,416564,439714,464534]},{"s":50,"o":[0,22854,44574,64858,85050,104658,124456,144036,163914,183962,204044,224256,244844,265164,285252,305454,326094,346294,366374,385718,405508,424286,442772,461504,479304,496444,512796,528606,545580,562286,578910]},{"s":80,"o":[0,23504,46844,69828,92602,114912,137472,159176,180650,201546,222722,243434,263844,283800,305080,325328,345602,365450,385588,405658,424892,443860,463858,483004,502236,520984,540252,559420,577996,595960,614918,632616,650276]},{"s":112,"o":[0,15562,30848,46168,61520,76654,92002,106986,121904,136444,151170,165862,180170,194120,208688,222406,236220,249676,263640,277268,290628,303798,317902,331448,344956,358362,372346,385956,399496,412876,427126,440892,454838]},{"s":144,"o":[0,11568,22756,34580,46338,58330,69842,82020,93658,104998,115870,127290,138292,149214,159958,171222,182432,193792,204758]}]};
-var mob=innerWidth<=900,dir=mob?"fm":"fd",FPS=mob?8:10,P=PACK[dir],F=P[N-1].s+P[N-1].o.length-1,imgs=new Array(F),got=0,W=0,H=0,sceneI=0,tgt=0,cur=0,run=false,state=[],active=0,failed=0;
-function loadScene(k,done){var p=P[k];fetch("img/strip/"+dir+"-"+k+".bin").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(buf){var n=p.o.length-1,left=n;
-for(var j=0;j<n;j++)(function(j){var m=new Image();m.onload=function(){imgs[p.s+j]=m;got++;if(got===1)cv.classList.add("rdy");draw()};m.onerror=function(){};m.src=URL.createObjectURL(new Blob([buf.slice(p.o[j],p.o[j+1])],{type:"image/webp"}))})(j);
-state[k]=2;done()}).catch(function(){state[k]=0;failed++;done()})}
-function nextScene(){var best=-1,bd=99;for(var k=0;k<N;k++)if(!state[k]){var d=Math.abs(k-sceneI)+(k<sceneI?.5:0);if(d<bd){bd=d;best=k}}return best}
-var go=false;function pump(){if(!go)return;while(active<2){var k=nextScene();if(k<0)return;if(failed>3){return}state[k]=1;active++;loadScene(k,function(){active--;pump()})}}
-function size(){var d=Math.min(devicePixelRatio||1,2);W=Math.round(innerWidth*d);H=Math.round(innerHeight*d);cv.width=W;cv.height=H}
-function nearest(i){for(var k=i;k>=0;k--)if(imgs[k])return imgs[k];for(k=i;k<F;k++)if(imgs[k])return imgs[k];return null}
-function cover(m,al,fx){var r=Math.max(W/m.naturalWidth,H/m.naturalHeight),w=m.naturalWidth*r,h=m.naturalHeight*r;ctx.globalAlpha=al;ctx.drawImage(m,-(w-W)*fx,-(h-H)/2,w,h)}
-function draw(){if(!got)return;var p=cur*FPS,i=Math.min(F-1,Math.floor(p)),f=p-i,a=nearest(i),b=nearest(Math.min(F-1,i+1)),fx=(STRIP[sceneI][4]||50)/100;ctx.globalAlpha=1;if(a)cover(a,1,fx);if(b&&b!==a&&f>.02)cover(b,f,fx);ctx.globalAlpha=1}
-function prog(){var h=st.offsetHeight-innerHeight;return Math.min(1,Math.max(0,(scrollY-st.offsetTop)/Math.max(1,h)))}
-function upd(){var calm=rmq.matches,p=prog(),x=p*N,i=Math.min(N-1,Math.floor(x)),f=x-i,r=STRIP[i];tgt=r[2]+f*(r[3]-r[2]);
-if(i!==sceneI||!upd.d){sceneI=i;upd.d=1;im.src="img/strip/0"+(i+1)+".webp";st.style.setProperty("--fx",(r[4]||50)+"%");pump()}
-for(var k=0;k<cap.length;k++){var o=0;if(k===i)o=calm?1:Math.max(0,Math.min(1,f/.14,(1-f)/.14));cap[k].style.opacity=o;cap[k].style.transform=calm?"none":"translateY("+((1-o)*8)+"px)"}
-for(k=0;k<bars.length;k++)bars[k].style.setProperty("--f",k<i?1:k===i?f:0);
-if(!run){run=true;requestAnimationFrame(loop)}}
-function loop(){var d=tgt-cur;if(rmq.matches||Math.abs(d)<.004){cur=tgt;run=false}else cur+=d*.2;draw();if(run)requestAnimationFrame(loop)}
-var tk=false;addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;upd()})},{passive:true});
-function meas(){size();st.style.height=(innerHeight*(1+N*.75))+"px";upd();draw()}
-addEventListener("resize",meas);meas();
-if("IntersectionObserver" in window)new IntersectionObserver(function(e){if(!go&&e[0].isIntersecting){go=true;pump()}},{rootMargin:"1800px 0px"}).observe(st);else{go=true;pump()}
-setTimeout(function(){if(!got&&failed>3)fallback()},15000)})();
+(function(){var st=document.getElementById("story");if(!st)return;
+var N=STRIP.length,mob=innerWidth<=900,sfx=mob?"m":"d",rmq=matchMedia("(prefers-reduced-motion:reduce)"),cn=navigator.connection||{};
+st.innerHTML=STRIP.map(function(r,i){var n=i+1;return '<article class="stx" lang="ar" style="--fx:'+(r[4]||50)+'%"><img src="img/story/p'+n+'.webp" alt="" width="1280" height="720" loading="'+(i?"lazy":"eager")+'" decoding="async"><div class="stg"></div><div class="stt"><i>0'+n+' / 0'+N+'</i><b>'+r[0]+'</b><p>'+r[1]+'</p></div></article>'}).join("");
+var arts=st.children,vids=[];
+function stills(){return rmq.matches||cn.saveData||!document.createElement("video").canPlayType||!document.createElement("video").canPlayType('video/mp4; codecs="avc1.4d401e"')}
+function mk(i){if(vids[i]||stills())return vids[i];var v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.setAttribute("aria-hidden","true");v.poster="img/story/p"+(i+1)+".webp";v.src="img/story/s"+(i+1)+"-"+sfx+".mp4";arts[i].insertBefore(v,arts[i].children[1]);vids[i]=v;return v}
+function stop(){vids.forEach(function(v){v&&v.pause()})}
+if(!("IntersectionObserver" in window))return;
+/* preload: a scene's file is requested only when it is within one screen of the viewport (the next scene, never the whole set) */
+var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mk([].indexOf.call(arts,e.target))})},{rootMargin:"100% 0px"});
+var vis=new IntersectionObserver(function(es){es.forEach(function(e){var i=[].indexOf.call(arts,e.target),v=vids[i];if(!v)return;if(e.isIntersecting&&!document.hidden&&!rmq.matches){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});
+for(var i=0;i<N;i++){near.observe(arts[i]);vis.observe(arts[i])}
+document.addEventListener("visibilitychange",function(){if(document.hidden)stop()});
+(rmq.addEventListener?rmq.addEventListener("change",function(){if(rmq.matches)stop()}):0)})();
 </script>
 <style>.sc .im.c2{grid-template-columns:repeat(2,minmax(0,1fr))}</style>
 </body>
