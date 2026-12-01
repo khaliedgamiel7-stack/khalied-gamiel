@@ -833,8 +833,8 @@ var STRIP=[["البداية","كنت المفروض بذاكر. كنت قاعد 
 ["طنطا","أول شغل حقيقي: عيادة ومحل صغيرين. لافتة، بروشور، وأي حاجة تتحل بلون.",4.5,6.1],
 ["المحلة","اشتغلت في شركة THE ADDERESS ADV. أول مرة أشوف شغلي مطبوع ومتركب على حيطة.",6.9,8.8],
 ["زايد","وبعدها إيجنسي في الشيخ زايد. هنا اتعلمت إزاي الشغل يعدي على تلات ناس قبل ما يطلع.",10.3,12.5],
-["الليل","وبعدها بقيت أشتغل من البيت بالليل، مع مزيج وVETO. هدوء، شاشتين، وقهوة بتبرد.",13.7,16],
-["الطريق","و دلوقتي أنا NDA FREELANCER و ده أحسن مكان وقفت فيه",19,22.9]],CUT=[0,1.75,4.25,6.5,9.63,12.96,16.46,18.375,22.917];
+["الليل","و بعدها بقيت أشتغل من البيت مع مزيج ثم VETO في هدوء شديد",13.7,16],
+["الطريق","و دلوقتي أنا NDA FREELANCER و ده أحسن مكان وقفت فيه",19,23.2]],CUT=[0,1.75,4.25,6.5,9.63,12.96,16.46,18.375,22.917];
 (function(){var st=document.getElementById("story");if(!st)return;
 var N=STRIP.length,NS=CUT.length-1,mob=innerWidth<=900,rmq=matchMedia("(prefers-reduced-motion:reduce)"),cn=navigator.connection||{};
 st.innerHTML='<div class="sth"><div class="sts" lang="ar"><img src="img/story/flow-p.webp" alt="" width="1280" height="720" decoding="async"><div class="stg"></div>'+STRIP.map(function(r,i){return '<article class="stt"><i>0'+(i+1)+' / 0'+N+'</i><b>'+r[0]+'</b><p>'+r[1]+'</p></article>'}).join("")+'<div class="stp">'+CUT.slice(1).map(function(){return "<i></i>"}).join("")+'</div></div></div>';
