@@ -403,13 +403,13 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 .hl2 .badge{background:rgba(10,10,10,.08);border-color:rgba(10,10,10,.35);color:#0a0a0a}
 .hl2 p{color:#1a1a1a}
 /* hero bio (his own text, shown in English; Arabic keeps the short Arabic tagline) */
-.hbio{max-width:min(62ch,40vw);display:grid;gap:3px;font:600 clamp(13px,.95vw,15px)/1.4 var(--ui);color:#0a0a0a;text-transform:none;letter-spacing:0}
+.hbio{max-width:min(62ch,40vw);display:block;font:600 clamp(13px,.95vw,15px)/1.38 var(--ui);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35);text-transform:none;letter-spacing:0}
 .hbio p{margin:0;max-width:none;font:inherit;letter-spacing:0;text-transform:none;color:inherit}
-.hbio .hi{color:#7a3d00;font-weight:700}
-@media (min-width:900px) and (max-height:700px){.hbio{max-width:min(112ch,56vw);font-size:12.5px;gap:2px}}
+.hbio .hi{color:inherit;font-weight:inherit}
+@media (min-width:900px) and (max-height:700px){.hbio{max-width:min(112ch,56vw);font-size:12.5px}}
 html[lang=ar] .hbio{display:none}
 html:not([lang=ar]) .hin{display:none}
-@media (max-width:820px){.hbio{max-width:100%;font-size:12px;line-height:1.36;gap:2px}.hb2{gap:10px!important}}
+@media (max-width:820px){.hbio{max-width:100%;font-size:12px;line-height:1.36}.hb2{gap:10px!important}}
 .pill{background:#0a0a0a;color:#fac00b;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .pill:hover{box-shadow:0 16px 50px rgba(0,0,0,.4)}
 :root.hy[data-theme] .nl a,:root.hy[data-theme] .nr>a,:root.hy[data-theme] .logo{color:#0a0a0a}
@@ -457,7 +457,7 @@ html:not([lang=ar]) .hin{display:none}
 <main id="top">
 <div class="h2" id="hero"><h1 class="sr" data-t="name">Khalied Gamiel</h1>
 <div class="hrow" id="hrow" aria-hidden="true"><span class="hw" id="hw1"></span><picture class="hp" id="hp"><img id="hpi" src="img/hf-c.webp" alt="" width="800" height="782" decoding="async" fetchpriority="high"></picture><span class="hw" id="hw2"></span></div>
-<div class="hb2"><div class="hl2"><span class="badge"><i></i><span data-t="avail">Available for new projects</span></span><p data-t="intro" class="hin">Graphic designer building brand identities, key visuals and AI videos that make companies easy to remember.</p><div class="hbio" lang="en" dir="ltr"><p>I'm a senior graphic designer with over five years of experience in Egypt and the Gulf region.</p><p>My career has been diverse and distinguished, with work with a select group of clients across the following sectors:</p><p class="hi">Government &amp; Banking | Automotive | Food &amp; Beverage | Healthcare | Entertainment | and more.</p><p>My work extends beyond visual design to include sophisticated digital creativity and strategic impact. <span class="hi">I've been twice recognized by the Lorzer Archive as one of the top 200 digital artists worldwide.</span></p><p>Let's create something special together.</p></div></div>
+<div class="hb2"><div class="hl2"><span class="badge"><i></i><span data-t="avail">Available for new projects</span></span><p data-t="intro" class="hin">Graphic designer building brand identities, key visuals and AI videos that make companies easy to remember.</p><div class="hbio" lang="en" dir="ltr"><p>I'm a senior graphic designer with over five years of experience in Egypt and the Gulf region.<br>My career has been diverse and distinguished, with work with a select group of clients across the following sectors:<br>Government &amp; Banking | Automotive | Food &amp; Beverage | Healthcare | Entertainment | and more.<br>My work extends beyond visual design to include sophisticated digital creativity and strategic impact. <span class="hi">I've been twice recognized by the Lorzer Archive as one of the top 200 digital artists worldwide.</span><br>Let's create something special together.</p></div></div>
 <a class="pill" href="#contact" data-t="cta2">Start a project</a></div></div>
 <section id="story" class="story" aria-label="Career story"></section>
 <section class="reel" id="reel" aria-label="Featured work"><h2 class="sr" data-t="n1">Work</h2>
