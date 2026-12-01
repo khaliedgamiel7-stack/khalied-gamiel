@@ -51,6 +51,7 @@ h2{font-size:clamp(30px,4.5vw,56px);letter-spacing:-.03em;margin:0 0 14px;line-h
 .svc>div:last-child{border-inline-end:0}
 .svc h3{margin:0 0 10px;font-size:22px}.svc p{margin:0;color:var(--mute);font-size:16px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;counter-reset:s}
+@media (min-width:1000px){.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}}
 .steps div{counter-increment:s;border-top:2px solid var(--fg);padding-top:16px}
 .steps div::before{content:counter(s);font-weight:800;font-size:40px;color:var(--acc);display:block;line-height:1}
 .steps small{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.08em;color:var(--acc);margin-top:6px}.steps h3{margin:10px 0 6px}.steps p{margin:0;color:var(--mute);font-size:16px}
