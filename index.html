@@ -293,7 +293,7 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 /* ===== home reel (thiswasmajor.com home: pinned full-viewport stage, one slide per featured project) ===== */
 /* story: ONE continuous clip, scroll drives the playhead */
 .story{position:relative;padding:0;background:#000;color:#e5f4ff;border-bottom:1px solid var(--line)}
-.sth{height:calc(100vh*6.5);height:calc(100svh*6.5);position:relative}
+.sth{height:calc(100vh*15.3);height:calc(100svh*15.3);position:relative}
 .sts{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000;isolation:isolate}
 .sts video,.sts>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,55%) 50%;display:block}
 .sts::before{content:"";position:absolute;inset:0 0 auto 0;height:130px;background:linear-gradient(rgba(0,0,0,.45),transparent);z-index:1;pointer-events:none}
@@ -792,13 +792,16 @@ var q=window.requestIdleCallback||function(f){setTimeout(f,2500)};if(!small&&mat
 var STRIP=[["البداية","كنت المفروض بذاكر. كنت قاعد قدام شاشة قديمة بتعلم من يوتيوب، وده اللي شدني أكتر من أي كتاب.",.1,1.3],
 ["الكلية","دخلت الكلية وأنا بعرف أعمل حاجة بإيدي، فبقيت أعملها لنفسي مش للمذاكرة.",2.1,3.6],
 ["طنطا","أول شغل حقيقي: عيادة ومحل صغيرين. لافتة، بروشور، وأي حاجة تتحل بلون.",4.5,6.1],
-["المحلة","بعدها شركة إعلانات. أول مرة أشوف شغلي مطبوع ومتركب على حيطة.",6.9,8.8]],CUT=[0,1.75,4.25,6.5,9.25,10.33];
+["المحلة","بعدها شركة إعلانات. أول مرة أشوف شغلي مطبوع ومتركب على حيطة.",6.9,8.8],
+["زايد","وبعدها إيجنسي في الشيخ زايد. هنا اتعلمت إزاي الشغل يعدي على تلات ناس قبل ما يطلع.",10.4,13.2],
+["الليل","وبعدها بقيت أشتغل من البيت بالليل، مع مزيج وVETO. هدوء، شاشتين، وقهوة بتبرد.",14,18.2],
+["الطريق","ودلوقتي أنا لوحدي على الطريق، وده أحسن مكان وقفت فيه.",19.9,23.6]],CUT=[0,1.75,4.25,6.5,9.25,14,19.04,24.25];
 (function(){var st=document.getElementById("story");if(!st)return;
 var N=STRIP.length,NS=CUT.length-1,mob=innerWidth<=900,rmq=matchMedia("(prefers-reduced-motion:reduce)"),cn=navigator.connection||{};
 st.innerHTML='<div class="sth"><div class="sts" lang="ar"><img src="img/story/flow-p.webp" alt="" width="1280" height="720" decoding="async"><div class="stg"></div>'+STRIP.map(function(r,i){return '<article class="stt"><i>0'+(i+1)+' / 0'+N+'</i><b>'+r[0]+'</b><p>'+r[1]+'</p></article>'}).join("")+'<div class="stp">'+CUT.slice(1).map(function(){return "<i></i>"}).join("")+'</div></div></div>';
 var sth=st.firstChild,stage=sth.firstChild,tx=[].slice.call(stage.querySelectorAll(".stt")),bars=stage.querySelector(".stp").children,op=[],pb=[],v=null,DUR=CUT[NS];
 var v0=document.createElement("video");
-if(!cn.saveData&&v0.canPlayType&&v0.canPlayType('video/mp4; codecs="avc1.4d401e"')){v=v0;v.muted=true;v.defaultMuted=true;v.loop=false;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.setAttribute("aria-hidden","true");v.poster="img/story/flow-p.webp";v.src="img/story/flow-"+(mob?"m":"d")+".mp4";v.addEventListener("loadedmetadata",kick);v.addEventListener("seeked",kick);v.addEventListener("loadeddata",kick);stage.insertBefore(v,stage.firstChild.nextSibling);v.load()}
+if(!cn.saveData&&v0.canPlayType&&v0.canPlayType('video/mp4; codecs="avc1.4d401e"')){v=v0;v.muted=true;v.defaultMuted=true;v.loop=false;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.setAttribute("aria-hidden","true");v.poster="img/story/flow-p.webp";v.src="img/story/flow2-"+(mob?"m":"d")+".mp4";v.addEventListener("loadedmetadata",kick);v.addEventListener("seeked",kick);v.addEventListener("loadeddata",kick);stage.insertBefore(v,stage.firstChild.nextSibling);v.load()}
 var tgt=0,cur=0,last=0,run=false,vh=innerHeight;
 function readT(){var r=sth.getBoundingClientRect(),h=sth.offsetHeight-vh;return Math.min(1,Math.max(0,(-r.top)/Math.max(1,h)))}
 function sm(x){return x<=0?0:x>=1?1:x*x*(3-2*x)}
