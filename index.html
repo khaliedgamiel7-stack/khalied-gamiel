@@ -807,19 +807,19 @@ var N=STRIP.length,mob=innerWidth<=900,sfx=mob?"m":"d",rmq=matchMedia("(prefers-
 st.innerHTML='<div class="sth"><div class="sts"><div class="stk">'+STRIP.map(function(r,i){var n=i+1;return '<article class="stx" lang="ar" style="--fx:'+(r[4]||50)+'%"><img src="img/story/p'+n+'.webp" alt="" width="1280" height="720" decoding="async"><div class="stg"></div><div class="stt"><i>0'+n+' / 0'+N+'</i><b>'+r[0]+'</b><p>'+r[1]+'</p></div></article>'}).join("")+'</div><div class="stp" aria-hidden="true">'+STRIP.map(function(){return"<i></i>"}).join("")+'</div></div></div>';
 var sth=st.firstChild,trk=st.querySelector(".stk"),arts=trk.children,tx=[].map.call(arts,function(a){return a.querySelector(".stt")}),bars=st.querySelector(".stp").children,vids=[],on=[],op=[],pb=[];
 function ok(){var v=document.createElement("video");return !cn.saveData&&v.canPlayType&&v.canPlayType('video/mp4; codecs="avc1.4d401e"')}
-function mk(i){if(vids[i]||!ok())return vids[i];var v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.loop=!rmq.matches;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.setAttribute("aria-hidden","true");v.poster="img/story/p"+(i+1)+".webp";v.src="img/story/s"+(i+1)+"-"+sfx+".mp4";arts[i].insertBefore(v,arts[i].children[1]);vids[i]=v;return v}
-/* one rAF loop: one layout read (the pin's top) per frame, then only transform/opacity writes. Scroll sets the target, the position eases toward it. The clips just play; nothing is seeked. */
+function mk(i){if(vids[i]||!ok())return vids[i];var v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.loop=false;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.setAttribute("aria-hidden","true");v.poster="img/story/p"+(i+1)+".webp";v.src="img/story/s"+(i+1)+"-"+sfx+".mp4";v.addEventListener("loadedmetadata",kick);v.addEventListener("seeked",kick);arts[i].insertBefore(v,arts[i].children[1]);vids[i]=v;return v}
+/* one rAF loop: one layout read (the pin's top) per frame, then only transform/opacity writes and at most one seek per visible clip. Scroll sets the target, the position eases toward it, and each clip's playhead follows its share of the travel (clips are paused, all-intra-ish so seeking is cheap). */
 var tgt=0,cur=0,last=0,run=false,vh=innerHeight;
 function readT(){var r=sth.getBoundingClientRect(),h=sth.offsetHeight-vh;return Math.min(N-1,Math.max(0,(-r.top)/Math.max(1,h)*(N-1)))}
 function frame(ts){var dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;tgt=readT();var d=tgt-cur;if(rmq.matches||Math.abs(d)<.0005)cur=tgt;else cur+=d*(1-Math.exp(-dt*9));
 trk.style.transform="translate3d("+(-cur/N*100).toFixed(4)+"%,0,0)";
-for(var i=0;i<N;i++){var dd=Math.abs(i-cur),o=Math.max(0,Math.min(1,1-(dd-.1)/.25));o=o<.02?0:+o.toFixed(2);if(o!==op[i]){op[i]=o;tx[i].style.opacity=o}
-var vis=dd<.7;if(dd<1.7)mk(i);var v=vids[i];if(v&&vis!==on[i]){on[i]=vis;if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
+var busy=false;for(var i=0;i<N;i++){var dd=Math.abs(i-cur),o=Math.max(0,Math.min(1,1-(dd-.1)/.25));o=o<.02?0:+o.toFixed(2);if(o!==op[i]){op[i]=o;tx[i].style.opacity=o}
+if(dd<1.7)mk(i);var v=vids[i];if(v&&dd<1.15&&v.readyState>0&&v.duration){var lo=i?i-1:0,hi=i<N-1?i+1:N-1;if(!i)hi=1;if(i===N-1)lo=N-2+0;var pr=Math.min(1,Math.max(0,(cur-(i===N-1?i-1:lo))/(hi-(i===N-1?i-1:lo)))),T=pr*(v.duration-.05);if(Math.abs(v.currentTime-T)>.03){if(!v.seeking)v.currentTime=T;busy=true}else if(v.seeking)busy=true}
 var f=i<Math.floor(cur+.5)?1:i===Math.round(cur)?Math.min(1,Math.max(0,cur-i+.5)):0;if(f!==pb[i]){pb[i]=f;bars[i].style.setProperty("--f",f)}}
-if(Math.abs(tgt-cur)>.0005||!rmq.matches&&0)requestAnimationFrame(frame);else run=false}
+if(Math.abs(tgt-cur)>.0005||busy)requestAnimationFrame(frame);else run=false}
 function kick(){if(!run){run=true;last=0;requestAnimationFrame(frame)}}
 addEventListener("scroll",kick,{passive:true});addEventListener("resize",function(){vh=innerHeight;kick()});
-document.addEventListener("visibilitychange",function(){if(document.hidden)vids.forEach(function(v,i){if(v){v.pause();on[i]=false}});else kick()});
+document.addEventListener("visibilitychange",kick);
 kick()})();
 </script>
 <style>.sc .im.c2{grid-template-columns:repeat(2,minmax(0,1fr))}</style>
