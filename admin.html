@@ -77,6 +77,12 @@ button.p{background:var(--fg);color:var(--bg)}
 <label class="ck"><input type="checkbox" name="avail" checked> أظهر "متاح لمشاريع جديدة"</label>
 <button class="p">حفظ الإعدادات</button></form>
 </section>
+<section>
+<form id="stf"><h2>كابشنات القصة</h2>
+<p class="hint">سبعة كروت بتظهر مع الفيديو وانت بتنزل. عدّل العنوان والنص واضغط حفظ. التوقيتات ثابتة مع الفيديو.</p>
+<div id="stc"></div>
+<button class="p">حفظ الكابشنات</button> <button type="button" id="str">رجّع الأصل</button></form>
+</section>
 </div>
 <div id="m" role="status"></div>
 </div>
@@ -102,8 +108,8 @@ var b=document.createElement("button");b.textContent="حذف";
 b.onclick=function(){if(!confirm("تحذف المشروع ده؟"))return;(x.image_path?sb.storage.from("works").remove([x.image_path]):Promise.resolve()).then(function(){return sb.from("projects").delete().eq("id",x.id)}).then(function(){if(ed&&ed.id===x.id)resetF();load()})};
 d.append(im,sp,e,b);box.append(d)});if(!(r.data||[]).length)box.textContent="لسه مفيش مشاريع."})}
 function loadS(){sb.from("settings").select("data").eq("id",1).maybeSingle().then(function(r){var d=(r.data&&r.data.data)||{},f=$("sf");KS.forEach(function(k){f[k].value=d[k]||""});f.avail.checked=d.avail!==false})}
-sb.auth.getSession().then(function(r){if(r.data.session){show(true);load();loadS()}});
-$("lf").onsubmit=function(e){e.preventDefault();var f=e.target;sb.auth.signInWithPassword({email:f.e.value,password:f.p.value}).then(function(r){if(r.error)return say("الإيميل أو الباسورد غلط.");show(true);load();loadS()})};
+sb.auth.getSession().then(function(r){if(r.data.session){show(true);load();loadS();loadSt()}});
+$("lf").onsubmit=function(e){e.preventDefault();var f=e.target;sb.auth.signInWithPassword({email:f.e.value,password:f.p.value}).then(function(r){if(r.error)return say("الإيميل أو الباسورد غلط.");show(true);load();loadS();loadSt()})};
 $("out").onclick=function(){sb.auth.signOut().then(function(){show(false)})};
 $("cn").onclick=resetF;
 $("af").onsubmit=function(e){e.preventDefault();var f=e.target,file=f.i.files[0],files=Array.prototype.slice.call(f.gl.files),v={title:f.t.value,title_ar:f.ta.value,category:f.c.value,year:f.y.value};
@@ -118,6 +124,14 @@ return ed?sb.from("projects").update(v).eq("id",ed.id):sb.from("projects").inser
 $("sf").onsubmit=function(e){e.preventDefault();var f=e.target,d={avail:f.avail.checked};KS.forEach(function(k){var v=f[k].value.trim();if(v)d[k]=v});
 if(d.whatsapp)d.whatsapp=d.whatsapp.replace(/\D/g,"");
 ["behance","instagram"].forEach(function(k){if(d[k]&&!/^https:\/\//.test(d[k])){delete d[k];say("لينك "+k+" لازم يبدأ بـ https://")}});
-sb.from("settings").upsert({id:1,data:d}).then(function(r){if(r.error)return say("حصلت مشكلة: "+r.error.message+" (شغّلت update.sql؟)");say("اتحفظت الإعدادات ✓")})}}
+curS().then(function(c){if(c.story)d.story=c.story;return sb.from("settings").upsert({id:1,data:d})}).then(function(r){if(r.error)return say("حصلت مشكلة: "+r.error.message+" (شغّلت update.sql؟)");say("اتحفظت الإعدادات ✓")})}
+var SD=[{"h": "البداية", "t": "كنت المفروض بذاكر. كنت قاعد قدام شاشة قديمة بتعلم من يوتيوب، وده اللي شدني أكتر من أي كتاب."}, {"h": "الكلية", "t": "دخلت الكلية وأنا بعرف أعمل حاجة بإيدي، فبقيت أعملها لنفسي مش للمذاكرة."}, {"h": "طنطا", "t": "أول شغل حقيقي: عيادة ومحل صغيرين. لافتة، بروشور، وأي حاجة تتحل بلون."}, {"h": "المحلة", "t": "اشتغلت في شركة THE ADDERESS ADV. أول مرة أشوف شغلي مطبوع ومتركب على حيطة."}, {"h": "زايد", "t": "وبعدها إيجنسي في الشيخ زايد. هنا اتعلمت إزاي الشغل يعدي على تلات ناس قبل ما يطلع."}, {"h": "الليل", "t": "و بعدها بقيت أشتغل من البيت مع مزيج ثم VETO في هدوء شديد"}, {"h": "الطريق", "t": "و دلوقتي أنا NDA FREELANCER و ده أحسن مكان وقفت فيه"}];
+function drawSt(q){var box=$("stc");box.textContent="";SD.forEach(function(d,i){var c=(q&&q[i])||{},w=document.createElement("div");w.style.cssText="border:1px solid #333;border-radius:10px;padding:12px;margin:10px 0";var l1=document.createElement("label");l1.textContent="كارت "+(i+1)+" - العنوان";var h=document.createElement("input");h.name="h"+i;h.value=(c.h&&c.h.trim())||d.h;l1.append(h);var l2=document.createElement("label");l2.textContent="النص";var t=document.createElement("textarea");t.name="t"+i;t.value=(c.t&&c.t.trim())||d.t;l2.append(t);w.append(l1,l2);box.append(w)})}
+function loadSt(){sb.from("settings").select("data").eq("id",1).maybeSingle().then(function(r){drawSt(r.data&&r.data.data&&r.data.data.story)})}
+function curS(){return sb.from("settings").select("data").eq("id",1).maybeSingle().then(function(r){return(r.data&&r.data.data)||{}})}
+$("str").onclick=function(){drawSt(null)};
+$("stf").onsubmit=function(e){e.preventDefault();var f=e.target,q=SD.map(function(d,i){return{h:f["h"+i].value.trim()||d.h,t:f["t"+i].value.trim()||d.t}});
+curS().then(function(d){d.story=q;return sb.from("settings").upsert({id:1,data:d})}).then(function(r){if(r.error)return say("حصلت مشكلة: "+r.error.message);say("اتحفظت الكابشنات ✓")})};
+}
 </script></body></html>
 
