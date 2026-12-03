@@ -507,7 +507,7 @@ html:not([lang=ar]) .hin{display:none}
 <style>.cl-f{position:relative;height:480px;background:#0b0b0b;border-radius:14px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-top:8px}
 .cl-b{position:absolute;left:0;top:0;border:0;padding:0;margin:0;background:none;cursor:pointer;will-change:transform,filter,opacity;-webkit-tap-highlight-color:transparent;outline-offset:6px;transform-origin:0 0}
 .cl-b img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
-@media(min-width:761px){#clients .wrap{max-width:none;padding:0}#clients h2{max-width:1200px;margin-left:auto;margin-right:auto;padding:0 24px;box-sizing:border-box}#clients .cl-f{height:auto;aspect-ratio:1152/560;border-radius:0;margin-top:24px;width:100%}}@media(max-width:760px){.cl-f{height:540px}}</style>
+@media(min-width:761px){#clients .wrap{max-width:none;padding:0}#clients h2{max-width:1200px;margin-left:auto;margin-right:auto;padding:0 24px;box-sizing:border-box}#clients .cl-f{height:auto;aspect-ratio:1152/560;border-radius:0;margin-top:24px;width:100%}}@media(max-width:760px){.cl-f{height:auto;aspect-ratio:358/743}}</style>
 <section id="voices"><div class="wrap">
 <h2 data-t="qt">Client words</h2><p class="sub" data-t="qs">Replace with real feedback from your clients.</p>
 <div class="quotes" id="qs"></div>
@@ -871,7 +871,7 @@ kick()})();
 <script>(function(){var f=document.getElementById("clf");if(!f)return;var bs=[].slice.call(f.children),n=bs.length,rm=matchMedia("(prefers-reduced-motion:reduce)").matches,
 AS=[640/237,640/173,640/210,273/240,623/240,208/240,1200/712,640/171,408/240,468/240,640/231,2709/915,721/402,1,512/133,640/572],NW=[640,640,640,273,623,208,1200,640,408,468,640,2709,721,360,512,640],
 D=[[0.125,0.6917,151.2],[0.125,0.8786,207.2],[0.375,0.8786,170.7],[0.125,0.1875,147.9],[0.375,0.6917,145.4],[0.375,0.1875,112.7],[0.125,0.4726,155.1],[0.625,0.8786,209.6],[0.375,0.4726,156.4],[0.875,0.4726,179.4],[0.625,0.6917,155.2],[0.875,0.6917,165.8],[0.625,0.4726,165.0],[0.625,0.1875,130],[0.875,0.8786,215.6],[0.875,0.1875,145.5]],
-M=[[0.263,0.6902,107.4],[0.263,0.7743,147.2],[0.263,0.8585,121.2],[0.263,0.1074,109.5],[0.719,0.6902,103.3],[0.719,0.1074,83.5],[0.263,0.4497,112.9],[0.719,0.7743,148.9],[0.719,0.4497,113.9],[0.719,0.582,130.6],[0.719,0.8585,110.2],[0.263,0.9426,117.8],[0.263,0.582,120.2],[0.263,0.2915,96.3],[0.719,0.9426,153.1],[0.719,0.2915,107.8]],
+M=[[0.25,0.7026,162.0],[0.75,0.8755,166.5],[0.25,0.8755,137.1],[0.25,0.109,147.9],[0.75,0.7026,155.8],[0.75,0.109,112.7],[0.25,0.4576,148.3],[0.25,0.9489,164.7],[0.75,0.4576,149.6],[0.75,0.5895,171.6],[0.25,0.7941,155.2],[0.75,0.7941,165.8],[0.25,0.5895,157.8],[0.25,0.2974,130],[0.75,0.9489,169.4],[0.75,0.2974,145.5]],
 W=0,H=0,mob=false,foc=-1,lastU=0,vis=true,P=[],st=bs.map(function(_,i){return{x:0,y:0,sc:1,o:1,b:0,ph:i*1.9,sp:.45+i%3*.12}});
 function lay(){W=f.clientWidth;H=f.clientHeight;mob=W<600;var k=mob?W/358:W/1152,src=mob?M:D;P=src.map(function(r,i){var w=r[2]*k,h=w/AS[i];return{cx:r[0]*W,cy:r[1]*H,w:w,h:h}});bs.forEach(function(b,i){b.style.width=P[i].w+"px"})}
 var amp=0,ent=false;function draw(t){var n2=bs.length;amp+=((rm||!(mob?vis:ent))?0:1-amp)*.04;if(amp<.001)amp=0;for(var i=0;i<n2;i++){var p=P[i],s=st[i],dr=amp,tx=p.cx+Math.sin(t*s.sp+s.ph)*(mob?3.5:16)*dr,ty=p.cy+Math.cos(t*s.sp*.85+s.ph)*(mob?3.5:16)*dr,ts=1,to=1,tb=0;
@@ -890,4 +890,3 @@ lay();bs.forEach(function(_,i){st[i].x=P[i].cx;st[i].y=P[i].cy});
 var last=performance.now(),nx=0,autoOn=false;function loop(t){requestAnimationFrame(loop);if(!vis)return;if(!rm&&amp>.5&&t-lastU>3500){if(t-last>(autoOn?2400:2600)){last=t;if(autoOn){foc=-1;autoOn=false}else{foc=nx++%bs.length;autoOn=true}}}else if(t-lastU<=3500&&autoOn){autoOn=false}draw(t/1000)}requestAnimationFrame(loop)})()</script>
 </body>
 </html>
-
