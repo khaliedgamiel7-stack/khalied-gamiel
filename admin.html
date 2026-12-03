@@ -115,7 +115,9 @@ $("cn").onclick=resetF;
 $("af").onsubmit=function(e){e.preventDefault();var f=e.target,file=f.i.files[0],files=Array.prototype.slice.call(f.gl.files),v={title:f.t.value,title_ar:f.ta.value,category:f.c.value,year:f.y.value};
 if(!ed&&!file)return say("اختار صورة الغلاف.");say("بيحفظ…");
 var oldD=ed?(pd(ed.description)||{}):{},keep=gal.slice(),removed=(oldD.gallery||[]).filter(function(g){return !keep.some(function(k){return k.path===g.path})});
-function upl(fl){var path=Date.now()+"-"+Math.random().toString(36).slice(2,7)+"-"+fl.name.replace(/[^\w.-]/g,"_");return sb.storage.from("works").upload(path,fl,{contentType:fl.type}).then(function(r){if(r.error)throw r.error;return{url:sb.storage.from("works").getPublicUrl(path).data.publicUrl,path:path}})}
+function shrink(fl){if(!/^image\/(jpeg|png|webp)$/.test(fl.type)||fl.size<250000||!window.createImageBitmap)return Promise.resolve(fl);return createImageBitmap(fl).then(function(bm){var m=2000,k=Math.min(1,m/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return new Promise(function(ok){c.toBlob(function(bl){ok(bl&&bl.type==="image/webp"&&bl.size<fl.size*.9?new File([bl],fl.name.replace(/\.[^.]+$/,"")+".webp",{type:"image/webp"}):fl)},"image/webp",.85)})}).catch(function(){return fl})}
+function upl0(fl){var path=Date.now()+"-"+Math.random().toString(36).slice(2,7)+"-"+fl.name.replace(/[^\w.-]/g,"_");return sb.storage.from("works").upload(path,fl,{contentType:fl.type}).then(function(r){if(r.error)throw r.error;return{url:sb.storage.from("works").getPublicUrl(path).data.publicUrl,path:path}})}
+function upl(fl){return shrink(fl).then(upl0)}
 var up=Promise.resolve();if(file){up=upl(file).then(function(g){v.image_url=g.url;v.image_path=g.path})}
 var added=[];files.forEach(function(fl,k){up=up.then(function(){say("بيرفع صورة "+(k+1)+" من "+files.length+"…");return upl(fl)}).then(function(g){added.push(g)})});
 up.then(function(){var slug=oldD.slug||((f.t.value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"project")+"-"+Date.now().toString(36).slice(-4));
@@ -134,4 +136,3 @@ $("stf").onsubmit=function(e){e.preventDefault();var f=e.target,q=SD.map(functio
 curS().then(function(d){d.story=q;return sb.from("settings").upsert({id:1,data:d})}).then(function(r){if(r.error)return say("حصلت مشكلة: "+r.error.message);say("اتحفظت الكابشنات ✓")})};
 }
 </script></body></html>
-
