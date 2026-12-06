@@ -536,26 +536,36 @@ background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:zoo
 @keyframes baPulse{0%{opacity:.55;scale:.85}65%{opacity:0;scale:1.45}100%{opacity:0;scale:1.45}}
 @media(max-width:760px){#retouch .ba-grid{gap:10px;margin-top:20px}:is(#retouch,.ba-lb) .ba{--ba-k:40px}}
 
-/* retouch markers - only in the enlarged view, only once zoomed in */
+/* retouch markers - enlarged view only, one at a time, then they fade */
 .ba-layer.ba-ml{pointer-events:none;z-index:4}
-.ba-mk{position:absolute;left:var(--mx);top:var(--my);width:0;height:0;visibility:hidden;transition:opacity .18s ease;
+.ba-mk{position:absolute;left:var(--mx);top:var(--my);width:0;height:0;visibility:hidden;
 transform:translate(-50%,-50%) scale(var(--zi,1));transform-origin:50% 50%}
-.ba.on .ba-mk{visibility:visible}.ba.zooming .ba-mk{opacity:0}
-.ba-mk-in{position:absolute;left:0;top:0;width:0;height:0;opacity:0}
-.ba.on .ba-mk-in{animation:baMk .46s cubic-bezier(.22,.72,.24,1) forwards;animation-delay:calc(var(--i,0) * 110ms)}
-@keyframes baMk{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+.ba-mk.on{visibility:visible}
+.ba.zooming .ba-mk{visibility:hidden}
+.ba-mk-in{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transform:scale(.7);
+transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.25,1)}
+.ba-mk.on .ba-mk-in{opacity:1;transform:scale(1)}
 .ba-mk-d{position:absolute;left:-4.5px;top:-4.5px;width:9px;height:9px;border-radius:50%;
-background:var(--acc);box-shadow:0 0 0 1.5px rgba(0,0,0,.42),0 2px 10px rgba(0,0,0,.5)}
+background:var(--acc);box-shadow:0 0 0 1.5px rgba(0,0,0,.45),0 2px 10px rgba(0,0,0,.5)}
 .ba-mk-r{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;
-border:1.5px solid var(--acc);opacity:0;animation:baMkR 2.8s ease-out infinite;animation-delay:calc(var(--i,0) * 110ms + .35s)}
-@keyframes baMkR{0%{opacity:.62;transform:scale(.55)}70%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
-.ba-mk-t{position:absolute;left:15px;top:-9px;white-space:nowrap;font:700 9.5px/1 var(--ui);letter-spacing:.13em;
-text-transform:uppercase;color:#fff;background:rgba(0,0,0,.62);padding:5px 9px;border-radius:999px;
-border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.ba-mk-t.ar{display:none;letter-spacing:0;text-transform:none;font-size:11px;font-weight:600}
+border:1.5px solid var(--acc);opacity:0}
+.ba-mk.on .ba-mk-r{animation:baMkR 2.4s ease-out .1s infinite}
+@keyframes baMkR{0%{opacity:.6;transform:scale(.6)}70%{opacity:0;transform:scale(1.55)}100%{opacity:0;transform:scale(1.55)}}
+.ba-mk-t{position:absolute;left:15px;top:-11px;white-space:nowrap;transform:translateY(var(--ly,0px));
+font:600 11px/1 var(--ui);letter-spacing:.01em;
+color:#fff;background:rgba(0,0,0,.72);padding:7px 11px;border-radius:999px;
+border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ba-mk.flip .ba-mk-t{left:auto;right:15px}
+.ba-mk-t.ar{display:none;font-family:"Cairo",var(--ui)}
 html[lang="ar"] .ba-mk-t{display:none}
 html[lang="ar"] .ba-mk-t.ar{display:inline-block}
-@media (prefers-reduced-motion:reduce){.ba.on .ba-mk-in{animation:none;opacity:1}.ba-mk-r{animation:none;opacity:.4}}
+/* narrow screens: label sits above or below the dot so labels never collide */
+@media (max-width:560px){
+.ba-mk-t,.ba-mk.flip .ba-mk-t{left:50%;right:auto;top:13px;transform:translateX(-50%) translateY(var(--ly,0px));
+max-width:168px;white-space:normal;text-align:center;line-height:1.3;padding:6px 10px}
+.ba-mk.up .ba-mk-t{top:auto;bottom:13px}
+}
+@media (prefers-reduced-motion:reduce){.ba-mk-in{transition:opacity .2s}.ba-mk.on .ba-mk-r{animation:none;opacity:.35}}
 /* enlarged view */
 .ba-lb{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.93)}
 #ba-lb .ba{flex:none;touch-action:none;--ba-k:56px;cursor:grab}
@@ -577,7 +587,7 @@ html.ba-lock{overflow:hidden}
 <div class="ba" data-ba style="--ba-ratio:4/5;--p:50%">
 <div class="ba-layer"><div class="ba-zoom"><img class="ba-after" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/01-after.webp" alt="" decoding="async" draggable="false"></div></div>
 <div class="ba-layer ba-before"><div class="ba-zoom"><img class="ba-before" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/01-before.webp" alt="" decoding="async" draggable="false"></div></div>
-<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:63.25%;--my:24.27%;--i:0"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:33.54%;--my:27.51%;--i:1"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:34.07%;--my:56.48%;--i:2"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span></div></div>
+<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:63.55%;--my:24.28%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Flyaway hair cleaned</b><b class="ba-mk-t ar">تنظيف الشعر المتطاير</b></span></span><span class="ba-mk up" style="--mx:44.67%;--my:16.89%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Skin and eyes retouched</b><b class="ba-mk-t ar">تنعيم البشرة وتفتيح العين</b></span></span><span class="ba-mk" style="--mx:33.65%;--my:27.47%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Fabric edge cleaned</b><b class="ba-mk-t ar">تنظيف حدود القماش</b></span></span><span class="ba-mk up" style="--mx:20.59%;--my:25.44%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Pillow creases smoothed</b><b class="ba-mk-t ar">تنعيم تجاعيد المخدة</b></span></span></div></div>
 <span class="ba-d" aria-hidden="true"></span>
 <span class="ba-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-ae="Comparison position" data-aa="موضع المقارنة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="ba-l b1" data-t="rb">Before</span>
@@ -591,7 +601,7 @@ html.ba-lock{overflow:hidden}
 <div class="ba" data-ba style="--ba-ratio:4/5;--p:50%">
 <div class="ba-layer"><div class="ba-zoom"><img class="ba-after" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/02-after.webp" alt="" decoding="async" draggable="false"></div></div>
 <div class="ba-layer ba-before"><div class="ba-zoom"><img class="ba-before" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/02-before.webp" alt="" decoding="async" draggable="false"></div></div>
-<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:55.42%;--my:62.95%;--i:0"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:44.90%;--my:24.83%;--i:1"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:22.19%;--my:94.42%;--i:2"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span></div></div>
+<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:55.74%;--my:63.08%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Hand skin smoothed</b><b class="ba-mk-t ar">تنعيم بشرة اليد</b></span></span><span class="ba-mk up" style="--mx:44.83%;--my:25.03%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Skin and eyes retouched</b><b class="ba-mk-t ar">تنعيم البشرة وتفتيح العين</b></span></span><span class="ba-mk" style="--mx:62.52%;--my:31.38%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Hair edge cleaned</b><b class="ba-mk-t ar">تنظيف حدود الشعر</b></span></span></div></div>
 <span class="ba-d" aria-hidden="true"></span>
 <span class="ba-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-ae="Comparison position" data-aa="موضع المقارنة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="ba-l b1" data-t="rb">Before</span>
@@ -605,7 +615,7 @@ html.ba-lock{overflow:hidden}
 <div class="ba" data-ba style="--ba-ratio:4/5;--p:50%">
 <div class="ba-layer"><div class="ba-zoom"><img class="ba-after" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/03-after.webp" alt="" decoding="async" draggable="false"></div></div>
 <div class="ba-layer ba-before"><div class="ba-zoom"><img class="ba-before" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/03-before.webp" alt="" decoding="async" draggable="false"></div></div>
-<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:9.76%;--my:48.50%;--i:0"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:7.42%;--my:91.16%;--i:1"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span></div></div>
+<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk up" style="--mx:7.31%;--my:90.96%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Sandals and feet cleaned</b><b class="ba-mk-t ar">تنظيف الحذاء والقدم</b></span></span><span class="ba-mk up" style="--mx:9.85%;--my:48.58%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Shelf object replaced</b><b class="ba-mk-t ar">تغيير عنصر على الرف</b></span></span><span class="ba-mk" style="--mx:9.23%;--my:77.74%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Jar removed from background</b><b class="ba-mk-t ar">إزالة إناء من الخلفية</b></span></span><span class="ba-mk up" style="--mx:15.41%;--my:65.65%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Glass reflection cleaned</b><b class="ba-mk-t ar">تنظيف انعكاس الزجاج</b></span></span></div></div>
 <span class="ba-d" aria-hidden="true"></span>
 <span class="ba-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-ae="Comparison position" data-aa="موضع المقارنة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="ba-l b1" data-t="rb">Before</span>
@@ -619,7 +629,7 @@ html.ba-lock{overflow:hidden}
 <div class="ba" data-ba style="--ba-ratio:2/1;--p:50%">
 <div class="ba-layer"><div class="ba-zoom"><img class="ba-after" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/04-after.webp" alt="" decoding="async" draggable="false"></div></div>
 <div class="ba-layer ba-before"><div class="ba-zoom"><img class="ba-before" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/04-before.webp" alt="" decoding="async" draggable="false"></div></div>
-<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:52.33%;--my:56.10%;--i:0"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:73.25%;--my:26.79%;--i:1"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:55.63%;--my:85.62%;--i:2"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span></div></div>
+<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:52.25%;--my:57.90%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Lantern flame brightened</b><b class="ba-mk-t ar">تفتيح لهب الفانوس</b></span></span><span class="ba-mk flip up" style="--mx:73.35%;--my:27.43%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Face retouched</b><b class="ba-mk-t ar">تعديل ملامح الوجه</b></span></span><span class="ba-mk" style="--mx:55.59%;--my:85.74%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Lantern details cleaned</b><b class="ba-mk-t ar">تنظيف تفاصيل الفانوس</b></span></span></div></div>
 <span class="ba-d" aria-hidden="true"></span>
 <span class="ba-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-ae="Comparison position" data-aa="موضع المقارنة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="ba-l b1" data-t="rb">Before</span>
@@ -633,7 +643,7 @@ html.ba-lock{overflow:hidden}
 <div class="ba" data-ba style="--ba-ratio:2/1;--p:50%">
 <div class="ba-layer"><div class="ba-zoom"><img class="ba-after" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/05-after.webp" alt="" decoding="async" draggable="false"></div></div>
 <div class="ba-layer ba-before"><div class="ba-zoom"><img class="ba-before" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/05-before.webp" alt="" decoding="async" draggable="false"></div></div>
-<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:66.23%;--my:40.36%;--i:0"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:36.80%;--my:31.88%;--i:1"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span></div></div>
+<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:65.53%;--my:39.14%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Reflections cleaned on the body</b><b class="ba-mk-t ar">تنظيف انعكاسات الهيكل</b></span></span><span class="ba-mk flip up" style="--mx:73.25%;--my:47.02%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Wheel highlights enhanced</b><b class="ba-mk-t ar">إبراز تفاصيل الجنط</b></span></span></div></div>
 <span class="ba-d" aria-hidden="true"></span>
 <span class="ba-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-ae="Comparison position" data-aa="موضع المقارنة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="ba-l b1" data-t="rb">Before</span>
@@ -647,7 +657,7 @@ html.ba-lock{overflow:hidden}
 <div class="ba" data-ba style="--ba-ratio:2/1;--p:50%">
 <div class="ba-layer"><div class="ba-zoom"><img class="ba-after" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/06-after.webp" alt="" decoding="async" draggable="false"></div></div>
 <div class="ba-layer ba-before"><div class="ba-zoom"><img class="ba-before" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/06-before.webp" alt="" decoding="async" draggable="false"></div></div>
-<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:11.31%;--my:61.48%;--i:0"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:87.79%;--my:60.13%;--i:1"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:53.10%;--my:67.93%;--i:2"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span></div></div>
+<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:11.31%;--my:61.57%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Sign removed from the fence</b><b class="ba-mk-t ar">إزالة لافتة من السور</b></span></span><span class="ba-mk flip up" style="--mx:87.84%;--my:60.32%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Wall signs removed</b><b class="ba-mk-t ar">إزالة لوحات من الحائط</b></span></span><span class="ba-mk flip" style="--mx:74.73%;--my:59.56%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Number plate removed</b><b class="ba-mk-t ar">إزالة لوحة الأرقام</b></span></span></div></div>
 <span class="ba-d" aria-hidden="true"></span>
 <span class="ba-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-ae="Comparison position" data-aa="موضع المقارنة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="ba-l b1" data-t="rb">Before</span>
@@ -661,7 +671,7 @@ html.ba-lock{overflow:hidden}
 <div class="ba" data-ba style="--ba-ratio:2/1;--p:50%">
 <div class="ba-layer"><div class="ba-zoom"><img class="ba-after" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/07-after.webp" alt="" decoding="async" draggable="false"></div></div>
 <div class="ba-layer ba-before"><div class="ba-zoom"><img class="ba-before" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/07-before.webp" alt="" decoding="async" draggable="false"></div></div>
-<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:9.00%;--my:76.11%;--i:0"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span></div></div>
+<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:8.99%;--my:76.50%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Jar removed</b><b class="ba-mk-t ar">إزالة إناء</b></span></span><span class="ba-mk up" style="--mx:5.30%;--my:65.68%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Jar replaced with an amphora</b><b class="ba-mk-t ar">استبدال إناء بإناء آخر</b></span></span><span class="ba-mk" style="--mx:19.24%;--my:8.87%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Wall panel replaced with stained glass</b><b class="ba-mk-t ar">استبدال لوحة الحائط بزجاج ملوّن</b></span></span></div></div>
 <span class="ba-d" aria-hidden="true"></span>
 <span class="ba-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-ae="Comparison position" data-aa="موضع المقارنة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="ba-l b1" data-t="rb">Before</span>
@@ -675,7 +685,7 @@ html.ba-lock{overflow:hidden}
 <div class="ba" data-ba style="--ba-ratio:2/1;--p:50%">
 <div class="ba-layer"><div class="ba-zoom"><img class="ba-after" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/08-after.webp" alt="" decoding="async" draggable="false"></div></div>
 <div class="ba-layer ba-before"><div class="ba-zoom"><img class="ba-before" src="https://lodvyatiweoowptjmfjg.supabase.co/storage/v1/object/public/works/retouch/08-before.webp" alt="" decoding="async" draggable="false"></div></div>
-<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:61.23%;--my:60.82%;--i:0"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:93.08%;--my:61.54%;--i:1"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span><span class="ba-mk" style="--mx:8.18%;--my:74.83%;--i:2"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Retouched</b><b class="ba-mk-t ar">تم التعديل</b></span></span></div></div>
+<div class="ba-layer ba-ml" aria-hidden="true"><div class="ba-zoom"><span class="ba-mk" style="--mx:61.56%;--my:61.37%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Ground and shadows cleaned</b><b class="ba-mk-t ar">تنظيف الأرضية والظلال</b></span></span><span class="ba-mk flip up" style="--mx:73.46%;--my:74.18%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Wheel and arch cleaned</b><b class="ba-mk-t ar">تنظيف الجنط والرفرف</b></span></span><span class="ba-mk" style="--mx:8.18%;--my:74.61%"><span class="ba-mk-in"><i class="ba-mk-d"></i><i class="ba-mk-r"></i><b class="ba-mk-t">Front end cleaned</b><b class="ba-mk-t ar">تنظيف مقدمة العربية</b></span></span></div></div>
 <span class="ba-d" aria-hidden="true"></span>
 <span class="ba-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-ae="Comparison position" data-aa="موضع المقارنة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="ba-l b1" data-t="rb">Before</span>
@@ -698,12 +708,11 @@ function lenisStart(){try{if(window.lenis&&window.lenis.start)window.lenis.start
 function setup(el,isLB){
 if(el.dataset.baOn)return;el.dataset.baOn="1";
 var k=el.querySelector(".ba-k"),v=50,z=1,tx=0,ty=0,pointers=new Map(),
-    drag=null,moved=false,pinch=null;
+    drag=null,moved=false,pinch=null,seq=[],settleT=null;
 function set(n){v=n<0?0:(n>100?100:n);el.style.setProperty("--p",v.toFixed(2)+"%");
 if(k){k.setAttribute("aria-valuenow",Math.round(v));k.setAttribute("aria-valuetext",Math.round(v)+"%")}}
 function at(x){var r=el.getBoundingClientRect();if(!r.width)return v;return (x-r.left)/r.width*100}
-function clampPan(){
-var r=el.getBoundingClientRect(),mx=(z-1)*r.width/2,my=(z-1)*r.height/2;
+function clampPan(){var r=el.getBoundingClientRect(),mx=(z-1)*r.width/2,my=(z-1)*r.height/2;
 tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty))}
 function apply(){
 if(z<1.001)z=1;
@@ -712,10 +721,51 @@ el.style.setProperty("--zi",(1/z).toFixed(4));
 clampPan();
 el.style.setProperty("--tx",tx.toFixed(1)+"px");
 el.style.setProperty("--ty",ty.toFixed(1)+"px");
-if(z>1.001){el.classList.add("is-zoom")}
+if(z>1.001)el.classList.add("is-zoom");
 else{z=1;tx=0;ty=0;el.style.setProperty("--tx","0px");el.style.setProperty("--ty","0px");
-el.classList.remove("is-zoom");el.style.removeProperty("--ox");el.style.removeProperty("--oy")}
-el.classList.add("on");el.classList.add("zooming");clearTimeout(el.__mkt);el.__mkt=setTimeout(function(){el.classList.remove("zooming");el.classList.remove("on");void el.offsetWidth;el.classList.add("on");},430)}
+el.classList.remove("is-zoom");el.style.removeProperty("--ox");el.style.removeProperty("--oy")}}
+/* marker sequence: one by one, each holds its label 4s, then fades */
+function stopSeq(){for(var i=0;i<seq.length;i++)clearTimeout(seq[i]);seq=[];
+var m=el.querySelectorAll(".ba-mk");for(var j=0;j<m.length;j++)m[j].classList.remove("on")}
+function fitMk(mk){
+var lay=mk.parentNode;if(!lay)return;
+var zr=lay.getBoundingClientRect(),w=lay.clientWidth||1,x=mk.offsetLeft||0;
+var ts=mk.querySelectorAll(".ba-mk-t"),t=null;
+for(var i=0;i<ts.length;i++){if(getComputedStyle(ts[i]).display!=="none"){t=ts[i];break}}
+if(!t)return;
+var tw=t.offsetWidth,narrow=window.innerWidth<=560;
+mk.classList.remove("flip");mk.classList.remove("up");
+if(!narrow&&x+15+tw>w-6&&x-15-tw>6)mk.classList.add("flip");
+if(narrow){
+ var th=t.offsetHeight,my=mk.offsetTop||0,H=zr.height;
+ var belowOk=H-my-13>=th+2,aboveOk=my-13>=th+2;
+ if(aboveOk&&(!belowOk||(my-13)>(H-my-13)))mk.classList.add("up")}
+var tries=[0,28,-28,56,-56],pick=null,inside=null;
+for(var k=0;k<tries.length;k++){
+ mk.style.setProperty("--ly",tries[k]+"px");
+ var r=t.getBoundingClientRect();
+ var inb=(r.top>=zr.top+2&&r.bottom<=zr.bottom-2&&r.left>=zr.left+2&&r.right<=zr.right-2);
+ if(inb&&inside===null)inside=tries[k];
+ if(!inb)continue;
+ var others=lay.querySelectorAll(".ba-mk.on .ba-mk-t"),hit=false;
+ for(var j=0;j<others.length;j++){var o=others[j];
+  if(getComputedStyle(o).display==="none")continue;
+  var q=o.getBoundingClientRect();
+  if(r.left<q.right+4&&q.left<r.right+4&&r.top<q.bottom+4&&q.top<r.bottom+4){hit=true;break}}
+ if(!hit){pick=tries[k];break}}
+mk.style.setProperty("--ly",(pick!==null?pick:(inside!==null?inside:0))+"px")}
+function playSeq(){
+stopSeq();
+var m=el.querySelectorAll(".ba-mk");
+for(var i=0;i<m.length;i++)(function(node,idx){
+  seq.push(setTimeout(function(){fitMk(node);node.classList.add("on")},idx*620));
+  seq.push(setTimeout(function(){node.classList.remove("on")},idx*620+4000));
+})(m[i],i)}
+function zooming(){
+if(!isLB)return;
+el.classList.add("zooming");stopSeq();
+clearTimeout(settleT);
+settleT=setTimeout(function(){el.classList.remove("zooming");playSeq()},560)}
 function zoomAt(d,cx,cy){
 var r=el.getBoundingClientRect(),was=z;
 el.style.setProperty("--ox",Math.max(0,Math.min(100,(cx-r.left)/r.width*100)).toFixed(2)+"%");
@@ -723,9 +773,9 @@ el.style.setProperty("--oy",Math.max(0,Math.min(100,(cy-r.top)/r.height*100)).to
 z=Math.max(1,Math.min(MAXZ,z*Math.exp(-d*0.0018)));
 apply();
 if(was<=1.001&&z>1.001)lenisStop();
-if(z<=1.001)lenisStart()}
-el.__ba={get z(){return z},zoom:zoomAt,reset:function(){if(z>1){z=1;apply();lenisStart()}}};
-/* ---- pointers: divider on the card, pan + pinch in the viewer ---- */
+if(z<=1.001)lenisStart();
+zooming()}
+el.__ba={get z(){return z},zoom:zoomAt,play:playSeq,reset:function(){if(z>1){z=1;apply();lenisStart()}}};
 function pdist(){var a=[].concat.apply([],[...pointers.values()]);return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
 function pmid(){var a=[].concat.apply([],[...pointers.values()]);return{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}}
 el.addEventListener("pointerdown",function(e){
@@ -733,9 +783,7 @@ if(e.pointerType==="mouse"&&e.button!==0)return;
 pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
 el.classList.add("is-touched");
 try{el.setPointerCapture(e.pointerId)}catch(err){}
-if(pointers.size===2){
-  var m=pmid();pinch={d:pdist(),z:z,tx:tx,ty:ty,mx:m.x,my:m.y};
-  drag=null;return}
+if(pointers.size===2){var m=pmid();pinch={d:pdist(),z:z,tx:tx,ty:ty,mx:m.x,my:m.y};drag=null;return}
 if(isLB&&z>1.001){drag={id:e.pointerId,x:e.clientX,y:e.clientY,tx:tx,ty:ty};el.classList.add("is-drag");moved=false;return}
 drag={id:e.pointerId,x:e.clientX,y:e.clientY,divider:true};moved=false;el.__suppress=false});
 el.addEventListener("pointermove",function(e){
@@ -747,7 +795,7 @@ if(pinch&&pointers.size>=2){
   z=Math.max(1,Math.min(MAXZ,pinch.z*(d/(pinch.d||d))));
   tx=pinch.tx+(m.x-pinch.mx);ty=pinch.ty+(m.y-pinch.my);
   if(z>1.001)lenisStop();else lenisStart();
-  apply();e.preventDefault();return}
+  apply();zooming();e.preventDefault();return}
 if(!drag||drag.id!==e.pointerId)return;
 if(!moved&&Math.abs(e.clientX-drag.x)<6&&Math.abs(e.clientY-drag.y)<6)return;
 moved=true;
@@ -808,7 +856,7 @@ function open(src){
 if(lb)return;
 var box=src.cloneNode(true);
 box.removeAttribute("data-ba");box.removeAttribute("data-ba-on");
-box.classList.remove("on","is-zoom","is-drag","is-touched");
+box.classList.remove("on","is-zoom","is-drag","is-touched","zooming");
 box.style.setProperty("--p",src.style.getPropertyValue("--p")||"50%");
 box.setAttribute("data-ba-start",String(parseFloat(src.style.getPropertyValue("--p"))||50));
 var xb=box.querySelector(".ba-x");if(xb)xb.parentNode.removeChild(xb);
@@ -820,7 +868,8 @@ x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
 lb.appendChild(box);lb.appendChild(x);
 document.documentElement.classList.add("ba-lock");
 document.body.appendChild(lb);
-sizeBox(box);setup(box,true);box.classList.add("on");labels();lenisStop();
+sizeBox(box);setup(box,true);labels();lenisStop();
+if(box.__ba)box.__ba.play();
 x.focus();
 x.addEventListener("click",function(e){e.stopPropagation();close()});
 lb.addEventListener("click",function(e){if(e.target===lb)close()});
