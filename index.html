@@ -485,6 +485,127 @@ html:not([lang=ar]) .hin{display:none}
 <h2 data-t="igt">Infographic</h2>
 <div class="igg" id="igg"></div></div></section>
 
+<!-- =====================================================================
+     PHOTO RETOUCH - before/after comparison section (self-contained)
+     No external libraries, no CDN. Uses the site's own CSS variables
+     (--bg --fg --mute --line --acc --card --on) so it follows the
+     dark/light theme toggle, and the site's own fonts.
+     Image paths: the two <img src> in each .ba block (see notes file).
+     ===================================================================== -->
+<style>
+/* ---- Photo Retouch ---- */
+#retouch .ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:28px}
+#retouch .ba-item{margin:0;display:block}
+#retouch .ba{position:relative;overflow:hidden;aspect-ratio:var(--ba-ratio,4/5);background-color:var(--card);
+background-image:linear-gradient(45deg,var(--line) 25%,transparent 25%,transparent 75%,var(--line) 75%),linear-gradient(45deg,var(--line) 25%,transparent 25%,transparent 75%,var(--line) 75%);
+background-size:24px 24px;background-position:0 0,12px 12px;border:1px solid var(--line);border-radius:8px;
+touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:ew-resize;isolation:isolate}
+#retouch .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#retouch .ba .ba-before{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+#retouch .ba img.is-miss{opacity:0}
+#retouch .ba-d{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:var(--acc);box-shadow:0 0 0 1px rgba(0,0,0,.2);z-index:2;pointer-events:none}
+#retouch .ba-k{position:absolute;top:50%;left:var(--p,50%);translate:-50% -50%;width:44px;height:44px;border-radius:50%;
+background:var(--acc);color:var(--on);display:grid;place-items:center;z-index:3;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#retouch .ba-k svg{width:20px;height:20px;display:block}
+#retouch .ba-k:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+#retouch .ba-l{position:absolute;top:12px;z-index:2;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;
+font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none}
+#retouch .ba-l.b1{left:12px}
+#retouch .ba-l.b2{right:12px}
+#retouch .ba-ph{position:absolute;left:50%;bottom:12px;translate:-50% 0;z-index:2;display:none;padding:5px 12px;border-radius:999px;
+border:1px dashed var(--mute);color:var(--mute);background:var(--bg);font-size:11px;font-weight:700;letter-spacing:.1em;
+text-transform:uppercase;white-space:nowrap;pointer-events:none}
+#retouch .ba.is-ph .ba-ph{display:inline-flex}
+#retouch .ba-cap{margin-top:10px;font-size:13px;line-height:1.5;color:var(--mute)}
+#retouch .ba-cap[hidden]{display:none}
+[dir=rtl] #retouch .ba-l,[dir=rtl] #retouch .ba-ph{letter-spacing:0;text-transform:none;font-size:12px}
+@media (prefers-reduced-motion:no-preference){
+#retouch .ba:not(.is-touched) .ba-k::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--acc);opacity:0;animation:baPulse 2.6s ease-out .8s 3}
+}
+@keyframes baPulse{0%{opacity:.55;scale:.85}65%{opacity:0;scale:1.45}100%{opacity:0;scale:1.45}}
+@media(max-width:760px){#retouch .ba-grid{grid-template-columns:1fr;gap:10px;margin-top:20px}#retouch .ba-k{width:40px;height:40px}}
+</style>
+<section id="retouch"><div class="wrap">
+<h2 data-t="rt">Photo Retouch</h2>
+<p class="sub" data-t="rs">Drag the divider to compare the original photo with the retouched version.</p>
+<div class="ba-grid" id="bagrid">
+
+<figure class="ba-item">
+<div class="ba" data-ba style="--ba-ratio:4/5">
+<img class="ba-after" src="img/retouch/01-after.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="ba-before" src="img/retouch/01-before.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+<span class="ba-d" aria-hidden="true"></span>
+<span class="ba-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-ae="Comparison position" data-aa="موضع المقارنة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="ba-l b1" data-t="rb">Before</span>
+<span class="ba-l b2" data-t="ra">After</span>
+<span class="ba-ph" data-t="rph">Placeholder</span>
+</div>
+<figcaption class="ba-cap" hidden></figcaption>
+</figure>
+
+<figure class="ba-item">
+<div class="ba" data-ba style="--ba-ratio:4/5">
+<img class="ba-after" src="img/retouch/02-after.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+<img class="ba-before" src="img/retouch/02-before.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+<span class="ba-d" aria-hidden="true"></span>
+<span class="ba-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-ae="Comparison position" data-aa="موضع المقارنة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="ba-l b1" data-t="rb">Before</span>
+<span class="ba-l b2" data-t="ra">After</span>
+<span class="ba-ph" data-t="rph">Placeholder</span>
+</div>
+<figcaption class="ba-cap" hidden></figcaption>
+</figure>
+
+</div>
+</div></section>
+<script>
+(function(){
+function labels(){var a=document.documentElement.lang==="ar",n=document.querySelectorAll("#retouch [data-ae]");
+for(var i=0;i<n.length;i++){var e=n[i];e.setAttribute("aria-label",a?(e.dataset.aa||e.dataset.ae):e.dataset.ae)}}
+function setup(el){
+if(el.dataset.baOn)return;el.dataset.baOn="1";
+var k=el.querySelector(".ba-k"),v=50,drag=false,pid=null;
+function set(n){v=n<0?0:(n>100?100:n);el.style.setProperty("--p",v.toFixed(2)+"%");
+if(k){k.setAttribute("aria-valuenow",Math.round(v));k.setAttribute("aria-valuetext",Math.round(v)+"%")}}
+function at(x){var r=el.getBoundingClientRect();if(!r.width)return v;return (x-r.left)/r.width*100}
+function stop(){drag=false;pid=null;el.classList.remove("is-drag")}
+el.addEventListener("pointerdown",function(e){
+if(e.pointerType==="mouse"&&e.button!==0)return;
+drag=true;pid=e.pointerId;el.classList.add("is-drag","is-touched");set(at(e.clientX));
+try{el.setPointerCapture(pid)}catch(err){}
+e.preventDefault()});
+el.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==pid)return;set(at(e.clientX))});
+el.addEventListener("pointerup",stop);
+el.addEventListener("pointercancel",stop);
+el.addEventListener("dblclick",function(){set(50)});
+if(k){k.addEventListener("keydown",function(e){
+var s=e.shiftKey?10:2,d=0;
+if(e.key==="ArrowLeft"||e.key==="ArrowDown")d=-s;
+else if(e.key==="ArrowRight"||e.key==="ArrowUp")d=s;
+else if(e.key==="PageDown")d=-10;
+else if(e.key==="PageUp")d=10;
+else if(e.key==="Home"){e.preventDefault();el.classList.add("is-touched");set(0);return}
+else if(e.key==="End"){e.preventDefault();el.classList.add("is-touched");set(100);return}
+else return;
+e.preventDefault();el.classList.add("is-touched");set(v+d)})}
+var imgs=el.querySelectorAll("img"),miss=0,load=0;
+function flag(){if(miss&&load)el.classList.add("is-ph");else if(miss&&!load)el.classList.add("is-ph");else el.classList.remove("is-ph")}
+for(var j=0;j<imgs.length;j++){(function(im){
+function bad(){im.classList.add("is-miss");miss++;flag()}
+function ok(){im.classList.remove("is-miss");load++;flag()}
+if(im.complete){if(im.naturalWidth>0)ok();else bad()}else{im.addEventListener("load",ok);im.addEventListener("error",bad)}
+})(imgs[j])}
+var cap=el.dataset.baCap||(document.documentElement.lang==="ar"?el.dataset.baCapAr:null);
+if(cap){var f=el.parentNode.querySelector(".ba-cap");if(f){f.textContent=cap;f.hidden=false}}
+set(parseFloat(el.dataset.baStart||"50"))}
+function init(){var n=document.querySelectorAll("[data-ba]");for(var i=0;i<n.length;i++)setup(n[i]);labels()}
+window.KGBA={init:init,labels:labels};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
+})();
+</script>
+
+
 <section id="services"><div class="wrap">
 <h2 data-t="svt">What I do</h2>
 <p class="sub" data-t="ss">Five services, one consistent visual language across all of them.</p>
@@ -543,7 +664,7 @@ html:not([lang=ar]) .hin{display:none}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-var T={en:{cl:"Worked with",n1:"Work",n2:"Services",n3:"About",n4:"Contact",avail:"Available for new projects",name:"Khalied Gamiel",intro:"Graphic designer building brand identities, key visuals and AI videos that make companies easy to remember.",cta1:"See my work",cta2:"Start a project",wt:"Selected work",ws:"Tap any project for details. Full case studies live on Behance.",wb:"View all on Behance",svt:"What I do",ss:"Five services, one consistent visual language across all of them.",igt:"Infographic",pt:"How a project runs",ps:"Clear steps, so you always know what comes next.",at:"About",tt:"Tools",qt:"Client words",qs:"Replace with real feedback from your clients.",ct:"Let’s work together",cs:"Tell me about your project. I reply within two working days.",f1:"Name",f2:"Email",f3:"Project details",f4:"Send message",addp:"Add project",pn1:"Title (English)",pn2:"Title (Arabic)",pn3:"Category",pn4:"Year",pn5:"Description",pn6:"Cover image",pn7:"Upload and publish",del:"Delete project",busy:"Uploading…",err:"Something failed. Try a smaller image.",up:"Back to top",all:"All",open:"Open on Behance",ok:"Opening your email app…",
+var T={en:{cl:"Worked with",n1:"Work",n2:"Services",n3:"About",n4:"Contact",avail:"Available for new projects",name:"Khalied Gamiel",intro:"Graphic designer building brand identities, key visuals and AI videos that make companies easy to remember.",cta1:"See my work",cta2:"Start a project",wt:"Selected work",ws:"Tap any project for details. Full case studies live on Behance.",wb:"View all on Behance",svt:"What I do",ss:"Five services, one consistent visual language across all of them.",igt:"Infographic",rt:"Photo Retouch",rs:"Drag the divider to compare the original photo with the retouched version.",rb:"Before",ra:"After",rph:"Placeholder",pt:"How a project runs",ps:"Clear steps, so you always know what comes next.",at:"About",tt:"Tools",qt:"Client words",qs:"Replace with real feedback from your clients.",ct:"Let’s work together",cs:"Tell me about your project. I reply within two working days.",f1:"Name",f2:"Email",f3:"Project details",f4:"Send message",addp:"Add project",pn1:"Title (English)",pn2:"Title (Arabic)",pn3:"Category",pn4:"Year",pn5:"Description",pn6:"Cover image",pn7:"Upload and publish",del:"Delete project",busy:"Uploading…",err:"Something failed. Try a smaller image.",up:"Back to top",all:"All",open:"Open on Behance",ok:"Opening your email app…",
 a1:"I’m Khalied, a graphic designer who turns a brief into a clear visual identity. I work with startups, agencies and local brands, and I care about type, structure and details that hold up in real use.",a2:"Replace this text with your own story, the markets you work in and the clients you want.",
 lv:"View",lsr:"Search...",lcl:"Clear filters",lsv:"Service",lc:"Category",lcn:"Client",ly:"Year",lscr:"Scroll for more",lnr:"No projects match these filters.",lft:"Available for new projects",cats:{b:"Branding",k:"Key visuals",t:"Typography",s:"Social media",i:"Infographic"},gs:{s:"Social media",k:"Visual art",b:"Brand identity",t:"Typography"},
 svc:[["Brand identity","Logo, colors, type and guidelines that work from a business card to a billboard."],["Key visuals","Campaign imagery that carries one clear idea across print and digital."],["AI videos","Short campaign films and motion from stills, built with AI, from idea to final cut."],["Social media design","Templates and post systems your team can reuse every week."],["Infographic","Charts, diagrams and data layouts that turn dense information into one clear picture."]],
@@ -551,7 +672,7 @@ pr:[["Understand","Deconstructing the core brief, audience mindset, and strategi
 st:[["50+","Projects delivered"],["5","Years of experience"],["30+","Happy clients"]],
 q:[["Khalied understood the brand in one meeting and delivered a system we still use.","Client name, Company"],["Fast, organized and great with Arabic type.","Client name, Agency"]],
 pj:{d:"Short description of the project, the problem it solved and the result. Edit this text.",c:"Client",y:"Year",r:"Role",m:"Market",tl:"Timeline",b:"All projects",br:"Brief",ov:"Project overview",wf:"Creative workflow",ch:"Challenges & solutions",pv:"Previous",nx:"Next"}},
-ar:{cl:"اشتغلت مع",n1:"الأعمال",n2:"الخدمات",n3:"نبذة",n4:"تواصل",avail:"متاح لمشاريع جديدة",name:"خالد جميل",intro:"مصمم جرافيك بصنع هويات بصرية وكي فيجوال وفيديوهات بالذكاء الاصطناعي بيخلّي أي براند سهل يتحفظ.",cta1:"شوف أعمالي",cta2:"ابدأ مشروع",wt:"أعمال مختارة",ws:"اضغط على أي مشروع لتشوف التفاصيل. دراسات الحالة الكاملة على بيهانس.",wb:"كل الأعمال على بيهانس",svt:"إيه اللي بعمله",ss:"خمس خدمات بلغة بصرية واحدة متسقة.",igt:"إنفوجرافيك",pt:"إزاي المشروع بيمشي",ps:"خطوات واضحة، تعرف دايمًا الجاي إيه.",at:"نبذة",tt:"الأدوات",qt:"آراء العملاء",qs:"استبدلها بآراء عملائك الحقيقية.",ct:"خلينا نشتغل سوا",cs:"احكيلي عن مشروعك. برد في خلال يومين عمل.",f1:"الاسم",f2:"الإيميل",f3:"تفاصيل المشروع",f4:"ابعت الرسالة",addp:"أضف مشروع",pn1:"العنوان (إنجليزي)",pn2:"العنوان (عربي)",pn3:"التصنيف",pn4:"السنة",pn5:"الوصف",pn6:"صورة الغلاف",pn7:"ارفع وانشر",del:"احذف المشروع",busy:"بيرفع…",err:"حصلت مشكلة. جرّب صورة أصغر.",up:"لأعلى",all:"الكل",open:"افتح على بيهانس",ok:"بيفتح تطبيق الإيميل…",
+ar:{cl:"اشتغلت مع",n1:"الأعمال",n2:"الخدمات",n3:"نبذة",n4:"تواصل",avail:"متاح لمشاريع جديدة",name:"خالد جميل",intro:"مصمم جرافيك بصنع هويات بصرية وكي فيجوال وفيديوهات بالذكاء الاصطناعي بيخلّي أي براند سهل يتحفظ.",cta1:"شوف أعمالي",cta2:"ابدأ مشروع",wt:"أعمال مختارة",ws:"اضغط على أي مشروع لتشوف التفاصيل. دراسات الحالة الكاملة على بيهانس.",wb:"كل الأعمال على بيهانس",svt:"إيه اللي بعمله",ss:"خمس خدمات بلغة بصرية واحدة متسقة.",igt:"إنفوجرافيك",rt:"ريتوش الصور",rs:"اسحب الفاصل وقارن الصورة الأصلية بالنسخة المعدلة.",rb:"قبل",ra:"بعد",rph:"صورة مؤقتة",pt:"إزاي المشروع بيمشي",ps:"خطوات واضحة، تعرف دايمًا الجاي إيه.",at:"نبذة",tt:"الأدوات",qt:"آراء العملاء",qs:"استبدلها بآراء عملائك الحقيقية.",ct:"خلينا نشتغل سوا",cs:"احكيلي عن مشروعك. برد في خلال يومين عمل.",f1:"الاسم",f2:"الإيميل",f3:"تفاصيل المشروع",f4:"ابعت الرسالة",addp:"أضف مشروع",pn1:"العنوان (إنجليزي)",pn2:"العنوان (عربي)",pn3:"التصنيف",pn4:"السنة",pn5:"الوصف",pn6:"صورة الغلاف",pn7:"ارفع وانشر",del:"احذف المشروع",busy:"بيرفع…",err:"حصلت مشكلة. جرّب صورة أصغر.",up:"لأعلى",all:"الكل",open:"افتح على بيهانس",ok:"بيفتح تطبيق الإيميل…",
 a1:"أنا خالد، مصمم جرافيك بحوّل أي بريف لهوية بصرية واضحة. اشتغلت مع شركات ناشئة ووكالات وبراندات محلية، وبهتم بالخط والتنظيم والتفاصيل اللي بتصمد في الاستخدام الفعلي.",a2:"استبدل النص ده بقصتك والأسواق اللي بتشتغل فيها والعملاء اللي عايزهم.",
 lv:"العرض",lsr:"ابحث...",lcl:"مسح الفلاتر",lsv:"الخدمة",lc:"الفئة",lcn:"العميل",ly:"السنة",lscr:"مرر للمزيد",lnr:"مفيش مشاريع بالفلاتر دي.",lft:"متاح لمشاريع جديدة",cats:{b:"هوية بصرية",k:"كي فيجوال",t:"تايبوجرافي",s:"سوشيال ميديا",i:"إنفوجرافيك"},gs:{s:"سوشيال ميديا",k:"فيجوال آرت",b:"هوية بصرية",t:"تايبوجرافي"},
 svc:[["الهوية البصرية","لوجو وألوان وخطوط ودليل استخدام يشتغل من الكارت لحد اللوحة الإعلانية."],["الكي فيجوال","صور حملات بتوصّل فكرة واحدة واضحة على المطبوع والديجيتال."],["فيديوهات بالذكاء الاصطناعي","أفلام إعلانية قصيرة وحركة من صور ثابتة بالذكاء الاصطناعي من الفكرة لحد المونتاج النهائي"],["تصميم السوشيال","قوالب وأنظمة بوستات فريقك يستخدمها كل أسبوع."],["إنفوجرافيك","جداول ورسوم بيانية وبيانات متحوّلة لصورة واحدة واضحة تتقرأ من نظرة."]],
