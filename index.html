@@ -1098,7 +1098,7 @@ document.querySelectorAll("[data-t]").forEach(function(e){if(t[e.dataset.t])e.te
 var m=["Brand identity","Key visuals","AI videos","Social media","Lettering","Posters"];if(L==="ar")m=["هوية بصرية","كي فيجوال","فيديوهات بالذكاء الاصطناعي","سوشيال ميديا","خط يدوي","بوسترات"];
 var h=m.map(function(x){return"<span>"+x+"</span><b>✦</b>"}).join("");if($("mq"))$("mq").innerHTML=h+h+h+h;
 iggrid();hero();reel();window.KGC&&KGC.scan();
-$("sv").innerHTML=t.svc.map(function(s,i){var sg=(SVCS[i]||SVCS[0])[0];return'<a class="svcard" href="#/service/'+sg+'"><span class="svcard-i"><span class="svcard-no">'+("0"+(i+1)).slice(-2)+'</span><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><span class="svcard-cta">'+esc(t.scs)+'<i aria-hidden="true">\u2192</i></span></span></a>'}).join("");
+$("sv").innerHTML=t.svc.map(function(s,i){var sg=(SVCS[i]||SVCS[0])[0];return'<a class="svcard" href="#/service/'+sg+'"><span class="svcard-i"><span class="svcard-no">'+("0"+(i+1)).slice(-2)+'</span><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><span class="svcard-cta">'+esc(L==="ar"?"شوف الشغل":"See work")+'<i aria-hidden="true">\u2192</i></span></span></a>'}).join("");
 $("pr").innerHTML=t.pr.map(function(s){return"<div><small>"+s[2]+"</small><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div>"}).join("");
 $("stt").innerHTML=t.st.map(function(s){return"<div><b data-cu>"+esc(s[0])+"</b><span>"+s[1]+"</span></div>"}).join("");window.KGO&&KGO();window.KGC&&KGC.scan();
 $("qs").innerHTML=t.q.map(function(s){return"<blockquote><p>"+s[0]+"</p><cite>"+s[1]+"</cite></blockquote>"}).join("")}
