@@ -506,6 +506,14 @@ html:not([lang=ar]) .hin{display:none}
 #gr.wsecs{margin-inline:calc(var(--px) * -1)}
 .wsx{position:relative;margin:0 0 clamp(26px,3.4vw,52px);padding:0}
 .wsx.svo{display:none}
+.svov{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--fg);overflow-y:auto;overscroll-behavior:contain}
+.svov[hidden]{display:none}
+.svovbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;padding:12px clamp(16px,4vw,40px);background:var(--bg);border-bottom:1px solid var(--line)}
+.svovx{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--fg);font:400 11.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;padding:11px 17px;cursor:pointer;transition:border-color .2s,color .2s}
+.svovx:hover{border-color:var(--fg);color:var(--acc)}
+.svovc{max-width:1120px;margin:0 auto;padding:10px clamp(18px,4vw,56px) 90px}
+.svov .pjv .cat{gap:18px}.svov .pjv .cat>span+span{margin-inline-start:16px}
+.svov .pjv{padding:26px 0 40px}
 #infographic{display:none!important}
 #retouch{display:none!important}
 #work .wsh{display:none}
@@ -569,21 +577,21 @@ header.is-sc,:root[data-theme=light] header.is-sc{background:var(--bg)!important
 :root[data-theme=light] .wstage .wglow i:nth-child(3){background:repeating-conic-gradient(from 0deg at var(--gx) var(--gy),rgba(118,111,98,.55) 0deg .14deg,rgba(118,111,98,0) .14deg 6.4deg);opacity:.85}
 :root[data-theme=light] .wstage .wglow i:nth-child(4){background:repeating-conic-gradient(from 17deg at var(--gx) var(--gy),rgba(118,111,98,.38) 0deg .11deg,rgba(118,111,98,0) .11deg 12.6deg);opacity:.7}
 @keyframes wspin{to{rotate:360deg}}
-.wstage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at var(--gx) var(--gy),transparent 30%,var(--vig) 100%)}
+.wstage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 74% 70% at var(--gx) var(--gy),transparent 46%,var(--vig) 100%)}
 .wstage .worbit{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;perspective:var(--persp,2400px);perspective-origin:50% var(--by,64%)}
 .wstage .wscrim{position:absolute;inset:auto 0 0 0;height:40%;z-index:3;pointer-events:none;background:linear-gradient(to top,rgba(6,6,6,.72),rgba(6,6,6,.22) 48%,rgba(6,6,6,0))}
 :root[data-theme=light] .wstage .wscrim{background:linear-gradient(to top,rgba(221,215,204,.92),rgba(221,215,204,.34) 48%,rgba(221,215,204,0))}
 .wstage .wc{position:absolute;left:50%;top:var(--by,64%);display:block;width:var(--w,120px);height:var(--h,80px);
  transform:translate(-50%,-100%) translate3d(0px,0px,0px) rotateY(0deg);transform-origin:50% 100%;
- border-radius:7px;overflow:hidden;background:var(--card);box-shadow:0 16px 42px rgba(0,0,0,.42);
+ border-radius:7px;overflow:hidden;background:var(--card);box-shadow:0 14px 34px rgba(0,0,0,.28);
  opacity:var(--op,1);filter:brightness(var(--br,1));z-index:var(--z,10);padding:0;border:0;cursor:pointer;
  backface-visibility:hidden;transition:opacity .4s,filter .4s,box-shadow .35s}
 .wstage .wc[hidden]{display:none}
 .wstage .wc .wfr{position:absolute;inset:0;overflow:hidden}
 .wstage .wc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--kg-ease)}
 .wstage .wc .wph{width:100%;height:100%;display:grid;place-items:center;font:400 clamp(18px,3vw,42px)/1 var(--disp);color:rgba(255,255,255,.92)}
-.wstage .wc.on{opacity:1;filter:none;z-index:40;box-shadow:0 34px 86px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12)}
-:root[data-theme=light] .wstage .wc.on{opacity:1;box-shadow:0 26px 58px rgba(0,0,0,.24),0 0 0 2px var(--facc)}
+.wstage .wc.on{opacity:1;filter:none;z-index:40;box-shadow:0 16px 40px rgba(0,0,0,.30),0 0 0 1px rgba(255,255,255,.10)}
+:root[data-theme=light] .wstage .wc.on{opacity:1;box-shadow:0 14px 34px rgba(0,0,0,.16),0 0 0 2px var(--facc)}
 @media (hover:hover){
  .wstage .wc:hover{opacity:1;filter:none;z-index:35}
  .wstage .wc:hover img{transform:scale(1.05)}
@@ -1568,12 +1576,12 @@ function aspectOf(c){
 function dat(c){
   var p;
   if(c.dataset.ba!=null){var r=rtList()[+c.dataset.ba];if(!r)return null;
-    return{p:null,name:(r.cap||("Retouch "+(+c.dataset.ba+1))),cat:5,yr:"",href:"#/service/photo-retouch",dot:"#fcc405",sub:""}}
+    return{p:null,name:(r.cap||("Retouch "+(+c.dataset.ba+1))).replace(/\s+\d+$/,""),cat:5,yr:"",href:"#/service/photo-retouch",dot:"#fcc405",sub:""}}
   if(c.dataset.ig!=null){p=IGP[+c.dataset.ig];if(!p)return null;
     return{p:p,name:nm(p).replace(/\s+\d+$/,""),cat:p[2],yr:String(p[5]||""),href:p[7]?"#/project/"+p[7]:"#infographic",dot:"#fcc405",sub:""}}
   p=PA()[+c.dataset.i];if(!p)return null;
   var n=info(p);
-  return{p:p,name:nm(p),cat:p[2],yr:n.yr,href:p[7]?"#/project/"+slug(p):"#work",dot:((p[4]||"#fcc405").split(",")[0]||"#fcc405"),sub:n.sub}}
+  return{p:p,name:nm(p).replace(/\s+\d+$/,""),cat:p[2],yr:n.yr,href:p[7]?"#/project/"+slug(p):"#work",dot:((p[4]||"#fcc405").split(",")[0]||"#fcc405"),sub:n.sub}}
 function cloneCard(c){
   var n=c.cloneNode(true);
   n.setAttribute("data-clone","1");n.setAttribute("aria-hidden","true");n.setAttribute("tabindex","-1");
@@ -1616,10 +1624,12 @@ function build(st){
       if(ci>0)orb.appendChild(el);
       slots.push({el:el,ang:(ci*cycle+it.start+it.pitch/2-items[0].pitch/2)/R,i:i,dy:it.dy,br:it.br})}}
   var maxH=0;items.forEach(function(it){if(it.h>maxH)maxH=it.h});
-  var sth=Math.round(Math.min(mob?580:820,Math.max(mob?390:460,maxH*2.35)));
+  var topNeed=Math.round(Hc*1.24+Hc*.30+26);
+  var titleNeed=mob?176:262;
+  var sth=Math.round(Math.min(mob?900:1120,Math.max(mob?470:600,topNeed+Hc*.34+titleNeed)));
   if(Math.abs(st.clientHeight-sth)>2)st.style.height=sth+"px";
   var H=st.clientHeight||sth;
-  var baseY=H*(mob?.40:.38)+maxH/2;
+  var baseY=topNeed;
   st.style.setProperty("--by",(baseY/H*100).toFixed(2)+"%");
   st.style.setProperty("--gy",((baseY-maxH*.42)/H*100).toFixed(2)+"%");
   slots.forEach(function(sl){
@@ -1713,7 +1723,8 @@ D.addEventListener("click",function(e){
   var S=st.__b;if(!S||!S.slots.length)return;
   for(var j=0;j<S.slots.length;j++){if(S.slots[j].el===w){
     var isC=nearest(st)===S.slots[j];goTo(st,j);
-    if(w.dataset.ba!=null&&isC){var be=document.querySelectorAll("#retouch .ba")[+w.dataset.ba];if(be&&window.KGBA)setTimeout(function(){window.KGBA.open(be)},220)}
+    if(w.dataset.ba!=null){if(isC){var be=document.querySelectorAll("#retouch .ba")[+w.dataset.ba];if(be&&window.KGBA)setTimeout(function(){window.KGBA.open(be)},220)}}
+    else{var dd=dat(w);if(dd&&dd.href&&window.KGOV)setTimeout(function(){window.KGOV.open(dd.href)},180)}
     break}}});
 var rt=0;
 addEventListener("resize",function(){if(rt)return;rt=requestAnimationFrame(function(){rt=0;window.KGW.sync();if(window.KGSC&&window.KGSC.kick)window.KGSC.kick()})});
@@ -1725,7 +1736,7 @@ if(D.readyState!=="loading")window.KGW.sync();else D.addEventListener("DOMConten
 (function(){
 var D=document,rm=false;
 try{rm=matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
-var DRIFT=0.62*Math.PI/180,SCROLL=0.30,MOUSE=0.12;
+var DRIFT=0.62*Math.PI/180,SCROLL=0.30,MOUSE=0.12,TURNS=2*Math.PI*1.35;
 function stages(){return [].slice.call(D.querySelectorAll("#gr .wstage"))}
 function M(st){if(!st.__m)st.__m={rot:0,total:0,so:0,mo:0,goal:null,on:false,feat:null};return st.__m}
 function norm(a){a=a%(2*Math.PI);if(a>Math.PI)a-=2*Math.PI;if(a<-Math.PI)a+=2*Math.PI;return a}
@@ -1752,9 +1763,8 @@ function tick(ts){
     var st=ss[i],m=M(st),r=st.getBoundingClientRect();
     m.on=r.height>0&&r.bottom>-140&&r.top<vh+140;
     if(!m.on)continue;
-    var p=((r.top+r.height/2)-vh/2)/((vh+r.height)/2);
-    p=p<-1?-1:p>1?1:p;
-    var soT=rm?0:-p*SCROLL,moT=rm?0:cx*MOUSE;
+    var u=(vh-r.top)/(vh+r.height);u=u<0?0:u>1?1:u;
+    var soT=rm?0:(u-.5)*TURNS,moT=rm?0:cx*MOUSE;
     m.so+=(soT-m.so)*.08;m.mo+=(moT-m.mo)*.09;
     if(Math.abs(soT-m.so)>.0008||Math.abs(moT-m.mo)>.0008)busy=true;else{m.so=soT;m.mo=moT}
     if(m.goal!=null){
@@ -1836,6 +1846,43 @@ if(D.readyState!=="loading")sync();else D.addEventListener("DOMContentLoaded",sy
 addEventListener("load",function(){sync()});
 })();
 </script>
-</body>
+<div id="svov" class="svov" hidden><div class="svovbar"><button type="button" class="svovx" id="svovx"><span aria-hidden="true">←</span><span>Back to the band</span></button></div><div class="svovc" id="svovc"></div></div>
+<script>
+/* ===== a project opens in place, over the band, with a way straight back ===== */
+(function(){
+var D=document,ov=null,box=null,y0=0;
+function grab(){ov=D.getElementById("svov");box=D.getElementById("svovc")}
+function close(){if(!ov)return;ov.hidden=true;window.scrollTo(0,y0)}
+function open(href){
+ if(!ov)grab();if(!ov||!box||!href)return;
+ y0=window.scrollY;
+ var t0=Date.now();
+ try{location.hash=href}catch(e){return}
+ (function wait(){
+  var pj=D.getElementById("pj");
+  if(pj&&!pj.hidden&&pj.innerHTML){
+   box.innerHTML=pj.innerHTML;
+   [].forEach.call(box.querySelectorAll(".kg-r"),function(el){el.classList.remove("kg-r");el.style.removeProperty("--kd")});
+   [].forEach.call(box.querySelectorAll(".kg-f"),function(el){el.classList.remove("kg-f")});
+   pj.innerHTML="";pj.hidden=true;
+   var mn=D.getElementById("top");if(mn)mn.hidden=false;
+   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+   ov.hidden=false;ov.scrollTop=0;window.scrollTo(0,y0);
+   var x=D.getElementById("svovx");if(x&&x.focus)x.focus({preventScroll:true});
+   return}
+  if(Date.now()-t0<1400)setTimeout(wait,40)})()}
+D.addEventListener("click",function(e){
+ var t=e.target;
+ if(t.closest&&t.closest("#svovx")){e.preventDefault();close();return}
+ if(ov&&!ov.hidden&&t.closest&&t.closest("#svovc a.back")){e.preventDefault();close()}
+},true);
+D.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov&&!ov.hidden){e.preventDefault();close()}});
+window.KGOV={open:open,close:close};
+})();
+</script>
+<style>/* overlay project breadcrumb: spans inside .cat need the flex gap the page view has */
+.svovc .cat{display:flex;gap:16px;align-items:baseline;color:var(--mute);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-top:28px}
+.svovc .cat>span+span{margin-inline-start:16px}
+</style></body>
 </html>
 
