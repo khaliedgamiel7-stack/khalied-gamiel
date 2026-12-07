@@ -1397,7 +1397,7 @@ o+='<div class="gal'+(isig?" iggal":"")+'">'+gl.map(function(u){return'<img onlo
 var pv=real[(ix-1+real.length)%real.length],nx=real[(ix+1)%real.length];
 if(real.length>1)o+='<div class="pn"><a href="#/project/'+encodeURIComponent(slug(pv))+'"><small>'+t.pj.pv+"</small>"+nm(pv)+'</a><a href="#/project/'+encodeURIComponent(slug(nx))+'" style="text-align:end"><small>'+t.pj.nx+"</small>"+nm(nx)+"</a></div>";
 pj.innerHTML=o;pj.hidden=false;mn.hidden=true;window.scrollTo(0,0)}
-window.addEventListener("hashchange",route);
+window.addEventListener("hashchange",route);window.KGR={route:route};
 
 /* KGM: reusable motion layer. Add a rule to KGM.rules to animate a new element type. */
 var KGM=(function(){
@@ -1733,17 +1733,47 @@ D.addEventListener("keydown",function(e){
   var a=D.activeElement,st=a&&a.closest?a.closest(".wstage"):null;
   if(!st)return;
   e.preventDefault();step(st,e.key==="ArrowRight"?1:-1)});
-/* a card that is not the centre one swings to the centre; the centre one opens its project */
-D.addEventListener("click",function(e){
-  var w=e.target.closest&&e.target.closest(".wc");
+/* one click on any card opens it, centred or at the edge, idle or moving.
+   The 3D band means the browser's own hit test misses part of a tilted card,
+   so the card under the pointer is resolved from the paint order instead. */
+function cardAt(x,y){
+  var els=document.elementsFromPoint?document.elementsFromPoint(x,y):[];
+  for(var i=0;i<els.length;i++){
+    var el=els[i];
+    var w=el.closest?el.closest(".wc"):null;
+    if(w)return w;
+    var tg=el.tagName;
+    if(tg==="A"||tg==="BUTTON"||tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT")return null;
+    if(el.classList&&(el.classList.contains("wnav")||el.classList.contains("wtitle")||el.classList.contains("wtk")))return null}
+  return null}
+function activate(w){
   if(!w||w.hidden)return;
   var st=w.closest(".wstage");if(!st)return;
   var S=st.__b;if(!S||!S.slots.length)return;
   for(var j=0;j<S.slots.length;j++){if(S.slots[j].el===w){
-    var isC=nearest(st)===S.slots[j];goTo(st,j);
-    if(w.dataset.ba!=null){if(isC){var be=document.querySelectorAll("#retouch .ba")[+w.dataset.ba];if(be&&window.KGBA)setTimeout(function(){window.KGBA.open(be)},220)}}
+    w.__kgA=Date.now();
+    goTo(st,j);
+    if(w.dataset.ba!=null){var be=document.querySelectorAll("#retouch .ba")[+w.dataset.ba];
+      if(be&&window.KGBA)setTimeout(function(){window.KGBA.open(be)},90)}
     else{var dd=dat(w);if(dd&&dd.href&&window.KGOV)setTimeout(function(){window.KGOV.open(dd.href,w)},90)}
-    break}}});
+    break}}}
+var pd=null;
+D.addEventListener("pointerdown",function(e){
+  if(e.button&&e.button!==0)return;
+  var w=(e.target.closest&&e.target.closest(".wc"))||cardAt(e.clientX,e.clientY);
+  pd=w?{w:w,x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
+D.addEventListener("pointerup",function(e){
+  var d=pd;pd=null;if(!d)return;
+  if(Math.abs(e.clientX-d.x)>12||Math.abs(e.clientY-d.y)>12)return;
+  if(Date.now()-d.t>1200)return;
+  var ov=D.getElementById("svov");if(ov&&!ov.hidden)return;
+  if(D.querySelector(".ba-lb"))return;
+  activate(d.w)},true);
+D.addEventListener("click",function(e){
+  var w=e.target.closest&&e.target.closest(".wc");
+  if(!w)return;
+  if(w.__kgA&&Date.now()-w.__kgA<900)return;
+  activate(w)});
 var rt=0;
 addEventListener("resize",function(){if(rt)return;rt=requestAnimationFrame(function(){rt=0;window.KGW.sync();if(window.KGSC&&window.KGSC.kick)window.KGSC.kick()})});
 addEventListener("load",function(){window.KGW.sync()});
@@ -1899,6 +1929,7 @@ function open(href,card){
  y0=window.scrollY;lastCard=card||null;
  var cr=rectOf(card),t0=Date.now();
  try{location.hash=href}catch(e){return}
+ var forced=0;
  (function wait(){
   var pj=D.getElementById("pj");
   if(pj&&!pj.hidden&&pj.innerHTML){
@@ -1929,6 +1960,7 @@ function open(href,card){
    }
    var x=D.getElementById("svovx");if(x&&x.focus)x.focus({preventScroll:true});
    return}
+  if(!forced&&Date.now()-t0>360){forced=1;try{if(window.KGR&&window.KGR.route)window.KGR.route()}catch(e){}}
   if(Date.now()-t0<1400)setTimeout(wait,40)})()}
 D.addEventListener("click",function(e){
  var t=e.target;
