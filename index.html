@@ -511,8 +511,26 @@ html:not([lang=ar]) .hin{display:none}
 .svovbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;padding:12px clamp(16px,4vw,40px);background:var(--bg);border-bottom:1px solid var(--line)}
 .svovx{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--fg);font:400 11.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;padding:11px 17px;cursor:pointer;transition:border-color .2s,color .2s}
 .svovx:hover{border-color:var(--fg);color:var(--acc)}
-.svovc{max-width:1120px;margin:0 auto;padding:10px clamp(18px,4vw,56px) 90px}
-.svov .pjv .cat{gap:18px}.svov .pjv .cat>span+span{margin-inline-start:16px}
+.svovc{max-width:1120px;margin:0 auto;padding:10px clamp(18px,4vw,56px) 90px;position:relative;z-index:1}
+.svovg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background-repeat:no-repeat;background-position:center center;background-size:cover}
+.svov{will-change:clip-path}
+.svov.is-anim{transition:clip-path .54s cubic-bezier(.42,0,.2,1)}
+.svov.is-in .svovc>*{animation:svIn .38s cubic-bezier(.22,.61,.36,1) both}
+.svov.is-in .svovc>*:nth-child(1){animation-delay:0s}
+.svov.is-in .svovc>*:nth-child(2){animation-delay:.04s}
+.svov.is-in .svovc>*:nth-child(3){animation-delay:.08s}
+.svov.is-in .svovc>*:nth-child(4){animation-delay:.12s}
+.svov.is-in .svovc>*:nth-child(5){animation-delay:.16s}
+.svov.is-in .svovc>*:nth-child(6){animation-delay:.20s}
+@keyframes svIn{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+ .svov.is-anim{transition:none!important}
+ .svov.is-in .svovc>*{animation:svFade .2s linear both!important}
+ @keyframes svFade{from{opacity:0}to{opacity:1}}
+}
+.svov .svovc .cat{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 20px;color:var(--mute);font-size:13px;letter-spacing:.09em;text-transform:uppercase;margin:18px 0 22px}
+.svov .svovc .cat>span+span{margin-inline-start:0}
+.svov .svovc>.back{margin-top:22px}
 .svov .pjv{padding:26px 0 40px}
 #infographic{display:none!important}
 #retouch{display:none!important}
@@ -1724,7 +1742,7 @@ D.addEventListener("click",function(e){
   for(var j=0;j<S.slots.length;j++){if(S.slots[j].el===w){
     var isC=nearest(st)===S.slots[j];goTo(st,j);
     if(w.dataset.ba!=null){if(isC){var be=document.querySelectorAll("#retouch .ba")[+w.dataset.ba];if(be&&window.KGBA)setTimeout(function(){window.KGBA.open(be)},220)}}
-    else{var dd=dat(w);if(dd&&dd.href&&window.KGOV)setTimeout(function(){window.KGOV.open(dd.href)},180)}
+    else{var dd=dat(w);if(dd&&dd.href&&window.KGOV)setTimeout(function(){window.KGOV.open(dd.href,w)},90)}
     break}}});
 var rt=0;
 addEventListener("resize",function(){if(rt)return;rt=requestAnimationFrame(function(){rt=0;window.KGW.sync();if(window.KGSC&&window.KGSC.kick)window.KGSC.kick()})});
@@ -1846,17 +1864,40 @@ if(D.readyState!=="loading")sync();else D.addEventListener("DOMContentLoaded",sy
 addEventListener("load",function(){sync()});
 })();
 </script>
-<div id="svov" class="svov" hidden><div class="svovbar"><button type="button" class="svovx" id="svovx"><span aria-hidden="true">←</span><span>Back to the band</span></button></div><div class="svovc" id="svovc"></div></div>
+<div id="svov" class="svov" hidden><div class="svovg" id="svovg" aria-hidden="true"></div><div class="svovbar"><button type="button" class="svovx" id="svovx"><span aria-hidden="true">←</span><span>Back to the band</span></button></div><div class="svovc" id="svovc"></div></div>
 <script>
-/* ===== a project opens in place, over the band, with a way straight back ===== */
+/* ===== a project opens in place: the card grows into it, and shrinks back ===== */
 (function(){
-var D=document,ov=null,box=null,y0=0;
+var D=document,ov=null,box=null,y0=0,lastCard=null,rm=false;
+try{rm=matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
 function grab(){ov=D.getElementById("svov");box=D.getElementById("svovc")}
-function close(){if(!ov)return;ov.hidden=true;window.scrollTo(0,y0)}
-function open(href){
+function rectOf(el){return el&&el.getBoundingClientRect?el.getBoundingClientRect():null}
+function insetOf(cr){var vw=innerWidth,vh=innerHeight;
+ return "inset("+Math.max(0,cr.top)+"px "+Math.max(0,vw-cr.right)+"px "+Math.max(0,vh-cr.bottom)+"px "+Math.max(0,cr.left)+"px round 14px)"}
+function growEl(){return D.getElementById("svovg")}
+function cardSrc(c){var im=c&&c.querySelector?c.querySelector("img"):null;return im?(im.currentSrc||im.src||""):""}
+function growShow(c){var g=growEl();if(!g)return;var src=cardSrc(c);if(!src){g.style.backgroundImage="";g.style.opacity="0";return}
+ g.style.transition="none";g.style.backgroundImage='url("'+src+'")';g.style.opacity="1"}
+function growHide(){var g=growEl();if(!g)return;g.style.transition="opacity .36s linear";g.style.opacity="0"}
+function growReset(){var g=growEl();if(!g)return;g.style.transition="none";g.style.opacity="0";g.style.backgroundImage=""}
+function finish(){growReset();ov.hidden=true;ov.classList.remove("is-in","is-anim");ov.style.clipPath="";ov.style.transition="";ov.style.opacity=""}
+function close(){
+ if(!ov||ov.hidden)return;
+ var cr=rectOf(lastCard);
+ if(!rm&&cr){
+  ov.classList.remove("is-in");
+  ov.style.clipPath=insetOf(cr);
+  ov.classList.add("is-anim");
+  setTimeout(function(){finish();window.scrollTo(0,y0)},560);
+ }else{
+  ov.style.transition="opacity .18s linear";ov.style.opacity="0";
+  setTimeout(function(){finish();window.scrollTo(0,y0)},190);
+ }
+}
+function open(href,card){
  if(!ov)grab();if(!ov||!box||!href)return;
- y0=window.scrollY;
- var t0=Date.now();
+ y0=window.scrollY;lastCard=card||null;
+ var cr=rectOf(card),t0=Date.now();
  try{location.hash=href}catch(e){return}
  (function wait(){
   var pj=D.getElementById("pj");
@@ -1868,6 +1909,24 @@ function open(href){
    var mn=D.getElementById("top");if(mn)mn.hidden=false;
    try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
    ov.hidden=false;ov.scrollTop=0;window.scrollTo(0,y0);
+   ov.classList.remove("is-in","is-anim");ov.style.transition="";ov.style.opacity="";
+   if(!rm&&cr){
+    growShow(card);
+    ov.style.transition="none";
+    ov.style.clipPath=insetOf(cr);
+    void ov.offsetWidth;
+    ov.style.transition="";
+    ov.classList.add("is-anim");
+    requestAnimationFrame(function(){
+     ov.style.clipPath="inset(0px 0px 0px 0px round 0px)";
+     ov.classList.add("is-in");
+     growHide()});
+    setTimeout(function(){ov.classList.remove("is-anim");ov.style.clipPath=""},620);
+   }else{
+    ov.style.clipPath="";ov.style.opacity="0";ov.classList.add("is-in");
+    requestAnimationFrame(function(){ov.style.transition="opacity .2s linear";ov.style.opacity="1";
+     setTimeout(function(){ov.style.transition="";ov.style.opacity=""},250)});
+   }
    var x=D.getElementById("svovx");if(x&&x.focus)x.focus({preventScroll:true});
    return}
   if(Date.now()-t0<1400)setTimeout(wait,40)})()}
@@ -1880,9 +1939,6 @@ D.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov&&!ov.hidden){e.
 window.KGOV={open:open,close:close};
 })();
 </script>
-<style>/* overlay project breadcrumb: spans inside .cat need the flex gap the page view has */
-.svovc .cat{display:flex;gap:16px;align-items:baseline;color:var(--mute);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-top:28px}
-.svovc .cat>span+span{margin-inline-start:16px}
-</style></body>
+</body>
 </html>
 
