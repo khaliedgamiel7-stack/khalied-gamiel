@@ -513,6 +513,14 @@ html:not([lang=ar]) .hin{display:none}
 .svovx:hover{border-color:var(--fg);color:var(--acc)}
 .svovc{max-width:1120px;margin:0 auto;padding:10px clamp(18px,4vw,56px) 90px;position:relative;z-index:1}
 .svovg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background-repeat:no-repeat;background-position:center center;background-size:cover}
+.wstage .wglow,.wstage .wscrim,.wstage .worbit,.wstage::after{pointer-events:none!important}
+.wstage .wc{pointer-events:auto}
+.wstage.is-hot{cursor:pointer}
+.wstage .wmeta .wopen{display:inline-flex;align-items:center;gap:9px;margin-inline-start:14px;padding:9px 16px;border:1px solid var(--facc,#fcc405);border-radius:999px;background:transparent;color:inherit;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;pointer-events:auto;vertical-align:middle;transition:background .22s var(--kg-ease),color .22s var(--kg-ease),border-color .22s var(--kg-ease),transform .22s var(--kg-ease)}
+.wstage .wmeta .wopen i{font-style:normal;transition:transform .22s var(--kg-ease)}
+.wstage .wmeta .wopen:hover,.wstage .wmeta .wopen:focus-visible{background:var(--facc,#fcc405);color:#0a0a0a;border-color:var(--facc,#fcc405)}
+.wstage .wmeta .wopen:hover i,.wstage .wmeta .wopen:focus-visible i{transform:translateX(3px)}
+.wstage .wmeta .wopen:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .svov{will-change:clip-path}
 .svov.is-anim{transition:clip-path .54s cubic-bezier(.42,0,.2,1)}
 .svov.is-in .svovc>*{animation:svIn .38s cubic-bezier(.22,.61,.36,1) both}
@@ -1234,7 +1242,7 @@ WSV.forEach(function(w,si){
     h+='<div class="worbit">'+(isRT?rtl.map(function(x,k){return rtcard(x,k)}).join(""):list.map(function(x,k){return x.ig!=null?igcard(IGP[x.ig],x.ig,k):wcard(A[x.i],x.i,k)}).join(""))+"</div>";
     h+='<div class="wscrim" aria-hidden="true"></div>';
     h+='<div class="wtop"><span class="wsgl">'+esc(name)+'</span><span class="wnum"></span></div>';
-    h+='<div class="wmeta"><a class="wtitle" href="#"><i class="wdot"></i><span class="wtin"></span></a><span class="wline"></span><a class="wsl" href="#/service/'+w[0]+'">'+esc(L==="ar"?"\u0635\u0641\u062d\u0629 \u0627\u0644\u062e\u062f\u0645\u0629":"Service page")+' <i>\u2192</i></a><span class="whint"></span></div>';
+    h+='<div class="wmeta"><a class="wtitle" href="#"><i class="wdot"></i><span class="wtin"></span></a><span class="wline"></span><a class="wsl" href="#/service/'+w[0]+'">'+esc(L==="ar"?"\u0635\u0641\u062d\u0629 \u0627\u0644\u062e\u062f\u0645\u0629":"Service page")+' <i>\u2192</i></a><span class="whint"></span><button type="button" class="wopen"><span>'+(L==="ar"?"\u0627\u0641\u062a\u062d \u0627\u0644\u0645\u0634\u0631\u0648\u0639":"Open project")+'</span><i aria-hidden="true">\u2192</i></button></div>';
     h+='<div class="wnav"><div class="wtk" aria-hidden="true"></div><div class="wbts"><button type="button" class="wprev" aria-label="'+(L==="ar"?"\u0627\u0644\u0645\u0634\u0631\u0648\u0639 \u0627\u0644\u0633\u0627\u0628\u0642":"Previous project")+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" class="wnext" aria-label="'+(L==="ar"?"\u0627\u0644\u0645\u0634\u0631\u0648\u0639 \u0627\u0644\u062a\u0627\u0644\u064a":"Next project")+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div></div>';
     h+="</div>"}
   h+="</div>"});
@@ -1692,7 +1700,7 @@ function paint(st,slot){
   var wt=q(st,".wtitle");
   if(wt){wt.href=d.href;wt.setAttribute("aria-label",(isAR()?"\u0627\u0641\u062a\u062d \u0645\u0634\u0631\u0648\u0639 ":"Open project ")+d.name)}
   var ln=q(st,".wline");if(ln)ln.textContent=[t.cats[d.cat]||"",d.yr].filter(Boolean).join(" \u00b7 ");
-  var hn=q(st,".whint");if(hn)hn.textContent=isAR()?"\u2014 \u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0623\u064a \u0645\u0634\u0631\u0648\u0639 \u0644\u064a\u0648\u0633\u0637\u0647":"\u2014 click a card to bring it to the centre";
+  var hn=q(st,".whint");if(hn)hn.textContent=isAR()?"\u2014 \u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0623\u064a \u0645\u0634\u0631\u0648\u0639 \u0644\u0641\u062a\u062d\u0647":"\u2014 click any card to open it";
   var tk=q(st,".wtk");
   if(tk){
     if(tk.children.length!==n){var s2="";for(var k2=0;k2<n;k2++)s2+="<i></i>";tk.innerHTML=s2}
@@ -1736,6 +1744,33 @@ D.addEventListener("keydown",function(e){
 /* one click on any card opens it, centred or at the edge, idle or moving.
    The 3D band means the browser's own hit test misses part of a tilted card,
    so the card under the pointer is resolved from the paint order instead. */
+function stageAt(x,y){
+  var ss=secs();
+  for(var i=0;i<ss.length;i++){
+    var st=ss[i];
+    if(st.closest(".wsx")&&st.closest(".wsx").classList.contains("svo"))continue;
+    var r=st.getBoundingClientRect();
+    if(x<r.left||x>r.right||y<r.top||y>r.bottom)continue;
+    var mt=q(st,".wmeta");
+    if(mt&&y>mt.getBoundingClientRect().top-4)return null;
+    return st}
+  return null}
+function nearCard(st,x,y){
+  var S=st&&st.__b;if(!S||!S.slots.length)return null;
+  var best=null,bd=1e9;
+  for(var i=0;i<S.slots.length;i++){
+    var el=S.slots[i].el,r=el.getBoundingClientRect();
+    if(el.hidden||r.width<4||r.height<4)continue;
+    if(parseFloat(el.style.getPropertyValue("--op")||"1")<0.08)continue;
+    var dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom);
+    var d=Math.sqrt(dx*dx+dy*dy);
+    if(d<bd){bd=d;best=el}}
+  return best}
+function pointCard(x,y){
+  var w=cardAt(x,y);
+  if(w)return w;
+  var st=stageAt(x,y);
+  return st?nearCard(st,x,y):null}
 function cardAt(x,y){
   var els=document.elementsFromPoint?document.elementsFromPoint(x,y):[];
   for(var i=0;i<els.length;i++){
@@ -1760,7 +1795,11 @@ function activate(w){
 var pd=null;
 D.addEventListener("pointerdown",function(e){
   if(e.button&&e.button!==0)return;
-  var w=(e.target.closest&&e.target.closest(".wc"))||cardAt(e.clientX,e.clientY);
+  var t=e.target,w=t.closest&&t.closest(".wc");
+  if(!w){
+    var ctl=t.closest&&t.closest("a,button,input,textarea,select,.wnav,.wtitle,.wtk,.wopen,.wsl");
+    if(ctl){pd=null;return}
+    w=pointCard(e.clientX,e.clientY)}
   pd=w?{w:w,x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
 D.addEventListener("pointerup",function(e){
   var d=pd;pd=null;if(!d)return;
@@ -1769,6 +1808,26 @@ D.addEventListener("pointerup",function(e){
   var ov=D.getElementById("svov");if(ov&&!ov.hidden)return;
   if(D.querySelector(".ba-lb"))return;
   activate(d.w)},true);
+var hotSt=null,hx=0,hy=0,hraf=0;
+function markHot(){
+  hraf=0;
+  var w=pointCard(hx,hy);
+  var st=w&&w.closest(".wstage")||null;
+  if(st!==hotSt){
+    if(hotSt)hotSt.classList.remove("is-hot");
+    hotSt=st;
+    if(hotSt)hotSt.classList.add("is-hot")}}
+D.addEventListener("pointermove",function(e){
+  if(e.pointerType&&e.pointerType!=="mouse")return;
+  hx=e.clientX;hy=e.clientY;
+  if(!hraf)hraf=requestAnimationFrame(markHot)},{passive:true});
+D.addEventListener("pointerleave",function(){if(hotSt){hotSt.classList.remove("is-hot");hotSt=null}},true);
+D.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest(".wopen");
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  var st=b.closest(".wstage");if(!st)return;
+  var f=nearest(st);if(f&&f.el)activate(f.el)},true);
 D.addEventListener("click",function(e){
   var w=e.target.closest&&e.target.closest(".wc");
   if(!w)return;
@@ -1788,7 +1847,7 @@ var DRIFT=0.62*Math.PI/180,SCROLL=0.30,MOUSE=0.12,TURNS=2*Math.PI*1.35;
 function stages(){return [].slice.call(D.querySelectorAll("#gr .wstage"))}
 function M(st){if(!st.__m)st.__m={rot:0,total:0,so:0,mo:0,goal:null,on:false,feat:null};return st.__m}
 function norm(a){a=a%(2*Math.PI);if(a>Math.PI)a-=2*Math.PI;if(a<-Math.PI)a+=2*Math.PI;return a}
-var raf=0,last=0,tx=0,ty=0,cx=0,cy=0,inside=false,touched=false;
+var raf=0,last=0,tx=0,ty=0,cx=0,cy=0,inside=false,touched=false,hovSt=null;
 function draw(st){
   var S=st.__b,m=M(st);
   if(!S||!S.slots.length)return;
@@ -1812,14 +1871,15 @@ function tick(ts){
     m.on=r.height>0&&r.bottom>-140&&r.top<vh+140;
     if(!m.on)continue;
     var u=(vh-r.top)/(vh+r.height);u=u<0?0:u>1?1:u;
-    var soT=rm?0:(u-.5)*TURNS,moT=rm?0:cx*MOUSE;
+    var hov=(hovSt===st);
+    var soT=rm?0:(u-.5)*TURNS,moT=(rm||hov)?0:cx*MOUSE;
     m.so+=(soT-m.so)*.08;m.mo+=(moT-m.mo)*.09;
     if(Math.abs(soT-m.so)>.0008||Math.abs(moT-m.mo)>.0008)busy=true;else{m.so=soT;m.mo=moT}
     if(m.goal!=null){
       m.rot+=(m.goal-m.rot)*(rm?1:.14);
       if(Math.abs(m.goal-m.rot)<.0006){m.rot=m.goal;m.goal=null}
       busy=true}
-    else if(!rm){m.rot+=DRIFT*dt;busy=true}
+    else if(!rm&&!hov){m.rot+=DRIFT*dt;busy=true}
     m.total=m.rot+m.so+m.mo;
     draw(st)}
   cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;
@@ -1830,7 +1890,7 @@ window.KGSC={kick:kick,go:function(st,val){var m=M(st);m.goal=val;if(rm){m.rot=v
 addEventListener("scroll",kick,{passive:true});
 addEventListener("resize",kick);
 D.addEventListener("visibilitychange",kick);
-function rest(){tx=0;ty=0;kick()}
+function rest(){tx=0;ty=0;hovSt=null;kick()}
 D.addEventListener("touchstart",function(){touched=true;rest()},{passive:true});
 D.addEventListener("pointermove",function(e){
   if(touched)return;
@@ -1838,7 +1898,8 @@ D.addEventListener("pointermove",function(e){
   var ss=stages(),st=null;
   for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();
     if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){st=ss[i];break}}
-  if(!st){if(inside)rest();return}
+  if(!st){hovSt=null;if(inside)rest();return}
+  hovSt=st;
   var rc=st.getBoundingClientRect();
   inside=true;
   tx=Math.max(-1,Math.min(1,(e.clientX-(rc.left+rc.width/2))/(rc.width/2)));
