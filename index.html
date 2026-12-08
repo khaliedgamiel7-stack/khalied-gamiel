@@ -1290,6 +1290,21 @@ function watch(){
  if(svp&&window.MutationObserver&&!svp.__kgObs){svp.__kgObs=1;new MutationObserver(function(){svcFix()}).observe(svp,{childList:true})}
  svcFix();
 }
+function hitCard(x,y){
+ var g=D.getElementById("gr");if(!g)return null;
+ var cs=g.querySelectorAll(".sve"),best=null,bz=-1e9,i,b,z;
+ for(i=0;i<cs.length;i++){b=cs[i].getBoundingClientRect();if(!b.width)continue;
+  if(x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom){z=+cs[i].style.zIndex||0;if(z>bz){bz=z;best=cs[i]}}}
+ return best;
+}
+/* if the stage took the click instead of the card, resolve the card by where it was drawn */
+D.addEventListener("click",function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest(".sve")||t.closest("[data-rk]"))return;
+ if(!t.closest(".arcwrap"))return;
+ var c=hitCard(e.clientX,e.clientY);if(!c)return;
+ var h=c.getAttribute("href");if(h)location.hash=h;
+});
 D.addEventListener("click",function(e){
  var t=e.target,c=(t&&t.closest)?t.closest("[data-rk]"):null;if(!c)return;
  e.preventDefault();e.stopPropagation();
@@ -2303,6 +2318,9 @@ var rt=0;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(all
 #gr.arc .sve{position:absolute!important;left:50%!important;top:50%!important;width:var(--cw,300px)!important;height:calc(var(--cw,300px)*1.5)!important;min-height:0!important;margin:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform,opacity}
 .archud{position:absolute;left:50%;bottom:clamp(10px,2.4vh,26px);transform:translateX(-50%);direction:ltr;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--mute);pointer-events:none}
 @media(max-width:760px){#gr.secgrid{gap:10px}#gr.secgrid .sve{padding:12px 12px 10px}}
-#gr.arc .svc{border:0!important;border-radius:0!important;overflow:visible!important;padding:0!important;background:none!important}</style></body>
+#gr.arc .svc{border:0!important;border-radius:0!important;overflow:visible!important;padding:0!important;background:none!important}
+/* the 3D stage must not sit on top of its own cards: the full-bleed grid was swallowing every click */
+#gr.arc{pointer-events:none!important}
+#gr.arc .sve{pointer-events:auto!important}</style></body>
 </html>
 
