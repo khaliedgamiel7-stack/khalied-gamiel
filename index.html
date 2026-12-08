@@ -74,10 +74,10 @@ h2{font-size:clamp(30px,4.5vw,56px);letter-spacing:-.03em;margin:0 0 14px;line-h
 /* service pages: one page per What I do card */
 #svp .svh{margin-bottom:10px}
 #svp .svgrid{margin-top:44px}
-.svgrid{display:block!important;column-count:3;column-gap:22px}
-@media(max-width:1000px){.svgrid{column-count:2}}
-@media(max-width:620px){.svgrid{column-count:1}}
-.svgrid .work,.svgig .work{display:block!important;width:auto!important;min-height:0!important;height:auto!important;grid-template-columns:none!important;grid-template-areas:none!important;padding:0!important;border:0!important;background:none!important;text-align:start;break-inside:avoid;page-break-inside:avoid;margin:0 0 32px}
+.svgrid{display:grid!important;column-count:unset!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px;row-gap:32px;align-items:start}
+@media(max-width:1000px){.svgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.svgrid{grid-template-columns:minmax(0,1fr)}}
+.svgrid>.work{margin-bottom:0!important}.svgrid .work,.svgig .work{display:block!important;width:auto!important;min-height:0!important;height:auto!important;grid-template-columns:none!important;grid-template-areas:none!important;padding:0!important;border:0!important;background:none!important;text-align:start;break-inside:avoid;page-break-inside:avoid;margin:0 0 32px}
 .svgrid .work .no,.svgig .work .no{display:none!important}
 .svgrid .work .fr,.svgig .work .fr{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;overflow:visible!important;background:none!important;margin:0 0 12px!important;padding:0!important;grid-area:auto!important;position:static!important}
 .svgrid .work .fr img,.svgig .work .fr img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;display:block;border-radius:6px}
