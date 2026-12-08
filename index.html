@@ -1177,6 +1177,83 @@ new MutationObserver(labels).observe(document.documentElement,{attributes:true,a
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
+<script id="kg-sec-arc-js">
+/* kg: the work area is the seven sections, laid on a curved 3D card carousel that the page scroll drives */
+(function(){
+var D=document,rm=false;try{rm=matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
+function es(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cl(v,a,b){return v<a?a:(v>b?b:v)}
+function pd(n){return("0"+n).slice(-2)}
+var cur=null;
+function stop(){if(!cur)return;cur.dead=1;if(cur.raf)cancelAnimationFrame(cur.raf);removeEventListener("scroll",cur.onS,{passive:true});removeEventListener("resize",cur.onR);cur=null}
+function arc(){
+ stop();
+ var gr=D.getElementById("gr");if(!gr)return;
+ var cards=[].slice.call(gr.querySelectorAll(".sve"));if(cards.length<2)return;
+ var wrap=gr.closest(".arcwrap"),stick=wrap?wrap.querySelector(".arcstick"):null,hud=null,host=gr.parentNode;
+ if(!wrap||!stick){
+  wrap=D.createElement("div");wrap.className="arcwrap";stick=D.createElement("div");stick.className="arcstick";
+  (host.parentNode||host).insertBefore(wrap,host);wrap.appendChild(stick);stick.appendChild(gr);
+ }
+ hud=stick.querySelector(".archud");if(!hud){hud=D.createElement("div");hud.className="archud";stick.appendChild(hud)}
+ gr.classList.add("arc");
+ var n=cards.length,pos=0,tgt=0,last=-1,cw=300,gap=200,dep=200,rot=17,step=220,drop=4,top=0,span=1,tries=0;
+ var o={dead:0,raf:0,onS:null,onR:null};cur=o;
+ function paint(){
+  for(var i=0;i<n;i++){
+   var el=cards[i],d=i-pos,ad=d<0?-d:d;
+   if(ad>4.6){if(el.style.visibility!=="hidden"){el.style.visibility="hidden";el.style.opacity="0"}continue}
+   if(el.style.visibility==="hidden")el.style.visibility="";
+   el.style.transform="translate(-50%,-50%) translate3d("+(Math.round(d*gap*10)/10)+"px,"+(Math.round(ad*ad*drop*10)/10)+"px,"+(Math.round(-ad*dep*10)/10)+"px) rotateY("+(Math.round(-d*rot*10)/10)+"deg)";
+   el.style.opacity=String(Math.max(.2,1-ad*.18));
+   el.style.zIndex=String(400-Math.round(ad*20));
+  }
+  var k=Math.round(pos);
+  if(k!==last){last=k;hud.textContent=pd(k+1)+" / "+pd(n)}
+ }
+ function measure(){
+  if(o.dead)return;
+  var vw=innerWidth||D.documentElement.clientWidth,mob=vw<=760,sh=stick.offsetHeight;
+  if(!sh){if(++tries<40)setTimeout(measure,160);return}
+  tries=0;
+  cw=Math.round(mob?cl(vw*.58,165,265):cl(vw*.24,200,320));
+  gap=Math.round(cw*(mob?1.0:1.02))+(mob?2:8);dep=mob?150:240;rot=mob?14:18;step=mob?130:200;drop=mob?2:4;
+  gr.style.setProperty("--cw",cw+"px");
+  wrap.style.height=(sh+(n-1)*step)+"px";
+  var y=window.scrollY||D.documentElement.scrollTop||0;
+  top=wrap.getBoundingClientRect().top+y;span=Math.max(1,wrap.offsetHeight-sh);
+  tgt=cl((y-top)/span,0,1)*(n-1);
+  if(rm)pos=tgt;
+  paint();
+ }
+ function tick(){o.raf=0;if(o.dead)return;var d=tgt-pos;
+  if(d>.0008||d<-.0008){pos+=d*.16;paint();o.raf=requestAnimationFrame(tick)}
+  else{pos=tgt;paint()}}
+ function kick(){if(!o.raf&&!o.dead)o.raf=requestAnimationFrame(tick)}
+ o.onS=function(){var y=window.scrollY||D.documentElement.scrollTop||0;tgt=cl((y-top)/span,0,1)*(n-1);if(rm){pos=tgt;paint()}else kick()};
+ o.onR=function(){measure()};
+ addEventListener("scroll",o.onS,{passive:true});
+ addEventListener("resize",o.onR);
+ measure();setTimeout(measure,150);setTimeout(measure,700);
+ if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){measure()});
+}
+function secGrid(){
+ var gr=D.getElementById("gr");if(!gr)return;
+ var t=(typeof g==="function")?g():{},LISTS=(typeof secLists==="function")?secLists():[],W=(typeof WSV!=="undefined")?WSV:[],h="",i,w,nm,c;
+ for(i=0;i<W.length;i++){w=W[i];nm=((t.svc||[])[i]||["",""])[0];
+  c=(w[0]==="photo-retouch")?(typeof rtList==="function"?rtList().length:0):((LISTS[i]||[]).length);
+  h+='<a class="sve" href="#/service/'+w[0]+'"><span class="svn">'+pd(i+1)+" / "+pd(W.length)+'</span><span class="svt">'+es(nm)+'</span><span class="svc">'+es(secCnt(c))+'</span></a>'}
+ if(!h)return;
+ gr.innerHTML=h;gr.className="secgrid";
+ var a=D.getElementById("fl"),b=D.getElementById("svrow"),d=D.getElementById("nr");
+ if(a)a.hidden=true;if(b)b.hidden=true;if(d)d.style.display="none";
+ arc();
+}
+window.KGSEC={grid:secGrid,arc:arc};
+addEventListener("load",function(){setTimeout(function(){if(D.getElementById("gr"))arc()},200)});
+})();
+</script>
+
 <script>
 var T={en:{cl:"Worked with",n1:"Work",n2:"Services",n3:"About",n4:"Contact",avail:"Available for new projects",name:"Khalied Gamiel",intro:"Graphic designer building brand identities, key visuals and AI videos that make companies easy to remember.",cta1:"See my work",cta2:"Start a project",wt:"Selected work",ws:"Tap any project for details. Full case studies live on Behance.",wb:"View all on Behance",svt:"What I do",ss:"Seven services, one consistent visual language across all of them.",igt:"Infographic",rt:"Photo Retouch",rs:"Drag the divider to compare the original photo with the retouched version.",rb:"Before",ra:"After",rph:"Placeholder",pt:"How a project runs",ps:"Clear steps, so you always know what comes next.",at:"About",tt:"Tools",qt:"Client words",qs:"Replace with real feedback from your clients.",ct:"Let’s work together",cs:"Tell me about your project. I reply within two working days.",f1:"Name",f2:"Email",f3:"Project details",f4:"Send message",addp:"Add project",pn1:"Title (English)",pn2:"Title (Arabic)",pn3:"Category",pn4:"Year",pn5:"Description",pn6:"Cover image",pn7:"Upload and publish",del:"Delete project",busy:"Uploading…",err:"Something failed. Try a smaller image.",up:"Back to top",all:"All",open:"Open on Behance",ok:"Opening your email app…",
 a1:"I’m Khalied, a graphic designer who turns a brief into a clear visual identity. I work with startups, agencies and local brands, and I care about type, structure and details that hold up in real use.",a2:"Replace this text with your own story, the markets you work in and the clients you want.",
@@ -1249,7 +1326,7 @@ function secEmpty(si){var L2=L==="ar",rt=WSV[si][0]==="photo-retouch";
 var msg=rt?(L2?"\u0634\u063a\u0644 \u0627\u0644\u0631\u064a\u062a\u0648\u0634 \u0642\u0628\u0644 \u0648\u0628\u0639\u062f \u0645\u0648\u062c\u0648\u062f \u0641\u064a \u0642\u0633\u0645\u0647 \u0644\u0648\u062d\u062f\u0647.":"The before-and-after work lives in its own section."):(L2?"\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u0634\u063a\u0644 \u0641\u064a \u0627\u0644\u0642\u0633\u0645 \u062f\u0647.":"No projects in this section yet.");
 var lb=rt?(L2?"\u0634\u0648\u0641 \u0642\u0628\u0644 \u0648\u0628\u0639\u062f":"See the before and after"):(L2?"\u0631\u062c\u0648\u0639 \u0644\u0643\u0644 \u0627\u0644\u062e\u062f\u0645\u0627\u062a":"Back to What I do");
 return '<div class="wsempty"><div class="svnone"><p>'+esc(msg)+'</p><a class="btn" href="'+(rt?"#retouch":"#services")+'">'+esc(lb)+"</a></div></div>"}
-function grid(){var t=g(),h="",A=PA(),LISTS=secLists();
+function grid(){if(window.KGSEC)return window.KGSEC.grid();var t=g(),h="",A=PA(),LISTS=secLists();
 WSV.forEach(function(w,si){
   var list=LISTS[si],isRT=w[0]==="photo-retouch",rtl=isRT?rtList():[],name=((t.svc||[])[si]||["",""])[0],n2=("0"+(si+1)).slice(-2),tot=("0"+WSV.length).slice(-2);
   h+='<div class="wsx" data-svc="'+si+'">';
@@ -1267,7 +1344,7 @@ WSV.forEach(function(w,si){
     h+="</div>"}
   h+="</div>"});
 $("gr").className="wsecs";$("gr").innerHTML=h;apply()}
-function apply(){var t=g(),A=PA(),n=0,q=Q.trim().toLowerCase(),any=!!(F.cat.length||F.co.length||F.cl.length||F.yr.length||F.sv.length||q);
+function apply(){var gg0=document.getElementById("gr");if(gg0&&gg0.className.indexOf("secgrid")>-1)return;var t=g(),A=PA(),n=0,q=Q.trim().toLowerCase(),any=!!(F.cat.length||F.co.length||F.cl.length||F.yr.length||F.sv.length||q);
 [].forEach.call(document.querySelectorAll("#gr .wsx"),function(sec){
   var cards=[].slice.call(sec.querySelectorAll(".wc:not([data-clone])")),shown=0;
   cards.forEach(function(el){
@@ -2154,6 +2231,25 @@ setTimeout(all,1200);setTimeout(all,3000);setTimeout(all,6000);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){all()});
 var rt=0;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(all,300)});
 })();</script>
+<style id="kg-sec-arc">
+/* kg: the seven sections as a curved 3D card carousel in the work area */
+#work .tbar[hidden],#work .svrow[hidden]{display:none}
+#gr.secgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-inline:0}
+#gr.secgrid .sve{position:relative;display:block;min-width:0;text-align:start;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:15px 15px 13px;cursor:pointer;overflow:hidden;text-decoration:none;transition:border-color .25s,background .25s,color .25s,transform .4s var(--kg-ease)}
+#gr.secgrid .sve::before{content:"";position:absolute;inset:-60% -30% auto;height:150%;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.12),rgba(255,255,255,0) 70%);pointer-events:none}
+#gr.secgrid .sve:hover{border-color:var(--fg)}
+#gr.secgrid .svn{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--mute);direction:ltr;unicode-bidi:isolate}
+#gr.secgrid .svt{display:block;margin-top:9px;font:400 clamp(14px,1.35vw,19px)/1.08 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+[dir=rtl] #gr.secgrid .svt{text-transform:none;letter-spacing:0;line-height:1.22}
+#gr.secgrid .svc{display:block;margin-top:11px;font:400 10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.arcwrap{position:relative}
+.arcstick{position:sticky;top:0;height:86svh;overflow:hidden;perspective:1700px;perspective-origin:50% 46%}
+#gr.arc{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;column-count:unset!important;gap:0!important}
+#gr.arc .sve{position:absolute!important;left:50%!important;top:50%!important;width:var(--cw,300px)!important;height:auto!important;min-height:clamp(230px,46vh,420px)!important;margin:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform,opacity}
+.archud{position:absolute;left:50%;bottom:clamp(10px,2.4vh,26px);transform:translateX(-50%);direction:ltr;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--mute);pointer-events:none}
+@media(max-width:760px){#gr.secgrid{gap:10px}#gr.secgrid .sve{padding:12px 12px 10px}}
+#gr.arc .svc{border:0!important;border-radius:0!important;overflow:visible!important;padding:0!important;background:none!important}
+</style>
 </body>
 </html>
 
