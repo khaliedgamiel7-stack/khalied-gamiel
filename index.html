@@ -68,10 +68,9 @@ h2{font-size:clamp(30px,4.5vw,56px);letter-spacing:-.03em;margin:0 0 14px;line-h
 .svc>a:focus-visible .sa{color:var(--fg);transform:translateX(5px)}
 [dir=rtl] .svc .sa{transform:scaleX(-1)}
 [dir=rtl] .svc>a:hover .sa,[dir=rtl] .svc>a:focus-visible .sa{transform:scaleX(-1) translateX(5px)}
-/* seven services: the last card closes the grid on a full row */
-.svc>a:nth-child(7){grid-column:1/-1;border-inline-end:0}
+/* eight services: the last row holds two tiles, same width and styling as the six above */
 @media(min-width:600px){.svc>a:nth-child(6){border-bottom:1px solid var(--line)}}
-@media(min-width:1100px){.svc>a:nth-child(5),.svc>a:nth-child(6){border-bottom:1px solid var(--line)}.svc>a:nth-child(7){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.19fr);gap:6px 60px;align-items:baseline}.svc>a:nth-child(7) h3{min-height:0;margin:0}.svc>a:nth-child(7) p{max-width:62ch}}
+@media(min-width:1100px){.svc>a:nth-child(5),.svc>a:nth-child(6){border-bottom:1px solid var(--line)}.svc>a:nth-child(8){border-inline-end:0}}
 /* service pages: one page per What I do card */
 #svp .svh{margin-bottom:10px}
 #svp .svgrid{margin-top:44px}
@@ -490,7 +489,7 @@ html:not([lang=ar]) .hin{display:none}
 <body>
 <div id="kgp" aria-hidden="true"><div class="pm"><span>Khalied Gamiel<i>.</i></span></div><b></b></div><div id="kgv" aria-hidden="true"></div><div id="kgb" aria-hidden="true"></div>
 <header><div class="hd">
-<nav class="nl" aria-label="Main"><a href="#work"><span data-t="n1">Work</span><i class="nc" id="nw"></i></a><a href="#services"><span data-t="n2">Services</span><i class="nc" id="ns" data-cu>[7]</i></a></nav>
+<nav class="nl" aria-label="Main"><a href="#work"><span data-t="n1">Work</span><i class="nc" id="nw"></i></a><a href="#services"><span data-t="n2">Services</span><i class="nc" id="ns" data-cu>[8]</i></a></nav>
 <a class="logo" href="#top" data-t="logo">Khalied Gamiel</a>
 <div class="nr"><a href="#about" data-t="n3">About</a><a href="#contact" data-t="n4">Contact</a><div class="tools"><button id="th" aria-label="Toggle theme">◐</button><button id="lg">عربي</button></div></div>
 </div></header>
@@ -1122,7 +1121,7 @@ new MutationObserver(labels).observe(document.documentElement,{attributes:true,a
 
 <section id="services"><div class="wrap">
 <h2 data-t="svt">What I do</h2>
-<p class="sub" data-t="ss">Seven services, one consistent visual language across all of them.</p>
+<p class="sub" data-t="ss">Eight services, one consistent visual language across all of them.</p>
 <div class="svc" id="sv"></div>
 </div></section>
 
@@ -1197,27 +1196,35 @@ function arc(){
  }
  hud=stick.querySelector(".archud");if(!hud){hud=D.createElement("div");hud.className="archud";stick.appendChild(hud)}
  gr.classList.add("arc");
- var n=cards.length,pos=0,tgt=0,last=-1,cw=300,gap=200,dep=200,rot=30,step=220,drop=4,maxr=80,top=0,span=1,tries=0,drag=null,moved=0,driftDir=1,lastTs=0,pauseUntil=0,nextStep=0,DWELL=4800;
+ var n=cards.length,pos=0,tgt=0,last=-1,cw=300,gap=200,dep=200,rot=30,step=220,drop=4,maxr=80,top=0,span=1,wrapH=0,stickH=0,vh=0,tries=0,drag=null,moved=0,driftDir=1,lastTs=0,pauseUntil=0,nextStep=0,hotOn=0,tm=0,started=0,DWELL=4800;
  var o={dead:0,raf:0,onS:null,onR:null};cur=o;
- function sc(){var y=window.scrollY||D.documentElement.scrollTop||0;return cl((y-top)/span,0,1)*(n-1)}
+ function sy(){return window.scrollY||D.documentElement.scrollTop||0}
+ function onScreen(){var y=sy();return (y+(vh||innerHeight||900))>top-140&&y<(top+wrapH+140)}
+ function sc(){return cl((sy()-top)/span,0,1)*(n-1)}
  function tv(){return cl(sc(),0,n-1)}
  function has(i){var e=cards[i];return !!(e&&(e.className||"").indexOf("has")>-1)}
+ /* promote only the cards that are about to move; drop the layers again when the loop stops */
+ function hot(on){if(hotOn===on)return;hotOn=on;
+  for(var i=0;i<n;i++){var el=cards[i];if(!el)continue;var d=i-pos,ad=d<0?-d:d;
+   el.style.willChange=(on&&ad<2.3)?"transform,opacity":""}}
  function sel(i){tgt=cl(i,0,n-1);nextStep=performance.now()+DWELL;kick()}
- function nextCard(){var cur=Math.round(pos),i,dir=driftDir;
-  for(var k=1;k<=n;k++){i=cur+dir*k;
-   if(i>n-1){dir=-1;i=cur-k}
-   if(i<0){dir=1;i=cur+k}
+ function nextCard(){var c0=Math.round(pos),i,dir=driftDir;
+  for(var k=1;k<=n;k++){i=c0+dir*k;
+   if(i>n-1){dir=-1;i=c0-k}
+   if(i<0){dir=1;i=c0+k}
    if(i>=0&&i<=n-1&&has(i)){driftDir=dir;tgt=i;return true}}
   return false}
+ /* writes only what actually changed: transform, opacity, z-index. no layout reads. */
  function paint(){
   for(var i=0;i<n;i++){
    var el=cards[i],d=i-pos,ad=d<0?-d:d;
-   if(ad>4.4){if(el.style.visibility!=="hidden"){el.style.visibility="hidden";el.style.opacity="0"}continue}
-   if(el.style.visibility==="hidden")el.style.visibility="";
+   if(ad>4.4){if(!el.__h){el.__h=1;el.style.visibility="hidden";el.style.opacity="0"}continue}
+   if(el.__h){el.__h=0;el.style.visibility=""}
    var ry=-d*rot;if(ry>maxr)ry=maxr;else if(ry<-maxr)ry=-maxr;
-   el.style.transform="translate(-50%,-50%) translate3d("+(Math.round(d*gap*10)/10)+"px,"+(Math.round(ad*ad*drop*10)/10)+"px,"+(Math.round(-ad*dep*10)/10)+"px) rotateY("+(Math.round(ry*10)/10)+"deg)";
-   el.style.opacity=String(Math.max(.30,1-ad*.13));
-   el.style.zIndex=String(400-Math.round(ad*20));
+   var tf="translate(-50%,-50%) translate3d("+(Math.round(d*gap*10)/10)+"px,"+(Math.round(ad*ad*drop*10)/10)+"px,"+(Math.round(-ad*dep*10)/10)+"px) rotateY("+(Math.round(ry*10)/10)+"deg)";
+   if(tf!==el.__t){el.__t=tf;el.style.transform=tf}
+   var op=Math.max(.30,1-ad*.13);if(Math.abs(op-(el.__o==null?-1:el.__o))>.004){el.__o=op;el.style.opacity=op.toFixed(3)}
+   var z=400-Math.round(ad*20);if(z!==el.__z){el.__z=z;el.style.zIndex=String(z)}
   }
   var k=Math.round(pos);
   if(k!==last){last=k;hud.textContent=pd(k+1)+" / "+pd(n)}
@@ -1226,38 +1233,42 @@ function arc(){
   if(o.dead)return;
   var vw=innerWidth||D.documentElement.clientWidth,mob=vw<=760,sh=stick.offsetHeight;
   if(!sh){if(++tries<40)setTimeout(measure,160);return}
-  tries=0;
+  tries=0;vh=innerHeight||D.documentElement.clientHeight;
   if(mob){cw=Math.round(cl(vw*.60,150,235));gap=Math.round(cw*.62);dep=150;rot=26;step=150;drop=3;maxr=72;}
   else{cw=Math.round(cl(vw*.26,200,380));gap=Math.round(cw*.68);dep=200;rot=33;step=200;drop=4;maxr=84;}
   stick.style.perspective=(mob?620:700)+"px";
   gr.style.setProperty("--cw",cw+"px");
   wrap.style.height=(sh+(n-1)*step)+"px";
-  var y=window.scrollY||D.documentElement.scrollTop||0;
-  top=wrap.getBoundingClientRect().top+y;span=Math.max(1,wrap.offsetHeight-sh);
+  stickH=sh;wrapH=wrap.offsetHeight;
+  top=wrap.getBoundingClientRect().top+sy();span=Math.max(1,wrapH-sh);
   tgt=tv();
   if(rm){tgt=Math.round(tgt);pos=tgt}
+  for(var i=0;i<n;i++){var el=cards[i];el.__t="";el.__o=-1;el.__z=-1;el.__h=-1}
   paint();
+  idle();
  }
+ function idle(){hot(0);lastTs=0;clearTimeout(tm);
+  if(rm||o.dead||drag||!started)return;
+  tm=setTimeout(function(){if(o.dead||drag||!onScreen())return;
+   if(performance.now()>pauseUntil&&performance.now()>nextStep&&nextCard())kick()},DWELL)}
  function tick(ts){
   o.raf=0;if(o.dead)return;
-  var dt=lastTs?Math.min(.05,(ts-lastTs)/1000):.016;lastTs=ts;var moving=0;
-  var rr=stick.getBoundingClientRect(),on=rr.bottom>-120&&rr.top<(innerHeight||900)+120;
-  var now=performance.now();
-  if(on&&!rm&&!drag){
-   moving=1;
-   var g0=tgt-pos,ad0=g0<0?-g0:g0;
-   if(ad0<.004){pos=tgt;if(now>pauseUntil&&now>nextStep){if(nextCard())nextStep=now+DWELL}}
-  }
+  var dt=lastTs?Math.min(.05,(ts-lastTs)/1000):.016;lastTs=ts;
+  if(!onScreen()){hot(0);lastTs=0;return}
   var d=tgt-pos;
-  if(d>.0006||d<-.0006){pos+=d*.18;paint();moving=1}
-  else if(pos!==tgt){pos=tgt;paint()}
-  if(moving)o.raf=requestAnimationFrame(tick);else lastTs=0;
+  if(d>.0008||d<-.0008){pos+=d*(1-Math.exp(-dt*13));if(Math.abs(tgt-pos)<.0008)pos=tgt;paint();o.raf=requestAnimationFrame(tick)}
+  else{if(pos!==tgt){pos=tgt;paint()}idle()}
  }
- function kick(){if(!o.raf&&!o.dead)o.raf=requestAnimationFrame(tick)}
- o.onS=function(){tgt=tv();nextStep=performance.now()+DWELL;if(rm){pos=Math.round(tgt);paint()}else kick()};
+ function kick(){if(o.dead)return;
+  started=1;
+  if(rm){pos=tgt;paint();return}
+  if(!onScreen())return;
+  hot(1);if(!o.raf)o.raf=requestAnimationFrame(tick)}
+ o.onS=function(){tgt=tv();nextStep=performance.now()+DWELL;if(rm){pos=Math.round(tgt);paint()}else if(Math.abs(tgt-pos)>.0015)kick()};
  o.onR=function(){measure()};
  addEventListener("scroll",o.onS,{passive:true});
  addEventListener("resize",o.onR);
+ if("ResizeObserver" in window){try{new ResizeObserver(function(){if(o.dead)return;if(!o.rq)o.rq=requestAnimationFrame(function(){o.rq=0;measure()})}).observe(wrap.parentNode||wrap)}catch(e){}}
  if(gr.__kgh)gr.__kgh.forEach(function(x){gr.removeEventListener(x[0],x[1],x[2])});
  gr.__kgh=[];
  function on(ev,fn,opt){gr.addEventListener(ev,fn,opt);gr.__kgh.push([ev,fn,opt])}
@@ -1366,18 +1377,18 @@ if(D.readyState==="complete")watch();
 })();
 </script>
 <script>
-var T={en:{cl:"Worked with",n1:"Work",n2:"Services",n3:"About",n4:"Contact",avail:"Available for new projects",name:"Khalied Gamiel",intro:"Graphic designer building brand identities, key visuals and AI videos that make companies easy to remember.",cta1:"See my work",cta2:"Start a project",wt:"Selected work",ws:"Tap any project for details. Full case studies live on Behance.",wb:"View all on Behance",svt:"What I do",ss:"Seven services, one consistent visual language across all of them.",igt:"Infographic",rt:"Photo Retouch",rs:"Drag the divider to compare the original photo with the retouched version.",rb:"Before",ra:"After",rph:"Placeholder",pt:"How a project runs",ps:"Clear steps, so you always know what comes next.",at:"About",tt:"Tools",qt:"Client words",qs:"Replace with real feedback from your clients.",ct:"Let’s work together",cs:"Tell me about your project. I reply within two working days.",f1:"Name",f2:"Email",f3:"Project details",f4:"Send message",addp:"Add project",pn1:"Title (English)",pn2:"Title (Arabic)",pn3:"Category",pn4:"Year",pn5:"Description",pn6:"Cover image",pn7:"Upload and publish",del:"Delete project",busy:"Uploading…",err:"Something failed. Try a smaller image.",up:"Back to top",all:"All",open:"Open on Behance",ok:"Opening your email app…",
+var T={en:{cl:"Worked with",n1:"Work",n2:"Services",n3:"About",n4:"Contact",avail:"Available for new projects",name:"Khalied Gamiel",intro:"Graphic designer building brand identities, key visuals and AI videos that make companies easy to remember.",cta1:"See my work",cta2:"Start a project",wt:"Selected work",ws:"Tap any project for details. Full case studies live on Behance.",wb:"View all on Behance",svt:"What I do",ss:"Eight services, one consistent visual language across all of them.",igt:"Infographic",rt:"Photo Retouch",rs:"Drag the divider to compare the original photo with the retouched version.",rb:"Before",ra:"After",rph:"Placeholder",pt:"How a project runs",ps:"Clear steps, so you always know what comes next.",at:"About",tt:"Tools",qt:"Client words",qs:"Replace with real feedback from your clients.",ct:"Let’s work together",cs:"Tell me about your project. I reply within two working days.",f1:"Name",f2:"Email",f3:"Project details",f4:"Send message",addp:"Add project",pn1:"Title (English)",pn2:"Title (Arabic)",pn3:"Category",pn4:"Year",pn5:"Description",pn6:"Cover image",pn7:"Upload and publish",del:"Delete project",busy:"Uploading…",err:"Something failed. Try a smaller image.",up:"Back to top",all:"All",open:"Open on Behance",ok:"Opening your email app…",
 a1:"I’m Khalied, a graphic designer who turns a brief into a clear visual identity. I work with startups, agencies and local brands, and I care about type, structure and details that hold up in real use.",a2:"Replace this text with your own story, the markets you work in and the clients you want.",
 lv:"View",lsr:"Search...",lcl:"Clear filters",lsv:"Service",lc:"Category",lcn:"Client",ly:"Year",lscr:"Scroll for more",lnr:"No projects match these filters.",lft:"Available for new projects",cats:{b:"Branding",k:"Key visuals",t:"Typography",s:"Social media",i:"Infographic"},gs:{s:"Social media",k:"Visual art",b:"Brand identity",t:"Typography"},
-svc:[["Brand identity","Logo, colors, type and guidelines that work from a business card to a billboard."],["Key visuals","Campaign imagery that carries one clear idea across print and digital."],["AI videos","Short campaign films and motion from stills, built with AI, from idea to final cut."],["Social media design","Templates and post systems your team can reuse every week."],["Infographic","Charts, diagrams and data layouts that turn dense information into one clear picture."],["Photo Retouch","Skin, colour and cleanup work on portraits and campaign photos, shown as a before-and-after."],["Video Editing","Cutting, pacing, sound and captions for reels, interviews and news edits, start to finish."]],
+svc:[["Brand identity","Logo, colors, type and guidelines that work from a business card to a billboard."],["Key visuals","Campaign imagery that carries one clear idea across print and digital."],["AI videos","Short campaign films and motion from stills, built with AI, from idea to final cut."],["Social media design","Templates and post systems your team can reuse every week."],["Infographic","Charts, diagrams and data layouts that turn dense information into one clear picture."],["Photo Retouch","Skin, colour and cleanup work on portraits and campaign photos, shown as a before-and-after."],["Video Editing","Cutting, pacing, sound and captions for reels, interviews and news edits, start to finish."],["Personal Visual","Personal work and visual experiments, from sketches to finished art."]],
 pr:[["Understand","Deconstructing the core brief, audience mindset, and strategic brand goals before crafting any visual pixels.","PHASE 01 · DISCOVERY"],["Explore","Curating artistic moodboards, automotive and market references, and defining distinct creative territories.","PHASE 02 · CONCEPT"],["Develop","Building the visual architecture with strict typographic hierarchy, lighting rigs, composition, and Arabic type.","PHASE 03 · CRAFT"],["Refine","Precision micro-retouching, specular reflection balancing, and multi-pass compositing for photorealistic impact.","PHASE 04 · PERFECTION"],["Deliver","Multi-format production asset rollout optimized across high-resolution social feeds, digital ads, and print.","PHASE 05 · RELEASE"]],
 st:[["50+","Projects delivered"],["5","Years of experience"],["30+","Happy clients"]],
 q:[["Khalied understood the brand in one meeting and delivered a system we still use.","Client name, Company"],["Fast, organized and great with Arabic type.","Client name, Agency"]],
 pj:{d:"Short description of the project, the problem it solved and the result. Edit this text.",c:"Client",y:"Year",r:"Role",m:"Market",tl:"Timeline",b:"All projects",br:"Brief",ov:"Project overview",wf:"Creative workflow",ch:"Challenges & solutions",pv:"Previous",nx:"Next"}},
-ar:{cl:"اشتغلت مع",n1:"الأعمال",n2:"الخدمات",n3:"نبذة",n4:"تواصل",avail:"متاح لمشاريع جديدة",name:"خالد جميل",intro:"مصمم جرافيك بصنع هويات بصرية وكي فيجوال وفيديوهات بالذكاء الاصطناعي بيخلّي أي براند سهل يتحفظ.",cta1:"شوف أعمالي",cta2:"ابدأ مشروع",wt:"أعمال مختارة",ws:"اضغط على أي مشروع لتشوف التفاصيل. دراسات الحالة الكاملة على بيهانس.",wb:"كل الأعمال على بيهانس",svt:"إيه اللي بعمله",ss:"سبع خدمات بلغة بصرية واحدة متسقة.",igt:"إنفوجرافيك",rt:"ريتوش الصور",rs:"اسحب الفاصل وقارن الصورة الأصلية بالنسخة المعدلة.",rb:"قبل",ra:"بعد",rph:"صورة مؤقتة",pt:"إزاي المشروع بيمشي",ps:"خطوات واضحة، تعرف دايمًا الجاي إيه.",at:"نبذة",tt:"الأدوات",qt:"آراء العملاء",qs:"استبدلها بآراء عملائك الحقيقية.",ct:"خلينا نشتغل سوا",cs:"احكيلي عن مشروعك. برد في خلال يومين عمل.",f1:"الاسم",f2:"الإيميل",f3:"تفاصيل المشروع",f4:"ابعت الرسالة",addp:"أضف مشروع",pn1:"العنوان (إنجليزي)",pn2:"العنوان (عربي)",pn3:"التصنيف",pn4:"السنة",pn5:"الوصف",pn6:"صورة الغلاف",pn7:"ارفع وانشر",del:"احذف المشروع",busy:"بيرفع…",err:"حصلت مشكلة. جرّب صورة أصغر.",up:"لأعلى",all:"الكل",open:"افتح على بيهانس",ok:"بيفتح تطبيق الإيميل…",
+ar:{cl:"اشتغلت مع",n1:"الأعمال",n2:"الخدمات",n3:"نبذة",n4:"تواصل",avail:"متاح لمشاريع جديدة",name:"خالد جميل",intro:"مصمم جرافيك بصنع هويات بصرية وكي فيجوال وفيديوهات بالذكاء الاصطناعي بيخلّي أي براند سهل يتحفظ.",cta1:"شوف أعمالي",cta2:"ابدأ مشروع",wt:"أعمال مختارة",ws:"اضغط على أي مشروع لتشوف التفاصيل. دراسات الحالة الكاملة على بيهانس.",wb:"كل الأعمال على بيهانس",svt:"إيه اللي بعمله",ss:"تمن خدمات بلغة بصرية واحدة متسقة.",igt:"إنفوجرافيك",rt:"ريتوش الصور",rs:"اسحب الفاصل وقارن الصورة الأصلية بالنسخة المعدلة.",rb:"قبل",ra:"بعد",rph:"صورة مؤقتة",pt:"إزاي المشروع بيمشي",ps:"خطوات واضحة، تعرف دايمًا الجاي إيه.",at:"نبذة",tt:"الأدوات",qt:"آراء العملاء",qs:"استبدلها بآراء عملائك الحقيقية.",ct:"خلينا نشتغل سوا",cs:"احكيلي عن مشروعك. برد في خلال يومين عمل.",f1:"الاسم",f2:"الإيميل",f3:"تفاصيل المشروع",f4:"ابعت الرسالة",addp:"أضف مشروع",pn1:"العنوان (إنجليزي)",pn2:"العنوان (عربي)",pn3:"التصنيف",pn4:"السنة",pn5:"الوصف",pn6:"صورة الغلاف",pn7:"ارفع وانشر",del:"احذف المشروع",busy:"بيرفع…",err:"حصلت مشكلة. جرّب صورة أصغر.",up:"لأعلى",all:"الكل",open:"افتح على بيهانس",ok:"بيفتح تطبيق الإيميل…",
 a1:"أنا خالد، مصمم جرافيك بحوّل أي بريف لهوية بصرية واضحة. اشتغلت مع شركات ناشئة ووكالات وبراندات محلية، وبهتم بالخط والتنظيم والتفاصيل اللي بتصمد في الاستخدام الفعلي.",a2:"استبدل النص ده بقصتك والأسواق اللي بتشتغل فيها والعملاء اللي عايزهم.",
 lv:"العرض",lsr:"ابحث...",lcl:"مسح الفلاتر",lsv:"الخدمة",lc:"الفئة",lcn:"العميل",ly:"السنة",lscr:"مرر للمزيد",lnr:"مفيش مشاريع بالفلاتر دي.",lft:"متاح لمشاريع جديدة",cats:{b:"هوية بصرية",k:"كي فيجوال",t:"تايبوجرافي",s:"سوشيال ميديا",i:"إنفوجرافيك"},gs:{s:"سوشيال ميديا",k:"فيجوال آرت",b:"هوية بصرية",t:"تايبوجرافي"},
-svc:[["الهوية البصرية","لوجو وألوان وخطوط ودليل استخدام يشتغل من الكارت لحد اللوحة الإعلانية."],["الكي فيجوال","صور حملات بتوصّل فكرة واحدة واضحة على المطبوع والديجيتال."],["فيديوهات بالذكاء الاصطناعي","أفلام إعلانية قصيرة وحركة من صور ثابتة بالذكاء الاصطناعي من الفكرة لحد المونتاج النهائي"],["تصميم السوشيال","قوالب وأنظمة بوستات فريقك يستخدمها كل أسبوع."],["إنفوجرافيك","جداول ورسوم بيانية وبيانات متحوّلة لصورة واحدة واضحة تتقرأ من نظرة."],["ريتوش الصور","تنضيف البشرة وتظبيط الألوان والتفاصيل في صور البورتريه والكامبينز، قبل وبعد."],["مونتاج الفيديو","قص وإيقاع وصوت وترجمات للريلز والإنترفيوهات والمواد الإخبارية، من الخام للنسخة النهائية."]],
+svc:[["الهوية البصرية","لوجو وألوان وخطوط ودليل استخدام يشتغل من الكارت لحد اللوحة الإعلانية."],["الكي فيجوال","صور حملات بتوصّل فكرة واحدة واضحة على المطبوع والديجيتال."],["فيديوهات بالذكاء الاصطناعي","أفلام إعلانية قصيرة وحركة من صور ثابتة بالذكاء الاصطناعي من الفكرة لحد المونتاج النهائي"],["تصميم السوشيال","قوالب وأنظمة بوستات فريقك يستخدمها كل أسبوع."],["إنفوجرافيك","جداول ورسوم بيانية وبيانات متحوّلة لصورة واحدة واضحة تتقرأ من نظرة."],["ريتوش الصور","تنضيف البشرة وتظبيط الألوان والتفاصيل في صور البورتريه والكامبينز، قبل وبعد."],["مونتاج الفيديو","قص وإيقاع وصوت وترجمات للريلز والإنترفيوهات والمواد الإخبارية، من الخام للنسخة النهائية."],["فيجوال شخصي","شغل شخصي وتجارب بصرية، من الاسكتش لحد العمل النهائي."]],
 pr:[["الفهم","تفكيك البريف الأساسي وعقلية الجمهور وأهداف البراند الاستراتيجية قبل البدء في أي تصميم.","المرحلة ٠١ · الاكتشاف"],["الاستكشاف","جمع مودبورد فنية ومراجع من عالم السيارات والسوق، وتحديد مسارات إبداعية واضحة.","المرحلة ٠٢ · الفكرة"],["التطوير","بناء الهيكل البصري بتراتبية خطوط دقيقة وإضاءة وتكوين وخط عربي.","المرحلة ٠٣ · التنفيذ"],["التحسين","ريتاتش دقيق للتفاصيل، وضبط انعكاسات الإضاءة، ودمج متعدد الطبقات لنتيجة واقعية.","المرحلة ٠٤ · الإتقان"],["التسليم","تسليم الملفات بصيغ متعددة، مظبوطة لمنصات السوشيال بدقة عالية والإعلانات الرقمية والطباعة.","المرحلة ٠٥ · الإطلاق"]],
 st:[["+٥٠","مشروع منفّذ"],["٥","سنين خبرة"],["+٣٠","عميل سعيد"]],
 q:[["خالد فهم البراند من أول اجتماع وسلّمنا نظام لسه بنستخدمه.","اسم العميل، الشركة"],["سريع ومنظم وممتاز في الخط العربي.","اسم العميل، الوكالة"]],
@@ -1390,12 +1401,12 @@ function nm(p){return esc(L==="ar"&&p[1]?p[1]:p[0])}
 function iggrid(){var h="";IGP.forEach(function(p,i){h+='<button type="button" class="work" data-ig="'+i+'"><div class="fr"><img alt="" loading="lazy" decoding="async" src="'+esc(p[6])+'"></div><div class="inf"><h3>'+nm(p)+"</h3></div></button>"});var g=$("igg");if(g)g.innerHTML=h;}
 var L="en",R=document.documentElement,$=function(i){return document.getElementById(i)},cur="all";
 /* What I do cards -> service pages. [slug, project category] */
-var SVCS=[["brand-identity","b"],["key-visuals","k"],["ai-videos",""],["social-media","s"],["infographic","i"],["photo-retouch",""],["video-editing",""]],svcOrigin="";
+var SVCS=[["brand-identity","b"],["key-visuals","k"],["ai-videos",""],["social-media","s"],["infographic","i"],["photo-retouch",""],["video-editing",""],["personal-visual",""]],svcOrigin="";
 var COUNTRIES=[["eg","Egypt","مصر"],["tr","Türkiye","تركيا"],["ae","UAE","الإمارات"],["sa","Saudi Arabia","السعودية"]];function coL(c){for(var i=0;i<COUNTRIES.length;i++)if(COUNTRIES[i][0]===c)return COUNTRIES[i][L==="ar"?2:1];return""}
 var VW="wide",F={sv:[],cat:[],co:[],cl:[],yr:[]},Q="",lastL="";try{VW=localStorage.getItem("kg-v")||"wide"}catch(x){}
 function info(p){var d=p[9]||{},ar=L==="ar",role=(ar&&d.role_ar)||d.role||"";return{cl:(ar&&d.client_ar)||d.client||"",sub:(ar&&d.subtitle_ar)||d.subtitle||"",sv:role?role.split(/\s*(?:&|,|،)\s*/).filter(Boolean).map(function(s){return s.charAt(0).toUpperCase()+s.slice(1)}):[],yr:String(p[5]||""),cat:p[2],co:d.country||""}}
 function wk(p,i){var t=g(),n=info(p),fr=p[6]?'<img alt="" loading="lazy" src="'+esc(p[6])+'">':'<div class="ph">'+esc(p[3])+"</div>";
-return'<button class="work" data-i="'+i+'"><span class="no" data-cu></span><div class="fr">'+fr+'</div><div class="inf"><h3>'+esc(nm(p))+'</h3><div class="ti">'+(n.cl?'<span class="pt">'+esc(n.cl)+'</span>':"")+'<span class="tg"><b>'+esc(t.cats[n.cat]||"")+'</b>'+(n.co?'<b>'+esc(coL(n.co))+'</b>':'')+'</span></div><span class="sv">'+n.sv.map(function(c){return"<i>"+esc(c)+"</i>"}).join("")+'</span></div><span class="yr">'+esc(n.yr)+"</span></button>"}
+return'<button class="work" data-i="'+i+'"><span class="no" data-cu></span><div class="fr">'+fr+'</div><div class="inf"><h3>'+esc(nm(p))+'</h3><div class="ti">'+(n.cl&&n.cl.trim().toLowerCase()!==String(nm(p)).trim().toLowerCase()?'<span class="pt">'+esc(n.cl)+'</span>':"")+'<span class="tg"><b>'+esc(t.cats[n.cat]||"")+'</b>'+(n.co?'<b>'+esc(coL(n.co))+'</b>':'')+'</span></div><span class="sv">'+n.sv.map(function(c){return"<i>"+esc(c)+"</i>"}).join("")+'</span></div><span class="yr">'+esc(n.yr)+"</span></button>"}
 function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
 function toolbar(){var t=g();if(lastL&&lastL!==L){F.sv=[];F.cl=[]}lastL=L;
 var infos=PA().map(info),o={sv:uniq([].concat.apply([],infos.map(function(f){return f.sv}))),cat:["s","k","b","t"],co:COUNTRIES.map(function(c){return c[0]}),cl:uniq(infos.map(function(f){return f.cl})),yr:uniq(infos.map(function(f){return f.yr})).sort().reverse()};
@@ -2386,7 +2397,7 @@ var rt=0;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(all
 .arcwrap{position:relative}
 .arcstick{position:sticky;top:0;height:86svh;overflow:hidden;perspective:1700px;perspective-origin:50% 50%}
 #gr.arc{transform-style:preserve-3d!important;position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;column-count:unset!important;gap:0!important}
-#gr.arc .sve{position:absolute!important;left:50%!important;top:50%!important;width:var(--cw,300px)!important;height:calc(var(--cw,300px)*1.5)!important;min-height:0!important;margin:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform,opacity}
+#gr.arc .sve{position:absolute!important;left:50%!important;top:50%!important;width:var(--cw,300px)!important;height:calc(var(--cw,300px)*1.5)!important;min-height:0!important;margin:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;transform-origin:50% 50%;backface-visibility:hidden;contain:layout style}
 .archud{position:absolute;left:50%;bottom:clamp(10px,2.4vh,26px);transform:translateX(-50%);direction:ltr;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--mute);pointer-events:none}
 @media(max-width:760px){#gr.secgrid{gap:10px}#gr.secgrid .sve{padding:12px 12px 10px}}
 #gr.arc .svc{border:0!important;border-radius:0!important;overflow:visible!important;padding:0!important;background:none!important}
