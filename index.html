@@ -1197,11 +1197,18 @@ function arc(){
  }
  hud=stick.querySelector(".archud");if(!hud){hud=D.createElement("div");hud.className="archud";stick.appendChild(hud)}
  gr.classList.add("arc");
- var n=cards.length,pos=0,tgt=0,last=-1,cw=300,gap=200,dep=200,rot=30,step=220,drop=4,maxr=80,top=0,span=1,tries=0,bias=0,lean=0,hover=0,drag=null,moved=0,driftDir=1,lastTs=0,DRIFT=0.12,pauseUntil=0;
+ var n=cards.length,pos=0,tgt=0,last=-1,cw=300,gap=200,dep=200,rot=30,step=220,drop=4,maxr=80,top=0,span=1,tries=0,drag=null,moved=0,driftDir=1,lastTs=0,pauseUntil=0,nextStep=0,DWELL=4800;
  var o={dead:0,raf:0,onS:null,onR:null};cur=o;
  function sc(){var y=window.scrollY||D.documentElement.scrollTop||0;return cl((y-top)/span,0,1)*(n-1)}
- function tv(){return cl(sc()+bias+lean,0,n-1)}
- function sel(i){bias=i-sc()-lean;tgt=tv();kick()}
+ function tv(){return cl(sc(),0,n-1)}
+ function has(i){var e=cards[i];return !!(e&&(e.className||"").indexOf("has")>-1)}
+ function sel(i){tgt=cl(i,0,n-1);nextStep=performance.now()+DWELL;kick()}
+ function nextCard(){var cur=Math.round(pos),i,dir=driftDir;
+  for(var k=1;k<=n;k++){i=cur+dir*k;
+   if(i>n-1){dir=-1;i=cur-k}
+   if(i<0){dir=1;i=cur+k}
+   if(i>=0&&i<=n-1&&has(i)){driftDir=dir;tgt=i;return true}}
+  return false}
  function paint(){
   for(var i=0;i<n;i++){
    var el=cards[i],d=i-pos,ad=d<0?-d:d;
@@ -1228,18 +1235,26 @@ function arc(){
   var y=window.scrollY||D.documentElement.scrollTop||0;
   top=wrap.getBoundingClientRect().top+y;span=Math.max(1,wrap.offsetHeight-sh);
   tgt=tv();
-  if(rm)pos=tgt;
+  if(rm){tgt=Math.round(tgt);pos=tgt}
   paint();
  }
- function tick(ts){o.raf=0;if(o.dead)return;
+ function tick(ts){
+  o.raf=0;if(o.dead)return;
   var dt=lastTs?Math.min(.05,(ts-lastTs)/1000):.016;lastTs=ts;var moving=0;
   var rr=stick.getBoundingClientRect(),on=rr.bottom>-120&&rr.top<(innerHeight||900)+120;
-  if(on&&!rm&&!drag){if(performance.now()>pauseUntil){var t=sc()+bias;if(t>=n-1)driftDir=-1;else if(t<=0)driftDir=1;bias+=driftDir*DRIFT*dt}moving=1}
-  tgt=tv();var d=tgt-pos;
-  if(d>.0006||d<-.0006){pos+=d*.18;paint();moving=1}else{pos=tgt;paint()}
-  if(moving)o.raf=requestAnimationFrame(tick);else lastTs=0}
+  var now=performance.now();
+  if(on&&!rm&&!drag){
+   moving=1;
+   var g0=tgt-pos,ad0=g0<0?-g0:g0;
+   if(ad0<.004){pos=tgt;if(now>pauseUntil&&now>nextStep){if(nextCard())nextStep=now+DWELL}}
+  }
+  var d=tgt-pos;
+  if(d>.0006||d<-.0006){pos+=d*.18;paint();moving=1}
+  else if(pos!==tgt){pos=tgt;paint()}
+  if(moving)o.raf=requestAnimationFrame(tick);else lastTs=0;
+ }
  function kick(){if(!o.raf&&!o.dead)o.raf=requestAnimationFrame(tick)}
- o.onS=function(){tgt=tv();if(rm){pos=tgt;paint()}else kick()};
+ o.onS=function(){tgt=tv();nextStep=performance.now()+DWELL;if(rm){pos=Math.round(tgt);paint()}else kick()};
  o.onR=function(){measure()};
  addEventListener("scroll",o.onS,{passive:true});
  addEventListener("resize",o.onR);
@@ -1252,24 +1267,22 @@ function arc(){
  on("dragstart",function(e){e.preventDefault()});
  on("pointerdown",function(e){
   if(e.pointerType==="mouse"&&e.button!==0)return;
-  drag={x:e.clientX,b:bias,t:(e.target&&e.target.closest)?e.target.closest(".sve"):null};moved=0;holdLinks();
+  drag={x:e.clientX,b:cl(tgt,0,n-1),t:(e.target&&e.target.closest)?e.target.closest(".sve"):null};moved=0;holdLinks();
   try{gr.setPointerCapture(e.pointerId)}catch(_){}});
  on("pointermove",function(e){
-  if(drag){var sdx=e.clientX-drag.x,adx=sdx<0?-sdx:sdx;if(adx>moved)moved=adx;
-   if(moved>6){bias=drag.b-sdx/gap;var t=tv();pos=t;tgt=t;paint()}}
-  else{var r=stick.getBoundingClientRect();hover=(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)?1:0;
-   lean=hover?Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/2)))*.10:0;kick()}},{passive:true});
+  if(!drag)return;
+  var sdx=e.clientX-drag.x,adx=sdx<0?-sdx:sdx;if(adx>moved)moved=adx;
+  if(moved>6){var t=cl(drag.b-sdx/gap,0,n-1);pos=t;tgt=t;paint()}},{passive:true});
  on("pointerup",function(e){
   if(!drag)return;
   pauseUntil=performance.now()+6000;
   var sdx=e.clientX-drag.x,adx=sdx<0?-sdx:sdx,a=cardAt(e);drag=null;
   var i=a?cards.indexOf(a):-1;
-  if(adx>8){bias=Math.round(cl(sc()+bias+lean,0,n-1))-sc()-lean;tgt=tv();kick();setTimeout(function(){relLinks();moved=0},0)}
+  if(adx>8){tgt=Math.round(cl(tgt,0,n-1));nextStep=performance.now()+DWELL;kick();setTimeout(function(){relLinks();moved=0},0)}
   else if(i>=0&&i!==Math.round(pos)){sel(i);setTimeout(function(){relLinks();moved=0},0)}
   else if(i>=0){relLinks();setTimeout(function(){moved=0},0)}
   else setTimeout(function(){relLinks();moved=0},0)});
  on("pointercancel",function(){drag=null;setTimeout(function(){relLinks();moved=0},0)});
- on("pointerleave",function(){hover=0;lean=0;kick()});
  on("click",function(e){if(moved>8){e.preventDefault();e.stopPropagation()}},{capture:true});
  measure();setTimeout(measure,150);setTimeout(measure,700);
  if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){measure()});
