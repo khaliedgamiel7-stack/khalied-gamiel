@@ -1704,7 +1704,7 @@ var C=window.SITE||{};
 function ok(u){return /^https:\/\//.test(u||"")}
 function links(){if(C.email){$("lk-e").href="mailto:"+C.email;$("lk-e").textContent=C.email}
 if(ok(C.behance)){document.querySelectorAll('a[href*="behance.net"]').forEach(function(x){x.href=C.behance})}
-var w=String(C.whatsapp||"").replace(/\D/g,"");$("lk-w").style.display=w?"":"none";if(w)$("lk-w").href="https://wa.me/"+w;
+var w=String(C.whatsapp||"").replace(/\D/g,"").replace(/^00/,"").replace(/^0/,"20");$("lk-w").style.display=w?"":"none";if(w)$("lk-w").href="https://wa.me/"+w;
 $("lk-i").style.display=ok(C.instagram)?"":"none";if(ok(C.instagram))$("lk-i").href=C.instagram;mirror()}
 links();
 function applyS(d){["en","ar"].forEach(function(l){var n=d["name_"+l],i=d["intro_"+l],a=d["about_"+l];
