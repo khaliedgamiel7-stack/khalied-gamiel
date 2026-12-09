@@ -1678,7 +1678,7 @@ var f=[["client",t.pj.c,pk(d.client_ar,d.client)],["role",t.pj.r,pk(d.role_ar,d.
 f.forEach(function(k){var v=k[2];if(v)st+="<div><small>"+k[1]+"</small><b>"+esc(v)+"</b></div>"});
 var bh=isig?"#infographic":"#work",bl=isig?t.igt:t.pj.b;if(svcOrigin){var sz=svcOrigin.slice(10);for(var k2=0;k2<SVCS.length;k2++)if(SVCS[k2][0]===sz){bh=svcOrigin;bl=t.svc[k2][0];break}}
 var o='<a class="back" href="'+bh+'">'+(L2?"→ ":"← ")+bl+'</a><div class="cat"><span>'+esc(t.cats[p[2]])+"</span><span>"+n+"</span></div><h1>"+nm(p)+"</h1>"+(pk(d.subtitle_ar,d.subtitle)?'<p class="st">'+esc(pk(d.subtitle_ar,d.subtitle))+"</p>":"")+(st?'<div class="strip">'+st+"</div>":"");
-var vd=d.video;if(vd)o+='<div class="vpl"><div class="vbox"><video id="kgvp" src="'+esc(vd)+'" poster="'+esc(d.poster||p[6])+'" controls playsinline preload="metadata" muted autoplay loop></video></div><div class="vrow"><button type="button" class="vbtn" id="kgsnd" aria-pressed="false">'+(L2?"\u0634\u063a\u0651\u0644 \u0627\u0644\u0635\u0648\u062a":"Play with sound")+'</button><span class="vmeta">'+esc(d.dur||"")+(d.ratio==="16/9"?(L2?" \u00b7 \u0623\u0641\u0642\u064a":" \u00b7 landscape"):(L2?" \u00b7 \u0631\u0623\u0633\u064a":" \u00b7 vertical"))+"</span></div></div>";
+var vd=d.video,vpl="";if(vd)vpl+='<div class="vpl"><div class="vbox"><video id="kgvp" src="'+esc(vd)+'" poster="'+esc(d.poster||p[6])+'" controls playsinline preload="metadata" muted autoplay loop></video></div><div class="vrow"><button type="button" class="vbtn" id="kgsnd" aria-pressed="false">'+(L2?"\u0634\u063a\u0651\u0644 \u0627\u0644\u0635\u0648\u062a":"Play with sound")+'</button><span class="vmeta">'+esc(d.dur||"")+(d.ratio==="16/9"?(L2?" \u00b7 \u0623\u0641\u0642\u064a":" \u00b7 landscape"):(L2?" \u00b7 \u0631\u0623\u0633\u064a":" \u00b7 vertical"))+"</span></div></div>";
 var brf=pk(d.brief_ar,d.brief);if(brf)o+='<div class="pcard"><small>'+t.pj.br+"</small><p>"+esc(brf)+"</p></div>";
 var hd=pk(d.headline_ar,d.headline),ovw=pk(d.overview_ar,d.overview);if(ovw||hd)o+='<div class="pcard"><small>'+t.pj.ov+"</small>"+(hd?"<h2>"+esc(hd)+"</h2>":"")+"<p>"+esc(ovw)+"</p></div>";
 var rs2=pk(d.result_ar,d.result);if(rs2)o+='<div class="pcard"><small>'+t.pj.rs+"</small><p>"+esc(rs2)+"</p></div>";
@@ -1693,7 +1693,7 @@ if(d.sections&&d.sections.length){o+=d.sections.map(S).join("")}else{if(w||c)o+=
 var gl=vd?[]:[p[6]].concat((d.gallery||[]).map(function(x){return x.url})).filter(img);
 if(gl.length)o+='<div class="gal'+(isig?" iggal":"")+'">'+gl.map(function(u,i){return'<img loading="lazy" decoding="async" onload="fit(this)" alt="" tabindex="0" role="button" data-lb="'+i+'" aria-label="'+(L==="ar"?"\u0627\u0641\u062a\u062d \u0627\u0644\u0635\u0648\u0631\u0629 \u0628\u0627\u0644\u062d\u062c\u0645 \u0627\u0644\u0643\u0627\u0645\u0644 ":"Open image full size ")+(i+1)+'" src="'+esc(u)+'">'}).join("")+"</div>";
 }
-var pv=real[(ix-1+real.length)%real.length],nx=real[(ix+1)%real.length];
+o+=vpl;var pv=real[(ix-1+real.length)%real.length],nx=real[(ix+1)%real.length];
 if(real.length>1)o+='<div class="pn"><a href="#/project/'+encodeURIComponent(slug(pv))+'"><small>'+t.pj.pv+"</small>"+nm(pv)+'</a><a href="#/project/'+encodeURIComponent(slug(nx))+'" style="text-align:end"><small>'+t.pj.nx+"</small>"+nm(nx)+"</a></div>";
 pj.innerHTML=o;pj.hidden=false;mn.hidden=true;window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);window.KGR={route:route};
