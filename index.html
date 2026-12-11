@@ -362,11 +362,16 @@ footer .badge{border-radius:0;font:400 14px/17px var(--ui);color:#aec2d1;border-
 .sth{height:calc(100vh*14.4);height:calc(100svh*14.4);position:relative}
 .sts{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000;isolation:isolate}
 .sts video,.sts>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,55%) 50%;display:block}
-/* mobile: the stage still fills the phone height, but the 16:9 frame is fitted whole (letterboxed, never cropped) */
-@media (max-width:900px){
-.sts video,.sts>img{object-fit:contain;object-position:50% 50%}
+/* mobile portrait: the story reads as one 1080x1920 (9:16) card. The 16:9 clip fills that ratio with a side crop (per-scene framing keeps the subject in frame), and the caption sits below the card instead of over a black band. Landscape phones keep the full-bleed frame. */
+@media (max-width:900px) and (orientation:portrait){
+.sts{--cardH:min(calc(100vw*16/9),calc(100svh - 150px))}
+.sts video,.sts>img{inset:0 0 auto 0;width:100%;height:var(--cardH);object-fit:cover;object-position:var(--fxm,68%) 50%}
+.stg{display:none}
+.sts .stp{inset:var(--cardH) var(--px) auto}
+.sts .stt{inset:calc(var(--cardH) + 14px) 0 auto 0;padding:0 var(--px);gap:4px}
+.sts .stt b{font-size:26px}
+.sts .stt p{font-size:15px;line-height:1.5}
 }
-@media (max-width:900px) and (orientation:portrait){.stg{display:none}}
 .sts::before{content:"";position:absolute;inset:0 0 auto 0;height:130px;background:linear-gradient(rgba(0,0,0,.45),transparent);z-index:1;pointer-events:none}
 .stg{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.45) 55%,rgba(0,0,0,.7));pointer-events:none;z-index:1}
 .stt{position:absolute;z-index:2;inset:auto 0 0 0;padding:0 var(--px) clamp(46px,9vh,96px);direction:rtl;text-align:center;display:grid;gap:8px;justify-items:center;opacity:0;pointer-events:none}
@@ -1922,6 +1927,19 @@ addEventListener("scroll",kick,{passive:true});addEventListener("resize",functio
 document.addEventListener("visibilitychange",kick);
 kick()})();
 </script>
+<script>/* mobile portrait: per-scene horizontal framing (--fxm) for the 9:16 crop, driven by the story playhead */
+(function(){var st=document.getElementById("story");if(!st)return;
+var K=[[0,.68],[1.75,.63],[4.25,.67],[6.5,.68],[9.63,.40],[12.96,.69],[16.46,.49]],R=.7,med=null,last=-1,iv=null;
+function val(t){var i=K.length-1;while(i>0&&t<K[i][0])i--;var b=K[i][0],v=K[i][1],p=i?K[i-1][1]:v,d=t-b;
+if(i&&d<R/2){v=p+(v-p)*(d+R/2)/R}
+else if(i<K.length-1&&K[i+1][0]-t<R/2){var q=K[i+1];v=q[1]+(v-q[1])*(q[0]-t+R/2)/R}
+return Math.round(v*1000)/10}
+function upd(){if(!med||!med.isConnected)med=st.querySelector(".sts video")||st.querySelector(".sts>img");if(!med)return;
+var v=val(window.__ph||0);if(v===last)return;last=v;med.style.setProperty("--fxm",v+"%")}
+function start(){if(iv)return;iv=setInterval(upd,200)}
+function stop(){clearInterval(iv);iv=null}
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){e[0].isIntersecting?start():stop()}).observe(st);else start();
+addEventListener("scroll",upd,{passive:true});upd()})();</script>
 <style>.sc .im.c2{grid-template-columns:repeat(2,minmax(0,1fr))}</style>
 <script>(function(){var f=document.getElementById("clf");if(!f)return;var bs=[].slice.call(f.children),n=bs.length,rm=matchMedia("(prefers-reduced-motion:reduce)").matches,
 AS=[640/237,640/173,640/210,273/240,623/240,208/240,1200/712,640/171,408/240,468/240,640/231,2709/915,721/402,1,512/133,640/572],NW=[640,640,640,273,623,208,1200,640,408,468,640,2709,721,360,512,640],
